@@ -1,0 +1,170 @@
+<div id="hji-encounter">
+  <h3>Head-on pursuit and evasion</h3>
+  <div class="viz-controls">
+    <label class="form-label">Experiment<select class="form-select" id="hji-run"></select></label>
+    <label class="form-label">Saved stage<select class="form-select" id="hji-stage"></select></label>
+    <label class="form-label">Initial separation<select class="form-select" id="hji-distance"><option value="2">2 m</option><option value="4">4 m</option><option value="8" selected>8 m</option></select></label>
+  </div>
+  <div class="hji-plots">
+    <div><div>World positions</div><canvas id="hji-world" role="img" aria-label="World positions of the pursuer and evader, with the one meter collision disk"></canvas></div>
+    <div><div>Pursuer-relative danger slice</div><canvas id="hji-relative" role="img" aria-label="Evader position in the pursuer frame, predicted danger region, and exact collision boundary"></canvas></div>
+  </div>
+  <div class="viz-row text-small hji-legend"><span><b class="hji-swatch hji-pursuer"></b>Pursuer</span><span><b class="hji-swatch hji-evader"></b>Evader</span><span><b class="hji-swatch hji-danger"></b>Predicted danger, unvalidated</span><span>Dashed circle: collision at 1 m</span></div>
+  <div class="viz-row">
+    <button class="btn" id="hji-back" aria-label="Previous frame" data-tooltip="Previous frame"><i data-lucide="step-back" aria-hidden="true"></i></button>
+    <button class="btn btn-primary" id="hji-play" aria-label="Play encounter" data-tooltip="Play or pause"><i data-lucide="play" aria-hidden="true"></i></button>
+    <button class="btn" id="hji-next" aria-label="Next frame" data-tooltip="Next frame"><i data-lucide="step-forward" aria-hidden="true"></i></button>
+    <label class="form-label hji-timeline">Elapsed <span id="hji-clock" class="tabular-nums">0.00 s</span><input class="form-range" id="hji-frame" type="range" min="0" max="44" value="0" step="1"></label>
+  </div>
+  <div class="tabular-nums hji-detail" id="hji-detail"></div>
+  <div class="text-small" id="hji-status" aria-live="polite"></div>
+  <script type="application/json" id="hji-scenes">__SCENES_JSON__</script>
+</div>
+<style>
+  #hji-encounter {letter-spacing:0;}
+  #hji-encounter .hji-plots {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:16px 0 8px;}
+  #hji-encounter canvas {display:block;width:100%;aspect-ratio:1.12;}
+  #hji-encounter .hji-timeline {flex:1;min-width:150px;}
+  #hji-encounter .hji-detail {margin:8px 0;}
+  #hji-encounter .hji-legend {margin-bottom:12px;}
+  #hji-encounter .hji-swatch {display:inline-block;width:10px;height:10px;margin-right:5px;}
+  #hji-encounter .hji-pursuer {background:var(--viz-series-1);}
+  #hji-encounter .hji-evader {background:var(--viz-series-6);}
+  #hji-encounter .hji-danger {background:var(--red);}
+  @media(max-width:620px){#hji-encounter .hji-plots{grid-template-columns:1fr;}}
+</style>
+<script>
+(() => {
+  const root = document.getElementById('hji-encounter');
+  const data = JSON.parse(root.querySelector('#hji-scenes').textContent);
+  const byId = id => root.querySelector('#hji-' + id);
+  const run = byId('run'), stage = byId('stage'), distance = byId('distance'), slider = byId('frame');
+  const names = [...new Set(data.items.map(item => item.label))];
+  for (const name of names) run.add(new Option(name, name));
+  let current, trajectory, frame = 0, timer = null;
+  const colorProbe = document.createElement('span');
+  colorProbe.style.display = 'none'; root.append(colorProbe);
+  function color(name) {colorProbe.style.color='var('+name+')';return getComputedStyle(colorProbe).color;}
+  function stop() {
+    clearInterval(timer); timer = null;
+    byId('play').setAttribute('aria-label', 'Play encounter');
+    byId('play').innerHTML = '<i data-lucide="play" aria-hidden="true"></i>';
+    if (window.lucide) window.lucide.createIcons();
+  }
+  function persist() {
+    window.openai?.setWidgetState?.({modelContent:{experiment:run.value,stage:stage.value,initialSeparation:Number(distance.value)},privateContent:{frame}}).catch(()=>{});
+  }
+  function setStages(chosen) {
+    stage.replaceChildren();
+    const items = data.items.filter(item => item.label === run.value);
+    for (const item of items) stage.add(new Option(item.stage.replaceAll('_',' '),item.id));
+    stage.value = items.some(item=>item.id===chosen) ? chosen : items[items.length-1].id;
+    selectScene();
+  }
+  function selectScene() {
+    stop(); frame = 0;
+    current = data.items.find(item=>item.id===stage.value);
+    trajectory = current.trajectories.find(item=>item.distance===Number(distance.value));
+    slider.max = trajectory.frames.length-1;
+    byId('status').textContent = current.id === 'geometry'
+      ? 'Straight constant-speed reference; not the optimizing HJI solution.'
+      : (current.label.includes('terminal only') ? 'Terminal-only control; time evolution untrained. ' : 'Learned-policy test; danger predictions unvalidated. ') + 'Recorded outcome: ' + trajectory.status + ' at ' + trajectory.frames[trajectory.frames.length-1].t.toFixed(2) + ' s.';
+    draw();
+  }
+  function setup(canvas) {
+    const ratio = window.devicePixelRatio || 1;
+    const width = canvas.getBoundingClientRect().width, height = width/1.12;
+    canvas.width = Math.round(width*ratio); canvas.height = Math.round(height*ratio);
+    const ctx = canvas.getContext('2d'); ctx.scale(ratio,ratio);
+    ctx.font = getComputedStyle(root).font;
+    return {ctx,width,height};
+  }
+  function panel(canvas, relative) {
+    const {ctx,width,height} = setup(canvas);
+    const f = trajectory.frames[frame], fg=color('--foreground'), grid=color('--border');
+    const pColor=color('--viz-series-1'), eColor=color('--viz-series-6'), danger=color('--red');
+    const margin = {l:42,r:12,t:18,b:38};
+    let bounds = data.bounds.slice();
+    if (!relative) {
+      const points = trajectory.frames.flatMap(fr=>[[fr.pose[0],fr.pose[1]],[fr.pose[3],fr.pose[4]]]);
+      bounds=[Math.min(-2,...points.map(p=>p[0]-1.2)),Math.max(10,...points.map(p=>p[0]+1.2)),Math.min(-5,...points.map(p=>p[1]-1.2)),Math.max(5,...points.map(p=>p[1]+1.2))];
+    }
+    const scale=Math.min((width-margin.l-margin.r)/(bounds[1]-bounds[0]),(height-margin.t-margin.b)/(bounds[3]-bounds[2]));
+    const x0=margin.l+(width-margin.l-margin.r-scale*(bounds[1]-bounds[0]))/2;
+    const y0=margin.t+(height-margin.t-margin.b-scale*(bounds[3]-bounds[2]))/2;
+    const X=x=>x0+(x-bounds[0])*scale, Y=y=>y0+(bounds[3]-y)*scale;
+    if (relative && f.mask) {
+      const packed=Uint8Array.from(atob(f.mask), ch=>ch.charCodeAt(0));
+      const dx=(data.bounds[1]-data.bounds[0])/(data.grid-1),dy=(data.bounds[3]-data.bounds[2])/(data.grid-1);
+      ctx.save();ctx.beginPath();ctx.rect(X(bounds[0]),Y(bounds[3]),scale*(bounds[1]-bounds[0]),scale*(bounds[3]-bounds[2]));ctx.clip();
+      ctx.fillStyle=danger;ctx.globalAlpha=.3;
+      for(let row=0;row<data.grid;row++)for(let col=0;col<data.grid;col++) {
+        const bit=row*data.grid+col;
+        if((packed[bit>>3]>>(7-bit%8))&1) ctx.fillRect(X(data.bounds[0]+col*dx-dx/2),Y(data.bounds[2]+row*dy+dy/2),dx*scale+.5,dy*scale+.5);
+      }
+      ctx.restore();
+    }
+    ctx.lineWidth=.6;ctx.strokeStyle=grid;ctx.fillStyle=fg;
+    const tickStep=width<330 ? 4 : 2;
+    for(let x=Math.ceil(bounds[0]/tickStep)*tickStep;x<=bounds[1];x+=tickStep){
+      ctx.beginPath();ctx.moveTo(X(x),Y(bounds[2]));ctx.lineTo(X(x),Y(bounds[3]));ctx.stroke();
+      ctx.textAlign='center';ctx.fillText(x.toFixed(0),X(x),Y(bounds[2])+18);
+    }
+    for(let y=Math.ceil(bounds[2]/2)*2;y<=bounds[3];y+=2){
+      ctx.beginPath();ctx.moveTo(X(bounds[0]),Y(y));ctx.lineTo(X(bounds[1]),Y(y));ctx.stroke();
+      ctx.textAlign='right';ctx.fillText(y.toFixed(0),X(bounds[0])-7,Y(y)+4);
+    }
+    ctx.strokeStyle=grid;ctx.strokeRect(X(bounds[0]),Y(bounds[3]),scale*(bounds[1]-bounds[0]),scale*(bounds[3]-bounds[2]));
+    ctx.textAlign='center';ctx.fillText(relative?'Relative X [m]':'World X [m]',width/2,height-3);
+    ctx.save();ctx.translate(12,height/2);ctx.rotate(-Math.PI/2);ctx.fillText(relative?'Relative Y [m]':'World Y [m]',0,0);ctx.restore();
+    const p=relative?[0,0,0,...f.state.slice(0,3)]:f.pose;
+    if(!relative){
+      for(const [offset,c] of [[0,pColor],[3,eColor]]){
+        ctx.beginPath();trajectory.frames.slice(0,frame+1).forEach((fr,i)=>{if(i)ctx.lineTo(X(fr.pose[offset]),Y(fr.pose[offset+1]));else ctx.moveTo(X(fr.pose[offset]),Y(fr.pose[offset+1]));});ctx.strokeStyle=c;ctx.lineWidth=1.5;ctx.stroke();
+      }
+    }
+    ctx.beginPath();ctx.arc(X(p[0]),Y(p[1]),scale,0,2*Math.PI);
+    if(!relative){ctx.fillStyle=danger;ctx.globalAlpha=.16;ctx.fill();ctx.globalAlpha=1;}
+    ctx.setLineDash([4,3]);ctx.strokeStyle=fg;ctx.lineWidth=1;ctx.stroke();ctx.setLineDash([]);
+    ctx.beginPath();ctx.moveTo(X(p[0]),Y(p[1]));ctx.lineTo(X(p[3]),Y(p[4]));ctx.strokeStyle=fg;ctx.globalAlpha=.5;ctx.stroke();ctx.globalAlpha=1;
+    function boat(x,y,heading,c){
+      ctx.save();ctx.translate(X(x),Y(y));ctx.rotate(-heading);ctx.fillStyle=c;
+      ctx.beginPath();ctx.moveTo(10,0);ctx.lineTo(-7,-5);ctx.lineTo(-4,0);ctx.lineTo(-7,5);ctx.closePath();ctx.fill();ctx.restore();
+    }
+    boat(...p.slice(0,3),pColor);boat(...p.slice(3,6),eColor);
+    ctx.fillStyle=fg;ctx.textAlign='left';ctx.fillText('P',X(p[0])+7,Y(p[1])-12);ctx.fillText('E',X(p[3])+7,Y(p[4])-12);
+  }
+  function draw() {
+    slider.value=frame;
+    const f=trajectory.frames[frame];
+    byId('clock').textContent=f.t.toFixed(2)+' s';
+    byId('detail').textContent='Separation '+f.sep.toFixed(2)+' m | Clearance '+(f.sep-1).toFixed(2)+' m'+(f.value===null?'':' | Remaining '+f.remaining.toFixed(2)+' s | V '+f.value.toFixed(2)+' m');
+    byId('back').disabled=frame===0;byId('next').disabled=frame===trajectory.frames.length-1;byId('play').disabled=trajectory.frames.length===1;
+    panel(byId('world'),false);panel(byId('relative'),true);
+  }
+  run.addEventListener('change',()=>{setStages();persist();});
+  stage.addEventListener('change',()=>{selectScene();persist();});
+  distance.addEventListener('change',()=>{selectScene();persist();});
+  slider.addEventListener('input',()=>{stop();frame=Number(slider.value);draw();});
+  slider.addEventListener('change',persist);
+  byId('back').addEventListener('click',()=>{stop();frame=Math.max(0,frame-1);draw();persist();});
+  byId('next').addEventListener('click',()=>{stop();frame=Math.min(trajectory.frames.length-1,frame+1);draw();persist();});
+  byId('play').addEventListener('click',()=>{
+    if(timer){stop();persist();return;}
+    if(frame===trajectory.frames.length-1)frame=0;
+    byId('play').innerHTML='<i data-lucide="pause" aria-hidden="true"></i>';byId('play').setAttribute('aria-label','Pause encounter');if(window.lucide)window.lucide.createIcons();
+    timer=setInterval(()=>{frame=Math.min(frame+1,trajectory.frames.length-1);draw();if(frame===trajectory.frames.length-1){stop();persist();}},160);
+  });
+  function restore(saved){
+    if(!saved)return;
+    const m=saved.modelContent || {},p=saved.privateContent || {};
+    if(names.includes(m.experiment))run.value=m.experiment;
+    if([2,4,8].includes(m.initialSeparation))distance.value=String(m.initialSeparation);
+    setStages(m.stage);frame=Math.max(0,Math.min(Number(p.frame)||0,trajectory.frames.length-1));draw();
+  }
+  setStages();restore(window.openai?.widgetState);
+  window.addEventListener('openai:set_globals',event=>{if(event.detail?.globals?.widgetState)restore(event.detail.globals.widgetState);});
+  new ResizeObserver(draw).observe(root.querySelector('.hji-plots'));
+  new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:['class','style','data-theme']});
+})();
+</script>

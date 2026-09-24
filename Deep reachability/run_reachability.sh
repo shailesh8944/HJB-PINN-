@@ -10,11 +10,18 @@ set -euo pipefail
 script_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 cd "$script_dir"
 
-python_bin="${PYTHON_BIN:-python3}"
+if [[ -n "${PYTHON_BIN:-}" ]]; then
+    python_bin="$PYTHON_BIN"
+elif [[ -x "$script_dir/../.venv/bin/python" ]]; then
+    python_bin="$script_dir/../.venv/bin/python"
+else
+    python_bin="python3"
+fi
 batch="${BATCH:-8192}"
 accum_steps="${ACCUM_STEPS:-8}"
 resume="${RESUME:-0}"
-output_dir="${OUTPUT_DIR:-output/out_hji_deepreach_paper_v2}"
+output_dir="${OUTPUT_DIR:-output/out_hji_deepreach_10s_v1}"
+export MPLCONFIGDIR="${MPLCONFIGDIR:-/tmp/hjb-pinn-matplotlib}"
 
 if (( batch < 128 || accum_steps < 1 )); then
     echo "BATCH must be at least 128 and ACCUM_STEPS must be positive." >&2
@@ -51,7 +58,7 @@ if [[ "$resume" == "1" ]]; then
     args+=(--resume)
 fi
 
-echo "Starting DeepReach paper run: microbatch=$batch, accumulation=$accum_steps, effective batch=65536"
+echo "Starting DeepReach 10 s run: microbatch=$batch, accumulation=$accum_steps, effective batch=65536"
 "$python_bin" "${args[@]}" 2>&1 | tee "$output_dir/train.log"
 status=${PIPESTATUS[0]}
 if (( status != 0 )); then

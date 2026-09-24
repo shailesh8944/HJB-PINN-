@@ -1,7 +1,7 @@
 """Hydrodynamic damping model (theta_anneal identification), shared by both
 vessels. Pure function of body-frame velocities (u,v,r) -> damping
 forces/moment and the resulting (control-independent) body acceleration."""
-from config import M11, M22, M33, M23, M32, DELTA, DAMP_SIGN
+from config import M11, M22, M33, M23, M32, DELTA, DAMP_SIGN, MASS
 
 # theta_anneal damping (dimensional), identical for both vessels
 TA = dict(
@@ -32,13 +32,27 @@ def damping(u, v, r, c=TA):
 
 def nu_dot0(u, v, r):
     """Control-independent body acceleration (tau=0), coupled sway-yaw.
-    Solves M v_dot = -C(v)v - D(v)v with the same coupled M and
-    skew-symmetric Coriolis construction as src/dynamics.py."""
+    Matches the TRUE identified force equations (7)-(9): the Coriolis/
+    centripetal terms embedded there use the PHYSICAL rigid-body mass m
+    (config.MASS) and x_G, NOT the effective (rigid+added) mass:
+        f1 (surge): ... + m v r + m x_G r^2
+        f2 (sway) : ... - m u r
+        f3 (yaw)  : ... - m x_G u r
+    With the body origin at the centre of mass (x_G = 0) the x_G terms vanish,
+    so the control-independent RHS (tau=0, D subtracted) is
+        b_u = -X_D + m v r      (surge)
+        b_v = -Y_D - m u r      (sway)
+        b_r = -N_D              (yaw: NO Coriolis moment)
+    The identified theta_anneal polynomial is damping D(v)v only; the physical
+    Coriolis coupling is the rigid-body m v r / m u r above. Building C(v) from
+    the effective mass matrix (standard-Fossen general form) instead would
+    inject a phantom (M11-M22)uv yaw moment that is absent from (7)-(9) and
+    drives the turning circle into an unphysical spiral. The effective matrix M
+    (rigid + added mass) is still used only for the inversion (denominator)."""
     X, Y, N = damping(u, v, r, TA)
-    a = M22 * v + M23 * r
-    b_u = DAMP_SIGN * X + a * r
-    b_v = DAMP_SIGN * Y - M11 * u * r
-    b_r = DAMP_SIGN * N - a * u + M11 * u * v
+    b_u = DAMP_SIGN * X + MASS * v * r
+    b_v = DAMP_SIGN * Y - MASS * u * r
+    b_r = DAMP_SIGN * N
     du = b_u / M11
     dv = (M33 * b_v - M23 * b_r) / DELTA
     dr = (-M32 * b_v + M22 * b_r) / DELTA

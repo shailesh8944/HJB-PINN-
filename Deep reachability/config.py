@@ -23,7 +23,7 @@ ALPHA_R    = ARM * FMAX / math.sqrt(2.0)
 SIG0, SIG1 = ALPHA_U ** 2, ALPHA_R ** 2
 EPS_H      = 1.0e-6                              # rounds the Hamiltonian norm corner
 R_COLLIDE  = 1.0                                 # collision radius [m]
-T_HORIZON  = 20.0                                # reachability horizon [s]
+T_HORIZON  = 10.0                                # staged reachability target [s]
 DAMP_SIGN  = -1.0                                # D(v)v subtracted
 
 # state indices: zeta = [X, Y, psi_rel, u_e, v_e, u_i, v_i, r_e, r_i]
