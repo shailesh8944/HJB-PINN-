@@ -22,12 +22,12 @@ numerical plant and is not independent sea-trial validation.
 For this analytical benchmark, each vessel uses constant-speed Dubins
 kinematics:
 
-\[
+$$
 \dot X_i=U\cos\psi_i,\qquad
 \dot Y_i=U\sin\psi_i,\qquad
 \dot\psi_i=\omega_i,
 \qquad |\omega_i|\leq\omega_{\max},
-\]
+$$
 
 where $i\in\{E,P\}$ denotes evader and pursuer. Surge, sway, yaw-rate and
 thruster transients are deliberately removed so an independent analytical
@@ -46,25 +46,25 @@ benchmark sets
 At total surge force $12\,\mathrm{N}$ and yaw moment
 $\pm1.2356379\,\mathrm{N\,m}$, the corrected model gives
 
-\[
+$$
 U=0.9386667404\ \mathrm{m/s},\qquad
 \omega_{\max}=0.4550997087\ \mathrm{rad/s}.
-\]
+$$
 
 The positive and negative turn radii are identical:
 
-\[
+$$
 R=\frac{U}{\omega_{\max}}=2.0625518373\ \mathrm{m}.
-\]
+$$
 
 With collision radius $\rho=1\,\mathrm{m}$ and physical horizon
 $T_f=10\,\mathrm{s}$,
 
-\[
+$$
 \beta=\frac{\rho}{R}=0.4848362993,
 \qquad
 \tau_f=\omega_{\max}T_f=4.5509970874.
-\]
+$$
 
 The separately calculated straight equilibrium speed is
 $0.7780101948\,\mathrm{m/s}$. The reduction uses the turning resultant speed
@@ -75,71 +75,71 @@ known limitation of the constant-speed model.
 
 Let
 
-\[
+$$
 p_i=\begin{bmatrix}X_i\\Y_i\end{bmatrix},\qquad
 h(\psi_i)=\begin{bmatrix}\cos\psi_i\\\sin\psi_i\end{bmatrix},
 \qquad \dot p_i=Uh(\psi_i).
-\]
+$$
 
 Place the evader at the origin and express the pursuer position in the evader
 body frame:
 
-\[
+$$
 r=\begin{bmatrix}x_d\\y_d\end{bmatrix}
 =R(-\psi_E)(p_P-p_E),
 \qquad
 \theta=\psi_P-\psi_E,
-\]
+$$
 
 with
 
-\[
+$$
 R(\alpha)=
 \begin{bmatrix}
 \cos\alpha&-\sin\alpha\\
 \sin\alpha& \cos\alpha
 \end{bmatrix}.
-\]
+$$
 
 Thus $x_d$ is forward distance in the evader frame, $y_d$ is lateral
 distance, and $\theta$ is pursuer heading minus evader heading.
 
 Let $J=\left[\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\right]$. Since
 
-\[
+$$
 \frac{d}{dt}R(-\psi_E)=-\omega_EJR(-\psi_E),
-\]
+$$
 
 differentiating the relative position gives
 
-\[
+$$
 \dot r=-\omega_EJr
 +R(-\psi_E)U[h(\psi_P)-h(\psi_E)].
-\]
+$$
 
 In the evader frame,
 
-\[
+$$
 R(-\psi_E)h(\psi_E)=\begin{bmatrix}1\\0\end{bmatrix},\qquad
 R(-\psi_E)h(\psi_P)=\begin{bmatrix}\cos\theta\\\sin\theta\end{bmatrix},
-\]
+$$
 
 and
 
-\[
+$$
 -\omega_EJr=\begin{bmatrix}\omega_Ey_d\\-\omega_Ex_d\end{bmatrix}.
-\]
+$$
 
 Therefore
 
-\[
+$$
 \boxed{
 \begin{aligned}
 \dot x_d&=-U+U\cos\theta+\omega_Ey_d,\\
 \dot y_d&=U\sin\theta-\omega_Ex_d,\\
 \dot\theta&=\omega_P-\omega_E.
 \end{aligned}}
-\]
+$$
 
 The cross terms arise because the coordinate frame rotates with the evader.
 
@@ -147,20 +147,20 @@ The cross terms arise because the coordinate frame rotates with the evader.
 
 Define
 
-\[
+$$
 x=\frac{x_d}{R},\quad y=\frac{y_d}{R},\quad
 s=\omega_{\max}t=\frac{U}{R}t,
-\]
+$$
 
-\[
+$$
 \nu_E=\frac{\omega_E}{\omega_{\max}},\qquad
 \nu_P=\frac{\omega_P}{\omega_{\max}},
 \qquad \nu_E,\nu_P\in[-1,1].
-\]
+$$
 
 Since $R=U/\omega_{\max}$, the normalized dynamics are
 
-\[
+$$
 \boxed{
 \begin{aligned}
 x'&=-1+\cos\theta+\nu_Ey,\\
@@ -168,7 +168,7 @@ y'&=\sin\theta-\nu_Ex,\\
 \theta'&=\nu_P-\nu_E,
 \end{aligned}}
 \qquad z=(x,y,\theta),
-\]
+$$
 
 where prime denotes differentiation with respect to forward normalized time
 $s$. These equations are implemented in `asv_problem.py` through their
@@ -178,82 +178,83 @@ Hamiltonian.
 
 The normalized collision target is
 
-\[
+$$
 \mathcal T=\{(x,y,\theta):x^2+y^2\leq\beta^2\}.
-\]
+$$
 
 Its signed-distance function is
 
-\[
+$$
 \boxed{\ell(z)=\sqrt{x^2+y^2}-\beta.}
-\]
+$$
 
 Hence $\ell<0$ means collision, $\ell=0$ is the target boundary, and
 $\ell>0$ means separation.
 
 For available look-back horizon $\tau$, the lower-game value is conceptually
 
-\[
+$$
 V(z,\tau)=
 \sup_{\nu_E(\cdot)}\inf_{\nu_P(\cdot)}
 \min_{0\leq s\leq\tau}\ell(z(s)),
-\]
+$$
 
 with the usual nonanticipative strategy interpretation. The evader maximizes
 separation; the pursuer minimizes it. The backward reachable tube is
 
-\[
+$$
 \boxed{\mathcal B(\tau)=\{z:V(z,\tau)\leq0\}},
 \qquad V(z,0)=\ell(z).
-\]
+$$
 
 ## 4. Hamiltonian and saddle controls
 
-Let $p=\nabla_zV=(V_x,V_y,V_\theta)$. Taking $p^Tf$ gives
+Let $p=\nabla_zV=(V_x,V_y,V_\theta)$. Taking the inner product
+$p^\top f$ gives
 
-\[
+$$
 \begin{aligned}
-p^Tf={}&V_x(-1+\cos\theta)+V_y\sin\theta\\
-&+\nu_E(V_xy-V_yx-V_\theta)+\nu_PV_\theta.
+p^\top f={}&V_x(-1+\cos\theta)+V_y\sin\theta\\
+&+\nu_E\left(V_x\,y-V_y\,x-V_\theta\right)+\nu_PV_\theta.
 \end{aligned}
-\]
+$$
 
 Define the evader switching function
 
-\[
-\boxed{A=V_xy-V_yx-V_\theta.}
-\]
+$$
+\boxed{A=V_x\,y-V_y\,x-V_\theta.}
+$$
 
 The Isaacs Hamiltonian is
 
-\[
+$$
 H(z,p)=\max_{\nu_E\in[-1,1]}
-\min_{\nu_P\in[-1,1]}p^Tf.
-\]
+\min_{\nu_P\in[-1,1]}p^\top f.
+$$
 
 Because the inputs are separate and affine,
 
-\[
+$$
 \max_{\nu_E}\nu_EA=|A|,
 \qquad
 \min_{\nu_P}\nu_PV_\theta=-|V_\theta|.
-\]
+$$
 
 Therefore
 
-\[
+$$
 \boxed{
 H=V_x(-1+\cos\theta)+V_y\sin\theta
-+|V_xy-V_yx-V_\theta|-|V_\theta|.}
-\]
++\left|V_x\,y-V_y\,x-V_\theta\right|-|V_\theta|.}
+$$
 
 Away from switching surfaces, the optimal controls are
 
-\[
+$$
 \boxed{
-\nu_E^*=\operatorname{sign}(A),\qquad
-\nu_P^*=-\operatorname{sign}(V_\theta).}
-\]
+\nu_E^\star=\operatorname{sign}(A),\qquad
+\nu_P^\star=-\operatorname{sign}(V_\theta).}
+$$
 
 At $A=0$ or $V_\theta=0$, the corresponding control is set-valued.
 `test_math.py` compares the closed Hamiltonian with all four explicit control
@@ -263,11 +264,11 @@ corners; the maximum recorded algebra error is below $10^{-6}$.
 
 Using positive look-back time, the backward-reachable-tube equation is
 
-\[
+$$
 \boxed{
 \max\left(V_\tau-H(z,\nabla V),\;V-\ell(z)\right)=0,
 \qquad V(z,0)=\ell(z).}
-\]
+$$
 
 It contains two branches:
 
@@ -310,37 +311,37 @@ $\sigma\in\{-1,+1\}$. Direct integration gives the three families used in
 **Family 1: opposite saturated controls.** With
 $\theta_t=\theta_0+2\sigma t$,
 
-\[
+$$
 \begin{aligned}
 x(t)&=x_0\cos t+\sigma[1-\cos t+y_0\sin t
 +\cos\theta_t-\cos(\theta_0+\sigma t)],\\
 y(t)&=y_0\cos t+\sin t-\sigma[x_0\sin t
 +\sin\theta_t-\sin(\theta_0+\sigma t)].
 \end{aligned}
-\]
+$$
 
 **Family 2: equal saturated controls.** Here $\theta_t=\theta_0$,
 
-\[
+$$
 \begin{aligned}
 x(t)&=x_0\cos t+\sigma[1-\cos t+y_0\sin t
 -\cos\theta_0+\cos(\theta_0+\sigma t)],\\
 y(t)&=y_0\cos t+\sin t-\sigma[x_0\sin t
 -\sin\theta_0+\sin(\theta_0+\sigma t)].
 \end{aligned}
-\]
+$$
 
 **Family 3: pursuer straight and evader saturated.** With
 $\theta_t=\theta_0+\sigma t$,
 
-\[
+$$
 \begin{aligned}
 x(t)&=x_0\cos t-t\sin\theta_t
 +\sigma(1-\cos t+y_0\sin t),\\
 y(t)&=y_0\cos t-t\cos\theta_t
 +\sin t-\sigma x_0\sin t.
 \end{aligned}
-\]
+$$
 
 `two_stage` composes two such segments at a control switch.
 
@@ -348,27 +349,27 @@ y(t)&=y_0\cos t-t\cos\theta_t
 
 An active parameterization of the capture-circle contact states is
 
-\[
+$$
 \boxed{
 z_f(\psi)=
 [-\beta\sin\psi,\;-\beta\cos\psi,\;2\psi]^T.}
-\]
+$$
 
 Retrograde propagation from these states generates the barrier branches. For a
 fixed nonpositive heading, there are two possible left and two possible right
 constructions. Their explicit endpoint maps are implemented by `cross_xy` as
 $C_L^{(i)}(t_{2+})$ and $C_R^{(j)}(t_{2-})$. The crossover solves
 
-\[
+$$
 \boxed{C_L^{(i)}(t_{2+})-C_R^{(j)}(t_{2-})=0.}
-\]
+$$
 
 For the first case pair, the implied first-switch times are
 
-\[
+$$
 t_{1+}=2t_{2+}-(2\pi+\theta),\qquad
 t_{1-}=2t_{2-}+\theta.
-\]
+$$
 
 Negative durations and switches outside their segment are rejected. The code
 changes the left or right case and resolves until it finds a physically valid
@@ -414,16 +415,16 @@ grid values. The reference is used only after training.
 The frozen run uses `DeepReachReferenceValue` with input
 $(x,y,\theta,\tau)$. State coordinates are normalized over
 
-\[
+$$
 [-1.5,4.0]\times[-2.5,2.5]\times[-\pi,\pi].
-\]
+$$
 
 The network has four sine hidden layers, 512 neurons per layer, SIREN frequency
 $\omega_0=30$, and one scalar output. Its value parameterization is
 
-\[
+$$
 \boxed{V_\phi(z,\tau)=\ell(z)+25\tau N_\phi(\widehat z,\tau).}
-\]
+$$
 
 Therefore $V_\phi(z,0)=\ell(z)$ for every set of weights: the terminal
 condition is exact. The factor `25` scales the learned correction; it does not
@@ -447,10 +448,10 @@ HJI equation is enforced. It does not include an analytical target value.
 
 At optimization step $k$ of $K=100{,}000$,
 
-\[
+$$
 \boxed{
 \tau_{\max}^{(k)}=4.5509970874\frac{k}{100{,}000}.}
-\]
+$$
 
 | Step | Normalized horizon | Physical horizon |
 |---:|---:|---:|
@@ -471,16 +472,16 @@ terminal condition and progressively extends to ten seconds.
 
 For each collocation point,
 
-\[
+$$
 r_{\mathrm{VI}}=
 \max(V_\tau-H(z,\nabla V),\;V-\ell(z)).
-\]
+$$
 
 The batch objective is
 
-\[
+$$
 \boxed{\mathcal L(\phi)=\sum_{i=1}^{65,000}|r_{\mathrm{VI}}^{(i)}|.}
-\]
+$$
 
 Adam uses learning rate $2\times10^{-5}$. The seed-0 run used 100,000 updates
 and took about 3.28 hours on the recorded RTX A4000. The method is a PINN
@@ -497,12 +498,12 @@ contour. The analytical curve is generated independently.
 For analytical points $A$ and neural points $P$, the symmetric Chamfer error
 is
 
-\[
+$$
 d_{SC}=\frac12\left[
 \frac1{|A|}\sum_{a\in A}\min_{p\in P}\|a-p\|_2+
 \frac1{|P|}\sum_{p\in P}\min_{a\in A}\|p-a\|_2
 \right].
-\]
+$$
 
 ![Twenty-three heading comparison](results/independent_validation_seed0_100k/analytical_23_headings.png)
 
