@@ -1,0 +1,69 @@
+{
+  "baseline_100k": {
+    "seed0_mean": 0.489704534,
+    "seed1_mean": 0.4728963424
+  },
+  "screens_25k": {
+    "orientation_10": 0.3011,
+    "orientation_25": 0.2794,
+    "orientation_25_early": 0.272,
+    "orientation_25_low_lr": 0.2872,
+    "orientation_25_slow": 0.3486,
+    "orientation_35": 0.268,
+    "orientation_35_early": 0.25758603
+  },
+  "selected": {
+    "orientation_fraction": 0.35,
+    "curriculum_fraction": 0.3,
+    "steps": 25000,
+    "seed0_mean": 0.25758603,
+    "seed0_max": 0.4258734687,
+    "seed1_mean": 0.273581769,
+    "seed1_max": 0.4412340983
+  },
+  "long_run_check": {
+    "steps": 100000,
+    "seed0_mean": 0.3471,
+    "seed1_mean": 0.3289,
+    "conclusion": "Contour accuracy degraded after the 25k optimum; use analytical early stopping for KCS."
+  },
+  "baseline_geometry": {
+    "seed0": {
+      "symmetric_chamfer": 0.4897045340303197,
+      "analytical_to_pinn_mean": 0.5250537568285447,
+      "pinn_to_analytical_mean": 0.4543553112320949,
+      "symmetric_p95": 1.4857242146079461
+    },
+    "seed1": {
+      "symmetric_chamfer": 0.47289634241521245,
+      "analytical_to_pinn_mean": 0.49376187366435964,
+      "pinn_to_analytical_mean": 0.45203081116606525,
+      "symmetric_p95": 1.4629121011493564
+    }
+  },
+  "selected_geometry": {
+    "seed0": {
+      "symmetric_chamfer": 0.2575860300012644,
+      "analytical_to_pinn_mean": 0.1427020481527507,
+      "pinn_to_analytical_mean": 0.3724700118497782,
+      "symmetric_p95": 1.1394140670362083
+    },
+    "seed1": {
+      "symmetric_chamfer": 0.27358176902465436,
+      "analytical_to_pinn_mean": 0.16183705792501057,
+      "pinn_to_analytical_mean": 0.38532648012429827,
+      "symmetric_p95": 1.1621875616185962
+    }
+  },
+  "diagnosis": {
+    "training_mixture_vi": 0.017,
+    "heldout_uniform_full_horizon_vi_seed0": 0.128,
+    "heldout_uniform_full_horizon_vi_seed1": 0.14,
+    "orientation_sampler_outside_domain_fraction_before_fix": 0.3086,
+    "total_batch_wasted_fraction_approx": 0.108,
+    "heldout_vi_after_box_sampler_fix": 0.0791,
+    "deepreach_reference_effective_points": 65000,
+    "our_points_per_step": 2048,
+    "conclusion": "The current ASV trainer overfits its collocation distribution and is not a faithful DeepReach Air3D training configuration."
+  }
+}

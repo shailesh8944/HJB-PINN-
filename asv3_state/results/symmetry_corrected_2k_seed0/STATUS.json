@@ -1,0 +1,10 @@
+{
+  "status": "diagnostic_undertrained",
+  "calibration": "symmetry-corrected model-derived ASV",
+  "training_steps": 2000,
+  "physical_horizon_s": 10.0,
+  "normalized_horizon": 4.550997087433114,
+  "mean_symmetric_contour_error_m": 0.36909373095154135,
+  "accepted_as_pipeline_verification": false,
+  "reason": "The 2000-step contour remains distorted and contains extra zero-contour branches; use a converged training schedule before judging the architecture."
+}

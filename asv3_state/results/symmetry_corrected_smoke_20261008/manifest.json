@@ -1,0 +1,55 @@
+{
+  "method": "DeepReach-paper-Air3D-exact",
+  "analytical_or_grid_training_labels": false,
+  "problem": "reduced-3state-ASV-Merz",
+  "calibration_status": "model-derived symmetry-corrected calibration; not an independent sea-trial validation",
+  "result_status": "diagnostic_not_physical_validation",
+  "seed": 0,
+  "steps": 2,
+  "points": 128,
+  "source_points": 16,
+  "lr": 2e-05,
+  "horizon": 4.550997087433114,
+  "state_lo": [
+    -1.5,
+    -2.5,
+    -3.141592653589793
+  ],
+  "state_hi": [
+    4.0,
+    2.5,
+    3.141592653589793
+  ],
+  "physical_calibration": {
+    "source": "asv3_state/calibration.json",
+    "speed_m_s": 0.9386667404445178,
+    "turn_rate_positive_rad_s": 0.45509970874331135,
+    "turn_rate_negative_rad_s": -0.45509970874331135,
+    "symmetric_yaw_rate_limit_rad_s": 0.45509970874331135,
+    "turn_radius_m": 2.0625518373468164,
+    "collision_radius_m": 1.0,
+    "beta": 0.4848362993321708,
+    "physical_horizon_s": 10.0,
+    "straight_equilibrium_speed_m_s": 0.7780101947880378,
+    "symmetry_override": {
+      "Dy_u_absv": 0.0,
+      "Dn_u_absr": 0.0
+    }
+  },
+  "architecture": {
+    "raw_inputs": [
+      "tau",
+      "x_normalized",
+      "y_normalized",
+      "theta_normalized"
+    ],
+    "hidden": 512,
+    "sine_hidden_layers": 4,
+    "w0": 30,
+    "value_scale": 25.0
+  },
+  "loss": "sum(abs(max(V_tau-H, V-ell)))",
+  "sampling": "uniform",
+  "checkpoint": "/mnt/newvolume/HJB-PINN1/asv3_state/results/symmetry_corrected_smoke_20261008/seed0_step000002.pt",
+  "elapsed_seconds": 0.20022706408053637
+}

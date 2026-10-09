@@ -1,0 +1,26 @@
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv
+.venv/
+venv/
+*.egg-info/
+
+# training outputs and trained models (regenerable / large)
+outputs/
+out_hji/
+Deep reachability/output/
+*.pt
+train.log
+
+# LaTeX build intermediates
+*.aux
+*.log
+*.out
+*.toc
+
+# Temporary downloads, extracted papers, and reference clones
+tmp/
+
+# Active repeatability run; add final summaries explicitly after completion
+asv3_state/results/multiseed_100k/

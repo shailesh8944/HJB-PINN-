@@ -1,0 +1,13 @@
+Yun, Kunhang; Choi, Hujae; Kim, Dong Jin (2021).
+An Experimental Study on the Manoeuvrability of KCS with Different Scale Ratios by Free Running Model Test.
+Journal of the Society of Naval Architects of Korea, 58(6), 415-423.
+DOI: 10.3744/SNAK.2021.58.6.415
+License stated by publisher: CC BY-NC 3.0.
+
+Figure 8 (+35 degree starboard):
+https://www.jsnak.org/xml/31300/JSNAK_2021_v58n6_415_f008.jpg
+SHA256: bad64ff30b5d674262634e412fed57afc29f52dc851e4153aeb3661bd6278cd9
+
+Figure 9 (-35 degree port):
+https://www.jsnak.org/xml/31300/JSNAK_2021_v58n6_415_f009.jpg
+SHA256: f7805a5638519a718a6912de0509159ff69aaf04ae03c30e5f3383a76c4a7c74

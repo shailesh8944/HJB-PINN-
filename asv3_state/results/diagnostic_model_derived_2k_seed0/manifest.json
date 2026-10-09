@@ -1,0 +1,48 @@
+{
+  "method": "DeepReach-paper-Air3D-exact",
+  "analytical_or_grid_training_labels": false,
+  "problem": "reduced-3state-ASV-Merz",
+  "seed": 0,
+  "steps": 2000,
+  "points": 65000,
+  "source_points": 1000,
+  "lr": 2e-05,
+  "horizon": 3.623069898970168,
+  "state_lo": [
+    -1.5,
+    -2.5,
+    -3.141592653589793
+  ],
+  "state_hi": [
+    4.0,
+    2.5,
+    3.141592653589793
+  ],
+  "physical_calibration": {
+    "source": "Deep reachability/output/maneuver_audit/metrics.json",
+    "speed_m_s": 0.7780101947880412,
+    "turn_rate_positive_rad_s": 0.5106944025021215,
+    "turn_rate_negative_rad_s": -0.3623069898970168,
+    "symmetric_yaw_rate_limit_rad_s": 0.3623069898970168,
+    "turn_radius_m": 2.1473783738182504,
+    "collision_radius_m": 1.0,
+    "beta": 0.46568411612616806,
+    "physical_horizon_s": 10.0
+  },
+  "architecture": {
+    "raw_inputs": [
+      "tau",
+      "x_normalized",
+      "y_normalized",
+      "theta_normalized"
+    ],
+    "hidden": 512,
+    "sine_hidden_layers": 4,
+    "w0": 30,
+    "value_scale": 25.0
+  },
+  "loss": "sum(abs(max(V_tau-H, V-ell)))",
+  "sampling": "uniform",
+  "checkpoint": "/mnt/newvolume/HJB-PINN1/asv3_state/results/deepreach_2k_seed0/seed0_step002000.pt",
+  "elapsed_seconds": 239.491856463952
+}

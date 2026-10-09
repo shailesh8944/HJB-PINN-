@@ -1,0 +1,26 @@
+{
+  "checkpoint": "/mnt/newvolume/HJB-PINN1/hji_verification/five_state/results/published_35deg_wiring_2k/seed0_step002000.pt",
+  "step": 2000,
+  "last_history": {
+    "step": 2000,
+    "vi_mean": 0.051448334008455276,
+    "vi_p95": 0.16469435393810272,
+    "horizon": 2.5
+  },
+  "tau": 2.5,
+  "slice_rate_pairs": [
+    [
+      0.0,
+      0.0
+    ],
+    [
+      -0.5,
+      0.5
+    ],
+    [
+      0.5,
+      -0.5
+    ]
+  ],
+  "physical_max_yaw_rate_deg_s": 2.46114825741439
+}
