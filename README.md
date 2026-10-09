@@ -20,75 +20,65 @@ evader policy. The full neural solver uses the HJI formulation in
 For either vessel,
 
 $$
-\eta=\begin{bmatrix}x&y&\psi\end{bmatrix}^{\!\top},
+\eta=(x,y,\psi)^{\top},
 \qquad
-\nu=\begin{bmatrix}u&v&r\end{bmatrix}^{\!\top},
+\nu=(u,v,r)^{\top}.
 $$
 
 where $u$, $v$, and $r$ are surge velocity, sway velocity, and yaw rate. The
 kinematics are
 
 $$
-\dot\eta=
-\begin{bmatrix}
-\cos\psi&-\sin\psi&0\\
-\sin\psi& \cos\psi&0\\
-0&0&1
-\end{bmatrix}\nu.
+\dot x=u\cos\psi-v\sin\psi,
+\qquad
+\dot y=u\sin\psi+v\cos\psi,
+\qquad
+\dot\psi=r.
 $$
 
 The manoeuvring equation is
 
 $$
-\boxed{
 M\dot\nu+C(\nu)\nu+D(\nu)\nu=\tau,
 \qquad
-\dot\nu=M^{-1}\!\left[\tau-C(\nu)\nu-D(\nu)\nu\right],}
+\dot\nu=M^{-1}[\tau-C(\nu)\nu-D(\nu)\nu],
 $$
 
 with generalized force
 
 $$
-\tau=\begin{bmatrix}\tau_u&0&\tau_r\end{bmatrix}^{\!\top}.
+\tau=(\tau_u,0,\tau_r)^{\top}.
 $$
 
 ### Mass, Coriolis, and damping
 
-The full HJI solver uses
+The full HJI solver uses the following mass matrix. The table entries are the
+elements of $M$ in the $(u,v,r)$ order.
 
-$$
-M=
-\begin{bmatrix}
-M_{11}&0&0\\
-0&M_{22}&M_{23}\\
-0&M_{32}&M_{33}
-\end{bmatrix}
-=
-\begin{bmatrix}
-21.7200&0&0\\
-0&29.2140&0.7626\\
-0&0.7614&2.8632
-\end{bmatrix}.
-$$
+|  | Surge $u$ | Sway $v$ | Yaw $r$ |
+|---|---:|---:|---:|
+| **Surge $u$** | $M_{11}=21.7200$ | $0$ | $0$ |
+| **Sway $v$** | $0$ | $M_{22}=29.2140$ | $M_{23}=0.7626$ |
+| **Yaw $r$** | $0$ | $M_{32}=0.7614$ | $M_{33}=2.8632$ |
 
 Define $\Delta=M_{22}M_{33}-M_{23}M_{32}$. A yaw moment changes both sway and
 yaw acceleration:
 
 $$
-\begin{bmatrix}\dot v\\\dot r\end{bmatrix}_{\tau_r}
-=\frac{1}{\Delta}
-\begin{bmatrix}-M_{23}\\M_{22}\end{bmatrix}\tau_r.
+(\dot v)_{\tau_r}=-\frac{M_{23}}{\Delta}\tau_r,
+\qquad
+(\dot r)_{\tau_r}=\frac{M_{22}}{\Delta}\tau_r.
 $$
 
 The HJI implementation evaluates
 
 $$
 C(\nu)\nu=
-\begin{bmatrix}
--(M_{22}v+M_{23}r)r\\
-M_{11}ur\\
+(
+-(M_{22}v+M_{23}r)r,\;
+M_{11}ur,\;
 (M_{22}v+M_{23}r)u-M_{11}uv
-\end{bmatrix}.
+)^{\top}.
 $$
 
 The identified damping is $D(\nu)\nu=[X_D,Y_D,N_D]^\top$, where
@@ -125,16 +115,15 @@ The lateral arm is $d=0.21\ \mathrm{m}$. The allocation and inverse allocation
 are
 
 $$
-\boxed{
 \tau_u=F_p+F_s,
 \qquad
-\tau_r=d(F_p-F_s),}
+\tau_r=d(F_p-F_s),
 $$
 
 $$
-F_p=\frac12\left(\tau_u+\frac{\tau_r}{d}\right),
+F_p=\frac12(\tau_u+\frac{\tau_r}{d}),
 \qquad
-F_s=\frac12\left(\tau_u-\frac{\tau_r}{d}\right).
+F_s=\frac12(\tau_u-\frac{\tau_r}{d}).
 $$
 
 The exact feasible region in $(\tau_u,\tau_r)$ is a diamond:
@@ -142,7 +131,7 @@ The exact feasible region in $(\tau_u,\tau_r)$ is a diamond:
 $$
 0\leq\tau_u\leq2F_{\max},
 \qquad
-|\tau_r|\leq d\min\!\left(\tau_u,2F_{\max}-\tau_u\right).
+|\tau_r|\leq d\min(\tau_u,2F_{\max}-\tau_u).
 $$
 
 Numerically,
@@ -162,28 +151,26 @@ forward-only port and starboard forces.
 Its center and semi-axes are
 
 $$
-\bar\tau=
-\begin{bmatrix}F_{\max}\\0\end{bmatrix},
+\bar\tau=(F_{\max},0)^{\top},
 \qquad
 \alpha_u=\frac{F_{\max}}{\sqrt2}=12.620515\ \mathrm{N},
 \qquad
 \alpha_r=\frac{dF_{\max}}{\sqrt2}=2.650308\ \mathrm{N\,m}.
 $$
 
-With $\Sigma=\operatorname{diag}(\alpha_u^2,\alpha_r^2)$, the control set is
+The matrix $\Sigma$ has diagonal entries $\Sigma_{11}=\alpha_u^2$ and
+$\Sigma_{22}=\alpha_r^2$, with zero off-diagonal entries. The ellipse is
+defined by
 
 $$
-\boxed{
-\mathcal U_{\mathrm{ell}}
-=\left\{\tau:\ (\tau-\bar\tau)^\top
-\Sigma^{-1}(\tau-\bar\tau)\leq1\right\}.}
+(\tau-\bar\tau)^\top\Sigma^{-1}(\tau-\bar\tau)\leq1.
 $$
 
 Equivalently,
 
 $$
-\left(\frac{\tau_u-F_{\max}}{\alpha_u}\right)^2
-+\left(\frac{\tau_r}{\alpha_r}\right)^2\leq1.
+(\frac{\tau_u-F_{\max}}{\alpha_u})^2
++(\frac{\tau_r}{\alpha_r})^2\leq1.
 $$
 
 This is a conservative actuator approximation. The current model holds the
@@ -195,11 +182,7 @@ The pursuer is denoted by $i$ and the evader by $e$. The evader position is
 expressed in the pursuer body frame:
 
 $$
-\boxed{
-\zeta=
-\begin{bmatrix}
-X&Y&\psi&u_e&v_e&u_i&v_i&r_e&r_i
-\end{bmatrix}^{\!\top}\in\mathbb R^9,}
+\zeta=(X,Y,\psi,u_e,v_e,u_i,v_i,r_e,r_i)^{\top}.
 $$
 
 where $\psi=\psi_e-\psi_i$. The relative kinematics are
@@ -216,26 +199,22 @@ For $j\in\{i,e\}$,
 
 $$
 \dot\nu_j=M^{-1}
-\left[\tau_j-C(\nu_j)\nu_j-D(\nu_j)\nu_j\right].
+[\tau_j-C(\nu_j)\nu_j-D(\nu_j)\nu_j].
 $$
 
 Separating the thrust-independent terms produces
 
 $$
-\boxed{
-\dot\zeta=a_0(\zeta)+G_i\tau_i+G_e\tau_e.}
+\dot\zeta=a_0(\zeta)+G_i\tau_i+G_e\tau_e.
 $$
 
-For either vessel, the velocity-state input block is
+For either vessel, the velocity-state input block $G_\nu$ is:
 
-$$
-G_\nu=
-\begin{bmatrix}
-1/M_{11}&0\\
-0&-M_{23}/\Delta\\
-0&M_{22}/\Delta
-\end{bmatrix}.
-$$
+| Velocity row | Surge-force column $\tau_u$ | Yaw-moment column $\tau_r$ |
+|---|---:|---:|
+| $\dot u$ | $1/M_{11}$ | $0$ |
+| $\dot v$ | $0$ | $-M_{23}/\Delta$ |
+| $\dot r$ | $0$ | $M_{22}/\Delta$ |
 
 $G_i$ and $G_e$ place this block in the corresponding pursuer and evader
 velocity rows of the nine-state system.
@@ -245,8 +224,7 @@ velocity rows of the nine-state system.
 For collision radius $\rho=1\ \mathrm{m}$, the target function is
 
 $$
-\boxed{
-\ell(\zeta)=\sqrt{X^2+Y^2}-\rho.}
+\ell(\zeta)=\sqrt{X^2+Y^2}-\rho.
 $$
 
 With terminal time zero, backward time $t\in[-T,0]$, and $T=20\ \mathrm{s}$,
@@ -268,25 +246,25 @@ $$
 H(\zeta,p)
 =\min_{\tau_i\in\mathcal U_{\mathrm{ell}}}
 \max_{\tau_e\in\mathcal U_{\mathrm{ell}}}
-p^\top\left(a_0+G_i\tau_i+G_e\tau_e\right).
+p^\top(a_0+G_i\tau_i+G_e\tau_e).
 $$
 
 Define the two control-costate directions
 
 $$
 c_i=G_i^\top p
-=\begin{bmatrix}
-p_{u_i}/M_{11}\\
+=(
+p_{u_i}/M_{11},\;
 (M_{22}p_{r_i}-M_{23}p_{v_i})/\Delta
-\end{bmatrix},
+)^{\top},
 $$
 
 $$
 c_e=G_e^\top p
-=\begin{bmatrix}
-p_{u_e}/M_{11}\\
+=(
+p_{u_e}/M_{11},\;
 (M_{22}p_{r_e}-M_{23}p_{v_e})/\Delta
-\end{bmatrix}.
+)^{\top}.
 $$
 
 For numerical stability,
@@ -299,11 +277,10 @@ $$
 The Hamiltonian evaluated during training is
 
 $$
-\boxed{
 H(\zeta,p)
 =p^\top a_0(\zeta)
 +\bar\tau^\top c_i-R(c_i)
-+\bar\tau^\top c_e+R(c_e).}
++\bar\tau^\top c_e+R(c_e).
 $$
 
 Since $\bar\tau=(F_{\max},0)^\top$, the code uses
@@ -317,14 +294,13 @@ $$
 The saddle controls are
 
 $$
-\boxed{
-\tau_i^*=\bar\tau-\frac{\Sigma c_i}{R(c_i)},
+\tau_{i}^{\star}=\bar\tau-\frac{\Sigma c_i}{R(c_i)},
 \qquad
-\tau_e^*=\bar\tau+\frac{\Sigma c_e}{R(c_e)}.}
+\tau_{e}^{\star}=\bar\tau+\frac{\Sigma c_e}{R(c_e)}.
 $$
 
 Before training, the code checks the closed form against explicit sampling of
-3,000 ellipse points. It also converts $\tau_i^*$ and $\tau_e^*$ back to
+3,000 ellipse points. It also converts $\tau_{i}^{\star}$ and $\tau_{e}^{\star}$ back to
 $F_p,F_s$ and verifies the physical thruster limits.
 
 ## 7. HJI variational inequality
@@ -332,17 +308,16 @@ $F_p,F_s$ and verifies the physical thruster limits.
 The backward reachable tube solves
 
 $$
-\boxed{
-\min\left\{
-V_t(\zeta,t)+H\!\left(\zeta,\nabla_\zeta V\right),
+\min(
+V_t(\zeta,t)+H(\zeta,\nabla_\zeta V),
 \ \ell(\zeta)-V(\zeta,t)
-\right\}=0,}
+)=0,
 $$
 
 with terminal condition
 
 $$
-\boxed{V(\zeta,0)=\ell(\zeta).}
+V(\zeta,0)=\ell(\zeta).
 $$
 
 The obstacle term $\ell-V$ makes the solution a tube. A state that can reach
@@ -371,13 +346,12 @@ $$
 The periodic heading is encoded as $(\cos\psi,\sin\psi)$. All other inputs are
 scaled to $[-1,1]$, so the first layer receives 11 features.
 
-The exact-terminal parameterization is
+Define the softplus function as $s(q)=\ln(1+e^q)$. The exact-terminal
+parameterization is
 
 $$
-\boxed{
 V_\theta(\zeta,t)
-=\ell(\zeta)+t\,\operatorname{softplus}
-\!\left(N_\theta(\zeta,t)\right).}
+=\ell(\zeta)+t\,s(N_\theta(\zeta,t)).
 $$
 
 Because $t\leq0$ and softplus is nonnegative,
@@ -409,8 +383,8 @@ fraction $f_c=0.5$. The active horizon is
 
 $$
 T_k=10^{-3}+T\,
-\min\!\left(1,
-\max\!\left(0,\frac{k-k_w}{f_cK}\right)\right),
+\min(1,
+\max(0,\frac{k-k_w}{f_cK})),
 \qquad
 t\sim\mathcal U[-T_k,0].
 $$
@@ -421,16 +395,15 @@ at the full horizon for 65,000 updates.
 At collocation point $q$,
 
 $$
-r_q=\min\left(
+r_q=\min(
 V_t+H(\zeta,\nabla V),\ \ell-V
-\right).
+).
 $$
 
 For batch size $B=65{,}536$, the training objective is
 
 $$
-\boxed{
-\mathcal L(\theta)=\frac1B\sum_{q=1}^{B}r_q^2.}
+\mathcal L(\theta)=\frac1B\sum_{q=1}^{B}r_q^2.
 $$
 
 | Training setting | Value |

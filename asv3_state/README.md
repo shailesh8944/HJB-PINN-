@@ -76,35 +76,35 @@ known limitation of the constant-speed model.
 Let
 
 $$
-p_i=\begin{bmatrix}X_i\\Y_i\end{bmatrix},\qquad
-h(\psi_i)=\begin{bmatrix}\cos\psi_i\\\sin\psi_i\end{bmatrix},
-\qquad \dot p_i=Uh(\psi_i).
+p_i=(X_i,Y_i)^{\top},
+\qquad
+h(\psi_i)=(\cos\psi_i,\sin\psi_i)^{\top},
+\qquad
+\dot p_i=Uh(\psi_i).
 $$
 
 Place the evader at the origin and express the pursuer position in the evader
 body frame:
 
 $$
-r=\begin{bmatrix}x_d\\y_d\end{bmatrix}
-=R(-\psi_E)(p_P-p_E),
+r=(x_d,y_d)^{\top}=R(-\psi_E)(p_P-p_E),
 \qquad
 \theta=\psi_P-\psi_E,
 $$
 
-with
+For any vector $q=(q_x,q_y)^{\top}$, rotation through angle $\alpha$ is
 
 $$
-R(\alpha)=
-\begin{bmatrix}
-\cos\alpha&-\sin\alpha\\
-\sin\alpha& \cos\alpha
-\end{bmatrix}.
+R(\alpha)q=
+(q_x\cos\alpha-q_y\sin\alpha,\;
+q_x\sin\alpha+q_y\cos\alpha)^{\top}.
 $$
 
 Thus $x_d$ is forward distance in the evader frame, $y_d$ is lateral
 distance, and $\theta$ is pursuer heading minus evader heading.
 
-Let $J=\left[\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\right]$. Since
+Let $J$ denote the 90-degree rotation $J(q_x,q_y)^{\top}=(-q_y,q_x)^{\top}$.
+Since
 
 $$
 \frac{d}{dt}R(-\psi_E)=-\omega_EJR(-\psi_E),
@@ -120,25 +120,25 @@ $$
 In the evader frame,
 
 $$
-R(-\psi_E)h(\psi_E)=\begin{bmatrix}1\\0\end{bmatrix},\qquad
-R(-\psi_E)h(\psi_P)=\begin{bmatrix}\cos\theta\\\sin\theta\end{bmatrix},
+R(-\psi_E)h(\psi_E)=(1,0)^{\top},
+\qquad
+R(-\psi_E)h(\psi_P)=(\cos\theta,\sin\theta)^{\top},
 $$
 
 and
 
 $$
--\omega_EJr=\begin{bmatrix}\omega_Ey_d\\-\omega_Ex_d\end{bmatrix}.
+-\omega_EJr=(\omega_E\,y_d,-\omega_E\,x_d)^{\top}.
 $$
 
 Therefore
 
 $$
-\boxed{
 \begin{aligned}
-\dot x_d&=-U+U\cos\theta+\omega_Ey_d,\\
-\dot y_d&=U\sin\theta-\omega_Ex_d,\\
+\dot x_d&=-U+U\cos\theta+\omega_E\,y_d,\\
+\dot y_d&=U\sin\theta-\omega_E\,x_d,\\
 \dot\theta&=\omega_P-\omega_E.
-\end{aligned}}
+\end{aligned}
 $$
 
 The cross terms arise because the coordinate frame rotates with the evader.
@@ -161,12 +161,11 @@ $$
 Since $R=U/\omega_{\max}$, the normalized dynamics are
 
 $$
-\boxed{
 \begin{aligned}
-x'&=-1+\cos\theta+\nu_Ey,\\
-y'&=\sin\theta-\nu_Ex,\\
+x'&=-1+\cos\theta+\nu_E\,y,\\
+y'&=\sin\theta-\nu_E\,x,\\
 \theta'&=\nu_P-\nu_E,
-\end{aligned}}
+\end{aligned}
 \qquad z=(x,y,\theta),
 $$
 
@@ -179,13 +178,13 @@ Hamiltonian.
 The normalized collision target is
 
 $$
-\mathcal T=\{(x,y,\theta):x^2+y^2\leq\beta^2\}.
+\mathcal T:\quad x^2+y^2\leq\beta^2.
 $$
 
 Its signed-distance function is
 
 $$
-\boxed{\ell(z)=\sqrt{x^2+y^2}-\beta.}
+\ell(z)=\sqrt{x^2+y^2}-\beta.
 $$
 
 Hence $\ell<0$ means collision, $\ell=0$ is the target boundary, and
@@ -203,7 +202,7 @@ with the usual nonanticipative strategy interpretation. The evader maximizes
 separation; the pursuer minimizes it. The backward reachable tube is
 
 $$
-\boxed{\mathcal B(\tau)=\{z:V(z,\tau)\leq0\}},
+\mathcal B(\tau):\quad V(z,\tau)\leq0,
 \qquad V(z,0)=\ell(z).
 $$
 
@@ -215,14 +214,14 @@ $p^\top f$ gives
 $$
 \begin{aligned}
 p^\top f={}&V_x(-1+\cos\theta)+V_y\sin\theta\\
-&+\nu_E\left(V_x\,y-V_y\,x-V_\theta\right)+\nu_PV_\theta.
+&+\nu_E(V_x\,y-V_y\,x-V_\theta)+\nu_P\,V_\theta.
 \end{aligned}
 $$
 
 Define the evader switching function
 
 $$
-\boxed{A=V_x\,y-V_y\,x-V_\theta.}
+A=V_x\,y-V_y\,x-V_\theta.
 $$
 
 The Isaacs Hamiltonian is
@@ -235,25 +234,24 @@ $$
 Because the inputs are separate and affine,
 
 $$
-\max_{\nu_E}\nu_EA=|A|,
+\max_{\nu_E}\nu_E\,A=|A|,
 \qquad
-\min_{\nu_P}\nu_PV_\theta=-|V_\theta|.
+\min_{\nu_P}\nu_P\,V_\theta=-|V_\theta|.
 $$
 
 Therefore
 
 $$
-\boxed{
 H=V_x(-1+\cos\theta)+V_y\sin\theta
-+\left|V_x\,y-V_y\,x-V_\theta\right|-|V_\theta|.}
++|V_x\,y-V_y\,x-V_\theta|-|V_\theta|.
 $$
 
 Away from switching surfaces, the optimal controls are
 
 $$
-\boxed{
-\nu_E^\star=\operatorname{sign}(A),\qquad
-\nu_P^\star=-\operatorname{sign}(V_\theta).}
+\nu_{E}^{\star}=\frac{A}{|A|},
+\qquad
+\nu_{P}^{\star}=-\frac{V_\theta}{|V_\theta|}.
 $$
 
 At $A=0$ or $V_\theta=0$, the corresponding control is set-valued.
@@ -265,9 +263,8 @@ corners; the maximum recorded algebra error is below $10^{-6}$.
 Using positive look-back time, the backward-reachable-tube equation is
 
 $$
-\boxed{
-\max\left(V_\tau-H(z,\nabla V),\;V-\ell(z)\right)=0,
-\qquad V(z,0)=\ell(z).}
+\max(V_\tau-H(z,\nabla V),\;V-\ell(z))=0,
+\qquad V(z,0)=\ell(z).
 $$
 
 It contains two branches:
@@ -350,9 +347,8 @@ $$
 An active parameterization of the capture-circle contact states is
 
 $$
-\boxed{
 z_f(\psi)=
-[-\beta\sin\psi,\;-\beta\cos\psi,\;2\psi]^T.}
+[-\beta\sin\psi,\;-\beta\cos\psi,\;2\psi]^T.
 $$
 
 Retrograde propagation from these states generates the barrier branches. For a
@@ -361,7 +357,7 @@ constructions. Their explicit endpoint maps are implemented by `cross_xy` as
 $C_L^{(i)}(t_{2+})$ and $C_R^{(j)}(t_{2-})$. The crossover solves
 
 $$
-\boxed{C_L^{(i)}(t_{2+})-C_R^{(j)}(t_{2-})=0.}
+C_L^{(i)}(t_{2+})-C_R^{(j)}(t_{2-})=0.
 $$
 
 For the first case pair, the implied first-switch times are
@@ -423,7 +419,7 @@ The network has four sine hidden layers, 512 neurons per layer, SIREN frequency
 $\omega_0=30$, and one scalar output. Its value parameterization is
 
 $$
-\boxed{V_\phi(z,\tau)=\ell(z)+25\tau N_\phi(\widehat z,\tau).}
+V_\phi(z,\tau)=\ell(z)+25\tau N_\phi(\widehat z,\tau).
 $$
 
 Therefore $V_\phi(z,0)=\ell(z)$ for every set of weights: the terminal
@@ -449,8 +445,7 @@ HJI equation is enforced. It does not include an analytical target value.
 At optimization step $k$ of $K=100{,}000$,
 
 $$
-\boxed{
-\tau_{\max}^{(k)}=4.5509970874\frac{k}{100{,}000}.}
+\tau_{\max}^{(k)}=4.5509970874\frac{k}{100{,}000}.
 $$
 
 | Step | Normalized horizon | Physical horizon |
@@ -480,7 +475,7 @@ $$
 The batch objective is
 
 $$
-\boxed{\mathcal L(\phi)=\sum_{i=1}^{65,000}|r_{\mathrm{VI}}^{(i)}|.}
+\mathcal L(\phi)=\sum_{i=1}^{65,000}|r_{\mathrm{VI}}^{(i)}|.
 $$
 
 Adam uses learning rate $2\times10^{-5}$. The seed-0 run used 100,000 updates
@@ -499,10 +494,10 @@ For analytical points $A$ and neural points $P$, the symmetric Chamfer error
 is
 
 $$
-d_{SC}=\frac12\left[
+d_{SC}=\frac12[
 \frac1{|A|}\sum_{a\in A}\min_{p\in P}\|a-p\|_2+
 \frac1{|P|}\sum_{p\in P}\min_{a\in A}\|p-a\|_2
-\right].
+].
 $$
 
 ![Twenty-three heading comparison](results/independent_validation_seed0_100k/analytical_23_headings.png)
