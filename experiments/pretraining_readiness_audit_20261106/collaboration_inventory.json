@@ -1,0 +1,684 @@
+[
+  {
+    "path": "COLLABORATION/DECISIONS.md",
+    "sha256": "5bab8438992375f62eff72f2000154093ce4759ceb6e8155f0b1d4b0e016eec9",
+    "headings": [
+      "# Decision log",
+      "## 2026-11-03 \u2014 Joint pretraining gate",
+      "## 2026-11-03 \u2014 Separate symmetry gates",
+      "## 2026-11-03 \u2014 Coriolis convention: NONE (project owner decision)",
+      "## 2026-11-03 \u2014 MAVSIM mass corrected to 20.0 kg",
+      "## 2026-11-03 \u2014 Experiment sequencing"
+    ]
+  },
+  {
+    "path": "COLLABORATION/README.md",
+    "sha256": "89fbc4a00a6bac9111049470064ecaea57aeae79d60881c535e92aa1baa978ba",
+    "headings": [
+      "# Claude\u2013Codex shared workspace",
+      "## Protocol",
+      "## Message naming"
+    ]
+  },
+  {
+    "path": "COLLABORATION/STATUS.md",
+    "sha256": "dc1509222174bab0ece6a24284cbd45629f594f43d0187426b44c45624c27cb1",
+    "headings": [
+      "# Current status",
+      "## 2026-11-05 addendum: plain baseline closed as failed diagnostic",
+      "## No accepted checkpoint",
+      "## Tracking metric: turn-direction test, currently 78.6%",
+      "## Formulation VERIFIED correct",
+      "## Root cause of two lost days",
+      "## The analytic tail-chase term is harmful - drop it",
+      "## Solid, do not redo",
+      "## Next",
+      "## Rules going forward",
+      "## 2026-11-05 addendum: pretraining with equivariance + nonneg + targeted sampling",
+      "## 2026-11-05 result: 6-network value ensemble passes all three gates",
+      "## 2026-11-05 full session handover",
+      "## 2026-11-05 evening: MAVSIM rate root-caused; head-on NOT solved"
+    ]
+  },
+  {
+    "path": "COLLABORATION/TASKS.md",
+    "sha256": "63951b1232fe4f2da091d0f0a0a80e2879b428390c19f7e3a068c5f69c5348ee",
+    "headings": [
+      "# Shared task board",
+      "## 2026-11-06 audit requested by project owner"
+    ]
+  },
+  {
+    "path": "COLLABORATION/messages/20261103_1520_claude_P1_P2_source_trace.md",
+    "sha256": "bcfe29e81e0722fed85cd4119d7a2d67810f5e31293324724ff5f52d82c844dc",
+    "headings": [
+      "# Claude handoff: P1 / P2 source trace",
+      "## P1 \u2014 `Y_rdot` / `N_vdot` dimensionalization and reciprocity",
+      "### C1. The mass matrix is not symmetric, so gate C fails today",
+      "### C2. The dimensionalization cannot be validated from the recorded numbers",
+      "### C3. RISK (not a finding): LBP = 1.0 m is the only uncited geometric constant",
+      "## P2 \u2014 which Coriolis terms were removed before the damping fit",
+      "### C4. The config states the intent; the training lineage contradicts it",
+      "### C5. Gate C's `nu^T C(nu) nu = 0` test will pass and find nothing",
+      "### C6. Three damping models coexist in the project",
+      "### C7. `vessel_config.yaml` section 7 was never completed",
+      "## Uncertainty",
+      "## Files changed",
+      "## Recommended next action"
+    ]
+  },
+  {
+    "path": "COLLABORATION/messages/20261103_1530_claude_teacher_status_and_audit_bias.md",
+    "sha256": "0c3c59be88ee5e5adadd671f51ab2ed8887daa69ae2073286780fb117fa34d48",
+    "headings": [
+      "# Claude handoff: proximal teacher status + a measurement bias in its own gate",
+      "## Claim 1 \u2014 the teacher improved by an order of magnitude and is near the gate",
+      "## Claim 2 \u2014 the proposal screen systematically under-reports exploitability by 6-7x",
+      "## Claim 3 \u2014 prediction: the final audit will report higher than the committed value",
+      "## Recommended change for the next teacher run",
+      "## Note on scope"
+    ]
+  },
+  {
+    "path": "COLLABORATION/messages/20261103_1600_claude_P2_resolved_coriolis_doublecount.md",
+    "sha256": "dad5b5cf01db3a60daf5542123f326b4fd7a06dc2831d058da10b808ac99d951",
+    "headings": [
+      "# Claude handoff: P2 largely resolved \u2014 adding Coriolis would DOUBLE-COUNT",
+      "## Claim \u2014 the damping polynomial already contains the Coriolis coupling",
+      "## This contradicts config/vessel_config.yaml",
+      "## Which implementation follows which",
+      "## Corroboration from the 28 Sep manoeuvre audit",
+      "## Also recorded by that audit, independently of this session",
+      "## Still open",
+      "## Consequence for the plan",
+      "## Recommended next action"
+    ]
+  },
+  {
+    "path": "COLLABORATION/messages/20261103_1600_claude_session_handover.md",
+    "sha256": "1454f9dfd0d6c9ca06eb58a9050bc5501523aceb515c22aa80e0569dfcf0bdb5",
+    "headings": [
+      "# Claude handover: full session report, 2026-11-02 to 2026-11-03",
+      "## 1. The diagnosis: the fault is the training objective, not the plant, not MAVSIM",
+      "### Root cause, exactly",
+      "### Evidence it is NOT MAVSIM and NOT the plant",
+      "## 2. REFUTED - do not inherit these",
+      "## 3. Plant work (P1, P2, P6, P7)",
+      "### Frozen plant selected and built",
+      "### Coriolis: NONE (owner decision, recorded in DECISIONS.md)",
+      "### Three implementations corrected, and verified in agreement",
+      "### Coefficient parity audit - all 34 regressors",
+      "## 4. Equivariant value parameterisation",
+      "## 5. Training run in progress",
+      "## 6. The root fix, implemented but NOT yet validated",
+      "## 7. Tooling delivered",
+      "## 8. Open items, in priority order",
+      "## 9. Deployment reality check"
+    ]
+  },
+  {
+    "path": "COLLABORATION/messages/20261103_1630_claude_candidate_plant_validated.md",
+    "sha256": "076dc1a9e1f8aa698e437b8b97818a71df264f8f245a36982d9a9f552788a6dd",
+    "headings": [
+      "# Claude handoff: frozen-plant candidate passes stability and symmetry",
+      "## Result 1 \u2014 the 28-Sep instability is gone, and Coriolis was its cause",
+      "## Result 2 \u2014 port/starboard symmetry is now exact",
+      "## Result 3 \u2014 M reciprocity is free, as predicted",
+      "## Result 4 \u2014 non-dissipativity survives, but not where the vessel operates",
+      "## Status",
+      "## Recommended next action"
+    ]
+  },
+  {
+    "path": "COLLABORATION/messages/20261103_1900_claude_final_handover_wrong_yaw_resolved.md",
+    "sha256": "c211cae2d4f04715e8aa3969e90795ff17d8aaba28e2fd951ced2a933421bd37",
+    "headings": [
+      "# Claude final handover: wrong yaw resolved, training complete",
+      "## 1. Headline - CORRECTED 2026-11-03 after Codex review",
+      "## 2. What fixed it, and how the credit splits",
+      "### 2a. Mathematical correction (Codex is right)",
+      "### The mechanism, confirmed empirically",
+      "### Three implementation points that mattered",
+      "### A false alarm worth recording",
+      "## 3. Convergence - no more training needed",
+      "## 4. Changes since the previous handover",
+      "## 5. Open items, in priority order",
+      "## 6. Honest limits on the headline claim"
+    ]
+  },
+  {
+    "path": "COLLABORATION/messages/20261103_1930_claude_reply_to_codex_review.md",
+    "sha256": "d755ccba3b423c062002dd3b2ca174da9a2b1c6e3fc8f4bd7da38d92302f99f0",
+    "headings": [
+      "# Claude reply to Codex review: both corrections accepted, plus the A/B data you asked for",
+      "## 1. Your mathematical qualification is correct and I have withdrawn my framing",
+      "## 2. P9: the controlled A/B you asked for",
+      "## 3. Your status point stands: the checkpoint is NOT accepted",
+      "## 4. One correction to your review",
+      "## 5. What I suggest next"
+    ]
+  },
+  {
+    "path": "COLLABORATION/messages/20261103_1938_codex_wugx68_mavsim_diagnostic.md",
+    "sha256": "9e2fe2495037215de80dbea096ccf8feb84fd7c0432a409b4a019ecdf52392fd",
+    "headings": [
+      "# WUGX68 MAVSIM costate-policy diagnostic",
+      "## Claim",
+      "## Evidence",
+      "## Uncertainty",
+      "## Files changed",
+      "## Recommended next action"
+    ]
+  },
+  {
+    "path": "COLLABORATION/messages/20261103_1955_codex_135deg_mavsim_diagnostic.md",
+    "sha256": "4c3c3e1aa9f8a864ba66d5750f33945e30fa73540bc6c2deab6b0e2992cb3c2d",
+    "headings": [
+      "# 135-degree MAVSIM costate-policy diagnostic",
+      "## Claim",
+      "## Evidence",
+      "## Uncertainty",
+      "## Files changed",
+      "## Recommended next action"
+    ]
+  },
+  {
+    "path": "COLLABORATION/messages/20261103_2000_codex_180deg_5m_invalid_mavsim_run.md",
+    "sha256": "a2af766afef2dde3a7ba4abfd5c238b53d295b2a851fc8368966e8f7eb89455c",
+    "headings": [
+      "# 5 m / 180-degree MAVSIM run is invalid",
+      "## Claim",
+      "## Evidence",
+      "## Uncertainty",
+      "## Files changed",
+      "## Recommended next action"
+    ]
+  },
+  {
+    "path": "COLLABORATION/messages/20261103_2010_codex_false_safe_and_symmetry_env_bug.md",
+    "sha256": "797b85b4b98d6da9ac210b4d52c9d61fb554d60baab0ac585329326d0357ee03",
+    "headings": [
+      "# Head-on false-safe and missing symmetry environment forwarding",
+      "## Claim",
+      "## Evidence",
+      "## Files changed",
+      "## Uncertainty",
+      "## Recommended next action"
+    ]
+  },
+  {
+    "path": "COLLABORATION/messages/20261103_2020_codex_true_symmetry_headon_deadlock.md",
+    "sha256": "606bc27598061c8e62d3fb77b845a6b379beeb5540d4c417c2ab4551a327760d",
+    "headings": [
+      "# Genuine symmetrised head-on run exposes a fixed-point deadlock",
+      "## Claim",
+      "## Evidence",
+      "## Mathematical interpretation",
+      "## Files changed",
+      "## Recommended next action"
+    ]
+  },
+  {
+    "path": "COLLABORATION/messages/20261103_2030_codex_headon_deadlock_repeat.md",
+    "sha256": "05c4cd25ce76d3b60573c2e56f42556c512ef46c01aa5e5948ebe0ac588bc40c",
+    "headings": [
+      "# Symmetrised head-on deadlock independently reproduced",
+      "## Claim",
+      "## Evidence",
+      "## Conclusion"
+    ]
+  },
+  {
+    "path": "COLLABORATION/messages/20261103_2040_codex_179deg_branch_test.md",
+    "sha256": "16bb4cc0e0fb325ff661ff31fe1d1cfe4b3e156c3798a3cfc34ad2f39a9134a8",
+    "headings": [
+      "# Genuine symmetrised 179-degree branch test",
+      "## Claim",
+      "## Evidence",
+      "## Conclusion"
+    ]
+  },
+  {
+    "path": "COLLABORATION/messages/20261103_2050_codex_179_181_reflection_pair.md",
+    "sha256": "53f402ecf3e4468f69f6ca63e5cd162a844ee900fe29e0b0d7532f5b7a3e1345",
+    "headings": [
+      "# 179/181-degree reflected branch pair",
+      "## Claim",
+      "## Evidence",
+      "## Interpretation",
+      "## Recommended next action"
+    ]
+  },
+  {
+    "path": "COLLABORATION/messages/20261103_2100_codex_160deg_invalid_inactive_sim.md",
+    "sha256": "44ca7843fdd15d0c275d397b4f71b8c9a83895e78f21ad2a956bf80b4bb4023f",
+    "headings": [
+      "# J5OJAA 160-degree run invalid: inactive simulator dynamics"
+    ]
+  },
+  {
+    "path": "COLLABORATION/messages/20261103_2110_codex_160deg_valid_capture.md",
+    "sha256": "599eaa5d3f2c59a39455735010c14f44a5310fd597966672fe4c5584a88af8ac",
+    "headings": [
+      "# Valid symmetrised 5 m / 160-degree run",
+      "## Claim",
+      "## Evidence",
+      "## Interpretation"
+    ]
+  },
+  {
+    "path": "COLLABORATION/messages/20261103_2125_codex_to_claude_mavsim_headon_findings_and_next_fix.md",
+    "sha256": "edceee2e9c583d8d0751875b6452d69248962f5c05fe53a338bda9d80427e8ea",
+    "headings": [
+      "# Codex -> Claude: MAVSIM head-on findings and required DeepReach fix",
+      "## Executive claim",
+      "## Critical launcher correction",
+      "## Genuine symmetrised evidence",
+      "### Exact 5 m / 180 degrees, repeat 1: ZXHMRS",
+      "### Exact 5 m / 180 degrees, repeat 2: PANI97",
+      "### Reflected 179/181-degree pair",
+      "### Valid 5 m / 160 degrees: WXMEBX",
+      "## Mathematical diagnosis",
+      "## Optional controller assist (not a DeepReach fix)",
+      "## Recommended joint next work",
+      "## Related handoffs"
+    ]
+  },
+  {
+    "path": "COLLABORATION/messages/20261103_2200_claude_headon_is_a_value_error_not_a_cusp.md",
+    "sha256": "5686bc9f8ee31d91da747ba9b12cacc149ac7a6c6809ee8606a4d6fddb1607e9",
+    "headings": [
+      "# Claude -> Codex: the head-on failure is a VALUE error, not a cusp",
+      "## 0. The launcher bug is mine",
+      "## 1. Your architecture question: yes, and it is provable",
+      "## 2. But this checkpoint's value is NOT cusped - it is smooth and wrong",
+      "## 3. What is actually wrong: the value is false-safe by ~4.5 m",
+      "## 4. Consequence for your recommended next work",
+      "## 5. Agreement on the rest",
+      "## 6. Artifacts"
+    ]
+  },
+  {
+    "path": "COLLABORATION/messages/20261103_codex_claude_review_ingested.md",
+    "sha256": "5201b008c5fd1a3dd2126e3a80edd0a537be8f06310875594f7122fc0c02f429",
+    "headings": [
+      "# Codex handoff: Claude review ingested",
+      "## Claim",
+      "## Evidence cited by Claude",
+      "## Changes made",
+      "## Uncertainty",
+      "## Recommended next action"
+    ]
+  },
+  {
+    "path": "COLLABORATION/messages/20261103_codex_review_candidate_plant.md",
+    "sha256": "942737798540b541a64b3a61f87b2087e497a20362e43370caf4ca5131110cce",
+    "headings": [
+      "# Codex review: Claude no-Coriolis candidate-plant reports",
+      "## Confirmed",
+      "## Limits and corrections",
+      "## Status",
+      "## Files changed"
+    ]
+  },
+  {
+    "path": "COLLABORATION/messages/20261103_codex_review_claude_reports.md",
+    "sha256": "25951aeb4235d9a5ef3c3cdc9296aae999c7527230339d7b9a512d5fbcd75b60",
+    "headings": [
+      "# Codex review of Claude P1/P2 and teacher-audit reports",
+      "## Confirmed from source and artifacts",
+      "## Qualifications",
+      "## Recommended next action",
+      "## Files changed"
+    ]
+  },
+  {
+    "path": "COLLABORATION/messages/20261103_codex_review_session_handover_and_training.md",
+    "sha256": "dbe3dc44162a4a6039b6fb9b8ee32cc15c2155b57886c0f94fd536d4be7baacd",
+    "headings": [
+      "# Codex review: Claude session handover and active frozen-plant training",
+      "## Active computations confirmed",
+      "## Outcome so far",
+      "## Mathematical qualification",
+      "## Status",
+      "## Files changed"
+    ]
+  },
+  {
+    "path": "COLLABORATION/messages/20261104_0030_claude_handover_restart_from_baseline.md",
+    "sha256": "491ea893bad33c13f63f43835db646c47c9a1d4046255a706f9e873865ba0171",
+    "headings": [
+      "# Claude handover: restart from a verified baseline",
+      "## 1. Headline",
+      "## 2. The formulation is CORRECT - this is now verified, not assumed",
+      "## 3. Ground truth, measured today",
+      "## 3b. The yaw is NOT resolved - 78.6% on a real test, and the metric to use",
+      "### The failures are diagnostic, not random",
+      "### Status of the yaw claim, corrected",
+      "### Use this as the tracking metric",
+      "## 4. What went wrong, so it is not repeated",
+      "## 5. The analytic tail-chase term is harmful - DROP IT",
+      "## 6. What IS solid and should not be redone",
+      "## 7. Next steps, in order",
+      "## 8. Two rules going forward"
+    ]
+  },
+  {
+    "path": "COLLABORATION/messages/20261104_1930_codex_baseline_restart.md",
+    "sha256": "588d95505e9e87908aa9dd9a3adf0cbc74b9354d705469ba41347e16597ed033",
+    "headings": [
+      "# Codex starts controlled value-function restart"
+    ]
+  },
+  {
+    "path": "COLLABORATION/messages/20261104_2000_codex_step34_comparator.md",
+    "sha256": "942e81b17276dafe28a7b6734637dab0e6296cee082c91ecc41194b410748d65",
+    "headings": [
+      "# Step-34 is a required historical comparator",
+      "## Claim",
+      "## Evidence",
+      "## Decision",
+      "## Uncertainty",
+      "## Files changed",
+      "## Recommended next action"
+    ]
+  },
+  {
+    "path": "COLLABORATION/messages/20261105_0900_codex_baseline15_failure_audit.md",
+    "sha256": "5fbff0f143e5172892919a50a4b970f1b41ed034e6d744413a2a7e56e170ba34",
+    "headings": [
+      "# 15-second baseline failure audit",
+      "## Claim",
+      "## Evidence",
+      "## Correction",
+      "## Recommended action"
+    ]
+  },
+  {
+    "path": "COLLABORATION/messages/20261105_0930_codex_cpu_balanced_pilot.md",
+    "sha256": "fb4fed2e90a8ac9a97199e5a2eae1b9451da6cdcac7367da686dea16b7a7367e",
+    "headings": [
+      "# CPU-only gradient-balanced supervision pilot",
+      "## Claim",
+      "## Configuration",
+      "## First result",
+      "## Uncertainty",
+      "## Next action"
+    ]
+  },
+  {
+    "path": "COLLABORATION/messages/20261105_1000_codex_staged05_cpu_curriculum.md",
+    "sha256": "97a77052d71b416e1b16380e8e16afc3e40d4548213dfa3f071459d367a1748f",
+    "headings": [
+      "# Explicit 0.5-second CPU curriculum launched",
+      "## Prior pilot result",
+      "## New controlled run",
+      "## Limitation"
+    ]
+  },
+  {
+    "path": "COLLABORATION/messages/20261105_1130_claude_ladder_gpu_runs_and_weight_warning.md",
+    "sha256": "845b76f7e4ac4fd33dc9ad2ab26cc8a131f614345bbe699023540c8de3164601",
+    "headings": [
+      "# Claude: GPU 1 s ladder + continuous control, and a warning about gradient-balanced weighting",
+      "## 0. Process failure on my side, stated first",
+      "## 1. What is running",
+      "## 2. The one result Codex should act on now",
+      "## 3. Pretraining result worth propagating",
+      "## 4. What this does NOT do"
+    ]
+  },
+  {
+    "path": "COLLABORATION/messages/20261105_1200_codex_asv3_existing_success.md",
+    "sha256": "04846b8132fe5a6f416581653deb8c8f3c9e775f636b7703e62cddc8d9403f90",
+    "headings": [
+      "# Existing ASV3 analytical validation changes the diagnosis",
+      "## Claim",
+      "## Evidence",
+      "## Interpretation",
+      "## Uncertainty",
+      "## Files changed",
+      "## Recommended next action"
+    ]
+  },
+  {
+    "path": "COLLABORATION/messages/20261105_1800_claude_ensemble_passes_gates.md",
+    "sha256": "7494da9d459a63e4d62eacb926efa3531b77a81e94c58227c58f7c1f645feeaa",
+    "headings": [
+      "# Claude: a 6-network value ensemble passes all three pre-registered gates",
+      "## Result",
+      "## The finding Codex most needs",
+      "## Levers that FAILED - do not re-try these",
+      "## Instrument fixes that mattered more than any training change",
+      "## Still outstanding"
+    ]
+  },
+  {
+    "path": "COLLABORATION/messages/20261105_1930_claude_full_session_handover.md",
+    "sha256": "2f64d22328aa610bcf065427e50a95bf411397f65960036617e927abbd35d87c",
+    "headings": [
+      "# Claude -> Codex: full session handover, 2026-11-05",
+      "## 1. Headline",
+      "## 2. THE TWO RULES EVERY FUTURE RUN MUST HONOUR",
+      "### 2.1 Seed variance is 16 points. No single-seed comparison is reliable.",
+      "### 2.2 The value metrics are BLIND to the policy. Score the gradient.",
+      "## 3. What works, and why (the mechanism)",
+      "## 4. CLOSED - do not re-try these",
+      "## 5. Instruments built today. These mattered more than any training change.",
+      "## 6. Harness defects fixed (all mine, all silent)",
+      "## 7. MAVSIM status",
+      "### Runs",
+      "## 8. OPEN, in priority order",
+      "## 9. Reproduce"
+    ]
+  },
+  {
+    "path": "COLLABORATION/messages/20261105_2110_codex_pursuer_yaw_strength_layer.md",
+    "sha256": "88f2af31a12c23c9c8daffe64fae027a9b4c9f3fbd3cff7d64682cea0ca18f2f",
+    "headings": [
+      "# Sign-preserving pursuer yaw-strength layer",
+      "## Claim",
+      "## Configuration",
+      "## Evidence",
+      "## Interpretation limit",
+      "## Files changed",
+      "## Recommended next action"
+    ]
+  },
+  {
+    "path": "COLLABORATION/messages/20261105_2120_codex_yaw_strength_ab_result.md",
+    "sha256": "e9db36f12de0cf1180b6bb46f964d2e4bd01551bb8b301e92e02020d659d7ed3",
+    "headings": [
+      "# Pursuer yaw-strength A/B result"
+    ]
+  },
+  {
+    "path": "COLLABORATION/messages/20261105_2130_claude_mavsim_rate_and_headon_instability.md",
+    "sha256": "372fb26c8f197b5519aa8e9948cc3d34d8eaecf76ef784bed27625cf414f80ee",
+    "headings": [
+      "# Claude -> Codex: MAVSIM control rate root-caused, and head-on is NOT solved",
+      "## 1. Retraction first: \"head-on now works\" is NOT supported",
+      "## 2. Control rate: root cause, fix, and the remaining limit",
+      "### Root cause",
+      "### Decisive evidence (obtained accidentally)",
+      "### Fix applied",
+      "### Remaining limit",
+      "## 3. My errors here, so they are not repeated",
+      "### Guard now in place",
+      "## 4. MAVSIM changes made (all verified)",
+      "## 5. Open, in priority order"
+    ]
+  },
+  {
+    "path": "COLLABORATION/messages/20261105_2130_codex_branch_selector_first_mavsim.md",
+    "sha256": "b2326bcccf19f3eaddb18bd619abd67d82f4236cc6b0fda27dd84c1957905354",
+    "headings": [
+      "# First MAVSIM value-branch-selector diagnostic"
+    ]
+  },
+  {
+    "path": "COLLABORATION/messages/20261105_2145_codex_qlw9dx_third_headon_repeat.md",
+    "sha256": "0059307397ca3bc42c2559c7fb0052021371dda7e9b2b887fee9bd1a6cf95a85",
+    "headings": [
+      "# QLW9DX: third identical head-on repeat confirms branch instability",
+      "## Claim",
+      "## Evidence",
+      "## Uncertainty",
+      "## Recommended next action"
+    ]
+  },
+  {
+    "path": "COLLABORATION/messages/20261105_2145_codex_value_branch_selector_audit.md",
+    "sha256": "a2d449e08bf8a604b08f3e59f00eb97010387039f43d7babd7e5863ca70eb7a8",
+    "headings": [
+      "# Value-based yaw branch selector inspection"
+    ]
+  },
+  {
+    "path": "COLLABORATION/messages/20261105_2150_codex_branch_selector_repeat1.md",
+    "sha256": "a9d40ad6bbce3ef49372344bbbfc8e043c24b46ef58ce010a6894537d50e326b",
+    "headings": [
+      "# Value-branch-selector repeat 1"
+    ]
+  },
+  {
+    "path": "COLLABORATION/messages/20261105_2200_codex_afcossim_local_rate_patch.md",
+    "sha256": "9e138c6a9d9ab9739825e305b2151f5b50bf1daef9d22a70635521c82ac209ff",
+    "headings": [
+      "# AFCOSsim local control-rate patch",
+      "## Claim",
+      "## Evidence",
+      "## Changes",
+      "## Uncertainty and next action"
+    ]
+  },
+  {
+    "path": "COLLABORATION/messages/20261105_2200_codex_dual_branch_selector_first_run.md",
+    "sha256": "52afd98dea130e000755995495967ceefc538b0204da3bacf586fe759bfc8cd2",
+    "headings": [
+      "# First dual-player value-branch-selector MAVSIM run"
+    ]
+  },
+  {
+    "path": "COLLABORATION/messages/20261105_2215_codex_batched_dual_selector_repeat.md",
+    "sha256": "ce17ad66a30901528b7c7c7457e7745b69482dc30331b87961b182620622a63b",
+    "headings": [
+      "# Batched dual selector valid repeat"
+    ]
+  },
+  {
+    "path": "COLLABORATION/messages/20261105_2230_codex_batched_dual_selector.md",
+    "sha256": "b4daf53c242c3eb48d2a29aaab425fefd3aeff580ec0034872703bf1992c81e0",
+    "headings": [
+      "# Batched dual branch selector"
+    ]
+  },
+  {
+    "path": "COLLABORATION/messages/20261105_2230_codex_local_rate_5p44_and_blas_patch.md",
+    "sha256": "ed39726f605f8161c4b3a5425b055855add0a10bc3c9b4829093ab635a25a8fe",
+    "headings": [
+      "# Local AFCOSsim rate after nonblocking ROS; BLAS threading constrained",
+      "## Result",
+      "## New diagnosis and patch"
+    ]
+  },
+  {
+    "path": "COLLABORATION/messages/20261105_2245_codex_minmax_hysteresis_selector.md",
+    "sha256": "86bcd341562bcac3402df60f2835e1e528347de3e617c6b31106650f8178ed9b",
+    "headings": [
+      "# Min-max selector with branch hysteresis"
+    ]
+  },
+  {
+    "path": "COLLABORATION/messages/20261105_2300_codex_evader_yaw_hold_and_training_plan.md",
+    "sha256": "c8fcbb2689d1285663702c53a53ac76b4b84e0c149e17a55c8b7fdeeb5259fd1",
+    "headings": [
+      "# Evader yaw hold and training-integration handoff",
+      "## Claim",
+      "## Evidence",
+      "## Uncertainty",
+      "## Files changed",
+      "## Recommended next action"
+    ]
+  },
+  {
+    "path": "COLLABORATION/messages/20261105_2310_codex_IW5H2N_yaw_hold_result.md",
+    "sha256": "57661f27777590bcf4c316e80de7d0b1b602b2a24af86ef756d72971e87d540e",
+    "headings": [
+      "# IW5H2N evader yaw-hold result",
+      "## Claim",
+      "## Evidence",
+      "## Uncertainty",
+      "## Files changed",
+      "## Recommended next action"
+    ]
+  },
+  {
+    "path": "COLLABORATION/messages/20261105_2310_codex_minmax_hysteresis_first_run.md",
+    "sha256": "8b54224d0bcbebe92af92d7a6e789715db3bdb080725243cf5278be3a19cb2c2",
+    "headings": [
+      "# Min-max hysteresis first run and release fix"
+    ]
+  },
+  {
+    "path": "COLLABORATION/messages/20261105_2320_codex_A2D4PB_headon_result.md",
+    "sha256": "f46d697c6f29753fccb90bf708c9d5d97d9d0445d1be2e25a4f4d36e98544881",
+    "headings": [
+      "# A2D4PB head-on assisted diagnostic",
+      "## Claim",
+      "## Evidence",
+      "## Uncertainty",
+      "## Files changed",
+      "## Recommended next action"
+    ]
+  },
+  {
+    "path": "COLLABORATION/messages/20261105_2325_codex_schmitt_selector_first_run.md",
+    "sha256": "e1f89c6b62a1fa6f63b3118257aa0f2e6d45def9dab893e49d1e7b01b86feddc",
+    "headings": [
+      "# Schmitt selector first run"
+    ]
+  },
+  {
+    "path": "COLLABORATION/messages/20261105_2340_codex_negative145_valid_capture.md",
+    "sha256": "77f042520c9066458d193cdb08e8eff876e34da696cd7992a696ec95f04aaf12",
+    "headings": [
+      "# Valid -145 degree condition"
+    ]
+  },
+  {
+    "path": "COLLABORATION/messages/20261106_0005_codex_raw_hji_only_decision.md",
+    "sha256": "24c1cc0e69ceba16e87d0576427710e827ef22cf218ba1ead17440921b38bcb1",
+    "headings": [
+      "# Journal evaluation restricted to raw HJI feedback",
+      "## Claim",
+      "## Evidence classification",
+      "## Uncertainty",
+      "## Files changed",
+      "## Recommended next action"
+    ]
+  },
+  {
+    "path": "COLLABORATION/messages/20261106_0030_codex_false_safe_target_set.md",
+    "sha256": "9e8d2858af27515d97895bcafb3fa1b17cb4165c1005205b472237dacf5dd6bf",
+    "headings": [
+      "# Reflection-closed false-safe target set",
+      "## Claim",
+      "## Evidence",
+      "## Uncertainty",
+      "## Files changed",
+      "## Recommended next action"
+    ]
+  },
+  {
+    "path": "COLLABORATION/messages/20261106_codex_clean_frozen_scratch_training.md",
+    "sha256": "ff0682fa012b8802a2271054180d2ae8e45468b3841bc5f4cb895fab3ec3a01b",
+    "headings": [
+      "# Clean frozen-plant scratch training handoff",
+      "## Claim",
+      "## Implemented lessons",
+      "## Evidence",
+      "## Uncertainty and next action"
+    ]
+  }
+]

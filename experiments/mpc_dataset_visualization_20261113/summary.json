@@ -1,0 +1,110 @@
+{
+  "source_dataset": "experiments/madr_3s_20261108/runs/diagnostic_001/madr_full_seed1/dataset_stage4_update1500.pt",
+  "source_dataset_sha256": "d45b0141666e32817643a959ce55558d753f568a7d9eb8673f398acf3ac72b48",
+  "checkpoint": "experiments/madr_3s_20261108/runs/diagnostic_001/madr_full_seed1/stage4_step3000.pt",
+  "checkpoint_sha256": "5c7c3de29e973a146fb61af6bc1b42d4794fa5ca5173bb3e0f7888f98c9996c6",
+  "refresh": 1500,
+  "stage": 4,
+  "horizon_s": 3.0,
+  "starts": 768,
+  "near_heading_5deg_velocity_abs_le_0p2": 119,
+  "tight_x4to6_y0p25_count": 32,
+  "example_index": 29,
+  "mpc_iterations_full_search": 7,
+  "candidates_per_iteration": 100,
+  "gaussian_sigma_normalized_control": 0.7,
+  "data_kind": "approximate single-player response targets against frozen neural opponent",
+  "stages": {
+    "1.8": {
+      "file": "experiments/madr_3s_20261108/runs/diagnostic_001/madr_full_seed1/dataset_stage0_update1500.pt",
+      "sha256": "68bb85b9f2762b1b48e54b13a5033ccd8a9f4faba5b8a708790eea276eeee904",
+      "starts": 768,
+      "p": {
+        "rows": 38609,
+        "trajectories_retained": 498,
+        "negative_fraction": 0.08718174695968628
+      },
+      "e": {
+        "rows": 38050,
+        "trajectories_retained": 494,
+        "negative_fraction": 0.08183968812227249
+      }
+    },
+    "2.1": {
+      "file": "experiments/madr_3s_20261108/runs/diagnostic_001/madr_full_seed1/dataset_stage1_update1500.pt",
+      "sha256": "50ed33f73c23bd8de8340c4e0839d91660eba51d3aa91831836937fe295559d2",
+      "starts": 768,
+      "p": {
+        "rows": 42901,
+        "trajectories_retained": 497,
+        "negative_fraction": 0.07130370289087296
+      },
+      "e": {
+        "rows": 42528,
+        "trajectories_retained": 497,
+        "negative_fraction": 0.06590951979160309
+      }
+    },
+    "2.4": {
+      "file": "experiments/madr_3s_20261108/runs/diagnostic_001/madr_full_seed1/dataset_stage2_update1500.pt",
+      "sha256": "2b323776fb6fe254d632f45d6df88cc4be79f153e4225c999a9a9e9461018c02",
+      "starts": 768,
+      "p": {
+        "rows": 49606,
+        "trajectories_retained": 505,
+        "negative_fraction": 0.10742652416229248
+      },
+      "e": {
+        "rows": 48887,
+        "trajectories_retained": 504,
+        "negative_fraction": 0.0815349668264389
+      }
+    },
+    "2.7": {
+      "file": "experiments/madr_3s_20261108/runs/diagnostic_001/madr_full_seed1/dataset_stage3_update1500.pt",
+      "sha256": "f687ebdca1362038b6d16d853007e57ddf20c4efa5c7163024c57be7ad5b2d33",
+      "starts": 768,
+      "p": {
+        "rows": 54571,
+        "trajectories_retained": 503,
+        "negative_fraction": 0.13309267163276672
+      },
+      "e": {
+        "rows": 54149,
+        "trajectories_retained": 503,
+        "negative_fraction": 0.08833035081624985
+      }
+    },
+    "3.0": {
+      "file": "experiments/madr_3s_20261108/runs/diagnostic_001/madr_full_seed1/dataset_stage4_update1500.pt",
+      "sha256": "d45b0141666e32817643a959ce55558d753f568a7d9eb8673f398acf3ac72b48",
+      "starts": 768,
+      "p": {
+        "rows": 54529,
+        "trajectories_retained": 474,
+        "negative_fraction": 0.21317097544670105
+      },
+      "e": {
+        "rows": 54876,
+        "trajectories_retained": 473,
+        "negative_fraction": 0.15582403540611267
+      }
+    }
+  },
+  "p": {
+    "rows": 54529,
+    "retained_start_rows": 474,
+    "negative_fraction_rows": 0.21317097544670105,
+    "mean_search_benefit_m": 0.05320729315280914,
+    "fraction_search_improved": 0.35546875,
+    "example_score_m": 1.0925626754760742
+  },
+  "e": {
+    "rows": 54876,
+    "retained_start_rows": 473,
+    "negative_fraction_rows": 0.15582403540611267,
+    "mean_search_benefit_m": 0.12302699685096741,
+    "fraction_search_improved": 0.3502604067325592,
+    "example_score_m": 2.206345796585083
+  }
+}

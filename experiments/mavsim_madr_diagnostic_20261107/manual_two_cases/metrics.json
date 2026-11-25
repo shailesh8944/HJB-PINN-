@@ -1,0 +1,56 @@
+[
+  {
+    "file": "controller_1794045479.csv",
+    "initial_distance_m": 4.0,
+    "initial_heading_deg": -161.0,
+    "minimum_sampled_distance_m": 1.212296083750178,
+    "minimum_time_s": 14.000000000000028,
+    "last_active_time_s": 14.600000000000037,
+    "final_active_distance_m": 1.260730890853357,
+    "sampled_capture": false,
+    "pursuer_yaw_change_deg": -69.22580918847044,
+    "evader_yaw_change_deg": 108.10620614047791,
+    "domain_exits": 0,
+    "callback_hz": 3.0835374249575165,
+    "max_sample_gap_s": 0.4999999999999982,
+    "query_horizons": [
+      1.3
+    ],
+    "assistance_samples": {
+      "pursuit_guard_active": 0,
+      "pursuer_yaw_strength_active": 0,
+      "branch_selector_active": 0,
+      "evader_branch_selector_active": 0,
+      "evader_yaw_hold_active": 0,
+      "danger_yaw_assist_active": 0
+    },
+    "completed": true
+  },
+  {
+    "file": "controller_1794045658.csv",
+    "initial_distance_m": 3.0,
+    "initial_heading_deg": 135.0,
+    "minimum_sampled_distance_m": 1.5250166103403804,
+    "minimum_time_s": 8.299999999999963,
+    "last_active_time_s": 14.800000000000026,
+    "final_active_distance_m": 1.786749811257332,
+    "sampled_capture": false,
+    "pursuer_yaw_change_deg": 77.17644467105455,
+    "evader_yaw_change_deg": -62.20726522477444,
+    "domain_exits": 0,
+    "callback_hz": 3.2049599947796255,
+    "max_sample_gap_s": 0.4000000000000057,
+    "query_horizons": [
+      1.3
+    ],
+    "assistance_samples": {
+      "pursuit_guard_active": 0,
+      "pursuer_yaw_strength_active": 0,
+      "branch_selector_active": 0,
+      "evader_branch_selector_active": 0,
+      "evader_yaw_hold_active": 0,
+      "danger_yaw_assist_active": 0
+    },
+    "completed": true
+  }
+]

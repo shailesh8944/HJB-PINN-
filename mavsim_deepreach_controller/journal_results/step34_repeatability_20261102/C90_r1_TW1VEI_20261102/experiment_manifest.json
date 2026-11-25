@@ -1,0 +1,19 @@
+{
+  "experiment": "step34_mavsim_repeatability",
+  "created": "2026-11-02",
+  "checkpoint": "/mnt/newvolume/HJB-PINN1/mavsim_deepreach_controller/model_step34.npz",
+  "checkpoint_role": "original step-34 no-Coriolis policy",
+  "controller": {
+    "raw_policy": true,
+    "pursuit_guard": false,
+    "warmup_s": 3.0,
+    "active_horizon_s": 10.0,
+    "receding_horizon": false,
+    "rate_hz": 10
+  },
+  "cases": [
+    {"id": "H4", "separation_m": 4.0, "pursuer_heading_deg": 0.0, "evader_heading_deg": 180.0, "repeats": 3},
+    {"id": "C90", "separation_m": 4.0, "pursuer_heading_deg": 0.0, "evader_heading_deg": 90.0, "repeats": 3}
+  ],
+  "status": "prepared_waiting_for_live_mavsim_code"
+}

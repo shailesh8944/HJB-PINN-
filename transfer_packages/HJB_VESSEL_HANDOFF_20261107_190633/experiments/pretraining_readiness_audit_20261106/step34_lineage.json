@@ -1,0 +1,1435 @@
+[
+  {
+    "path": "Deep reachability/output/nocoriolis_recheck/probe_o15/manifest.json",
+    "settings": {
+      "out": "output/nocoriolis_recheck/probe_o15",
+      "device": "cuda",
+      "steps": 800,
+      "batch": 3072,
+      "seeds": [
+        0
+      ],
+      "horizon": 10.0,
+      "lr": 3e-06,
+      "residual": "time_balanced",
+      "sampling": "encounter_replay_mixture",
+      "boundary_fraction": 0.25,
+      "replay_fraction": 0.25,
+      "headon_fraction": 0.05,
+      "orientation_fraction": 0.15,
+      "structure_penalty": 0.5,
+      "hold_lr_scale": 1.0,
+      "initial_study": "output/nocoriolis_recheck/step32_10s_lr3e6",
+      "start_horizon": 0.0,
+      "hold_only": true,
+      "carry_lr": false
+    },
+    "status": "complete",
+    "final": [
+      {
+        "seed": 0,
+        "stage": "joint_00800",
+        "horizon": 10.0,
+        "passed": true,
+        "failed": []
+      }
+    ]
+  },
+  {
+    "path": "Deep reachability/output/nocoriolis_recheck/probe_o15tau/manifest.json",
+    "settings": {
+      "out": "output/nocoriolis_recheck/probe_o15tau",
+      "device": "cuda",
+      "steps": 800,
+      "batch": 3072,
+      "seeds": [
+        0
+      ],
+      "horizon": 10.0,
+      "lr": 3e-06,
+      "residual": "time_balanced",
+      "sampling": "encounter_replay_mixture",
+      "boundary_fraction": 0.2,
+      "replay_fraction": 0.2,
+      "headon_fraction": 0.05,
+      "orientation_fraction": 0.15,
+      "structure_penalty": 0.5,
+      "terminal_tau_fraction": 0.2,
+      "terminal_tau_window": 0.3,
+      "hold_lr_scale": 1.0,
+      "initial_study": "output/nocoriolis_recheck/step32_10s_lr3e6",
+      "start_horizon": 0.0,
+      "hold_only": true,
+      "carry_lr": false
+    },
+    "status": "complete",
+    "final": [
+      {
+        "seed": 0,
+        "stage": "joint_00800",
+        "horizon": 10.0,
+        "passed": true,
+        "failed": []
+      }
+    ]
+  },
+  {
+    "path": "Deep reachability/output/nocoriolis_recheck/probe_o30tau/manifest.json",
+    "settings": {
+      "out": "output/nocoriolis_recheck/probe_o30tau",
+      "device": "cuda",
+      "steps": 800,
+      "batch": 3072,
+      "seeds": [
+        0
+      ],
+      "horizon": 10.0,
+      "lr": 3e-06,
+      "residual": "time_balanced",
+      "sampling": "encounter_replay_mixture",
+      "boundary_fraction": 0.15,
+      "replay_fraction": 0.15,
+      "headon_fraction": 0.05,
+      "orientation_fraction": 0.3,
+      "structure_penalty": 0.5,
+      "terminal_tau_fraction": 0.25,
+      "terminal_tau_window": 0.3,
+      "hold_lr_scale": 1.0,
+      "initial_study": "output/nocoriolis_recheck/step32_10s_lr3e6",
+      "start_horizon": 0.0,
+      "hold_only": true,
+      "carry_lr": false
+    },
+    "status": "complete",
+    "final": [
+      {
+        "seed": 0,
+        "stage": "joint_00800",
+        "horizon": 10.0,
+        "passed": true,
+        "failed": []
+      }
+    ]
+  },
+  {
+    "path": "Deep reachability/output/nocoriolis_recheck/step10_2s/manifest.json",
+    "settings": {
+      "out": "output/nocoriolis_recheck/step10_2s",
+      "device": "cuda",
+      "steps": 30000,
+      "batch": 2048,
+      "seeds": [
+        0,
+        1
+      ],
+      "horizon": 2.0,
+      "lr": 0.0001,
+      "residual": "time_balanced",
+      "sampling": "encounter_replay_mixture",
+      "boundary_fraction": 0.25,
+      "replay_fraction": 0.25,
+      "headon_fraction": 0.0,
+      "structure_penalty": 0.5,
+      "hold_lr_scale": 0.3,
+      "initial_study": "output/nocoriolis_recheck/step9_1s",
+      "start_horizon": 0.0,
+      "hold_only": false
+    },
+    "status": "complete",
+    "final": [
+      {
+        "seed": 0,
+        "stage": "joint_30000",
+        "horizon": 2.0,
+        "passed": false,
+        "failed": [
+          "vi_headon_l1"
+        ]
+      },
+      {
+        "seed": 1,
+        "stage": "joint_30000",
+        "horizon": 2.0,
+        "passed": false,
+        "failed": [
+          "vi_uniform_l1",
+          "vi_headon_l1"
+        ]
+      }
+    ]
+  },
+  {
+    "path": "Deep reachability/output/nocoriolis_recheck/step11_headon_hold/manifest.json",
+    "settings": {
+      "out": "output/nocoriolis_recheck/step11_headon_hold",
+      "device": "cuda",
+      "steps": 10000,
+      "batch": 2048,
+      "seeds": [
+        0,
+        1
+      ],
+      "horizon": 2.0,
+      "lr": 3e-05,
+      "residual": "time_balanced",
+      "sampling": "encounter_replay_mixture",
+      "boundary_fraction": 0.25,
+      "replay_fraction": 0.25,
+      "headon_fraction": 0.1,
+      "structure_penalty": 0.5,
+      "hold_lr_scale": 1.0,
+      "initial_study": "output/nocoriolis_recheck/step10_2s",
+      "start_horizon": 0.0,
+      "hold_only": true
+    },
+    "status": "complete",
+    "final": [
+      {
+        "seed": 0,
+        "stage": "joint_10000",
+        "horizon": 2.0,
+        "passed": true,
+        "failed": []
+      },
+      {
+        "seed": 1,
+        "stage": "joint_10000",
+        "horizon": 2.0,
+        "passed": true,
+        "failed": []
+      }
+    ]
+  },
+  {
+    "path": "Deep reachability/output/nocoriolis_recheck/step12_3s/manifest.json",
+    "settings": {
+      "out": "output/nocoriolis_recheck/step12_3s",
+      "device": "cuda",
+      "steps": 30000,
+      "batch": 3072,
+      "seeds": [
+        0,
+        1
+      ],
+      "horizon": 3.0,
+      "lr": 0.0001,
+      "residual": "time_balanced",
+      "sampling": "encounter_replay_mixture",
+      "boundary_fraction": 0.25,
+      "replay_fraction": 0.25,
+      "headon_fraction": 0.0,
+      "structure_penalty": 0.5,
+      "hold_lr_scale": 0.3,
+      "initial_study": "output/nocoriolis_recheck/step11_headon_hold",
+      "start_horizon": 2.0,
+      "hold_only": false
+    },
+    "status": "complete",
+    "final": [
+      {
+        "seed": 0,
+        "stage": "joint_30000",
+        "horizon": 3.0,
+        "passed": false,
+        "failed": [
+          "vi_uniform_l1",
+          "vi_headon_l1"
+        ]
+      },
+      {
+        "seed": 1,
+        "stage": "joint_30000",
+        "horizon": 3.0,
+        "passed": false,
+        "failed": [
+          "vi_uniform_l1",
+          "vi_headon_l1"
+        ]
+      }
+    ]
+  },
+  {
+    "path": "Deep reachability/output/nocoriolis_recheck/step12_4s/manifest.json",
+    "settings": {
+      "out": "output/nocoriolis_recheck/step12_4s",
+      "device": "cuda",
+      "steps": 50000,
+      "batch": 2048,
+      "seeds": [
+        0,
+        1
+      ],
+      "horizon": 4.0,
+      "lr": 0.0001,
+      "residual": "time_balanced",
+      "sampling": "encounter_replay_mixture",
+      "boundary_fraction": 0.25,
+      "replay_fraction": 0.25,
+      "headon_fraction": 0.0,
+      "structure_penalty": 0.5,
+      "hold_lr_scale": 0.3,
+      "initial_study": "output/nocoriolis_recheck/step11_headon_hold",
+      "start_horizon": 2.0,
+      "hold_only": false
+    },
+    "status": "running",
+    "final": []
+  },
+  {
+    "path": "Deep reachability/output/nocoriolis_recheck/step13_3s_headon_hold/manifest.json",
+    "settings": {
+      "out": "output/nocoriolis_recheck/step13_3s_headon_hold",
+      "device": "cuda",
+      "steps": 10000,
+      "batch": 3072,
+      "seeds": [
+        0,
+        1
+      ],
+      "horizon": 3.0,
+      "lr": 3e-05,
+      "residual": "time_balanced",
+      "sampling": "encounter_replay_mixture",
+      "boundary_fraction": 0.25,
+      "replay_fraction": 0.25,
+      "headon_fraction": 0.1,
+      "structure_penalty": 0.5,
+      "hold_lr_scale": 1.0,
+      "initial_study": "output/nocoriolis_recheck/step12_3s",
+      "start_horizon": 0.0,
+      "hold_only": true
+    },
+    "status": "complete",
+    "final": [
+      {
+        "seed": 0,
+        "stage": "joint_10000",
+        "horizon": 3.0,
+        "passed": false,
+        "failed": [
+          "vi_uniform_l1"
+        ]
+      },
+      {
+        "seed": 1,
+        "stage": "joint_10000",
+        "horizon": 3.0,
+        "passed": false,
+        "failed": [
+          "vi_uniform_l1"
+        ]
+      }
+    ]
+  },
+  {
+    "path": "Deep reachability/output/nocoriolis_recheck/step14_3s_uniform_hold/manifest.json",
+    "settings": {
+      "out": "output/nocoriolis_recheck/step14_3s_uniform_hold",
+      "device": "cuda",
+      "steps": 10000,
+      "batch": 3072,
+      "seeds": [
+        0,
+        1
+      ],
+      "horizon": 3.0,
+      "lr": 1e-05,
+      "residual": "time_balanced",
+      "sampling": "encounter_replay_mixture",
+      "boundary_fraction": 0.25,
+      "replay_fraction": 0.25,
+      "headon_fraction": 0.0,
+      "structure_penalty": 0.5,
+      "hold_lr_scale": 1.0,
+      "initial_study": "output/nocoriolis_recheck/step13_3s_headon_hold",
+      "start_horizon": 0.0,
+      "hold_only": true
+    },
+    "status": "complete",
+    "final": [
+      {
+        "seed": 0,
+        "stage": "joint_10000",
+        "horizon": 3.0,
+        "passed": false,
+        "failed": [
+          "vi_headon_l1"
+        ]
+      },
+      {
+        "seed": 1,
+        "stage": "joint_10000",
+        "horizon": 3.0,
+        "passed": false,
+        "failed": [
+          "vi_headon_l1"
+        ]
+      }
+    ]
+  },
+  {
+    "path": "Deep reachability/output/nocoriolis_recheck/step15_3s_balanced_hold/manifest.json",
+    "settings": {
+      "out": "output/nocoriolis_recheck/step15_3s_balanced_hold",
+      "device": "cuda",
+      "steps": 10000,
+      "batch": 3072,
+      "seeds": [
+        0,
+        1
+      ],
+      "horizon": 3.0,
+      "lr": 1e-05,
+      "residual": "time_balanced",
+      "sampling": "encounter_replay_mixture",
+      "boundary_fraction": 0.25,
+      "replay_fraction": 0.25,
+      "headon_fraction": 0.03,
+      "structure_penalty": 0.5,
+      "hold_lr_scale": 1.0,
+      "initial_study": "output/nocoriolis_recheck/step14_3s_uniform_hold",
+      "start_horizon": 0.0,
+      "hold_only": true
+    },
+    "status": "complete",
+    "final": [
+      {
+        "seed": 0,
+        "stage": "joint_10000",
+        "horizon": 3.0,
+        "passed": true,
+        "failed": []
+      },
+      {
+        "seed": 1,
+        "stage": "joint_10000",
+        "horizon": 3.0,
+        "passed": true,
+        "failed": []
+      }
+    ]
+  },
+  {
+    "path": "Deep reachability/output/nocoriolis_recheck/step16_1s_floorfix/manifest.json",
+    "settings": {
+      "out": "output/nocoriolis_recheck/step16_1s_floorfix",
+      "device": "cuda",
+      "steps": 18000,
+      "batch": 2048,
+      "seeds": [
+        0,
+        1
+      ],
+      "horizon": 1.0,
+      "lr": 0.0001,
+      "residual": "time_balanced",
+      "sampling": "encounter_replay_mixture",
+      "boundary_fraction": 0.25,
+      "replay_fraction": 0.25,
+      "headon_fraction": 0.0,
+      "structure_penalty": 0.5,
+      "hold_lr_scale": 0.3,
+      "initial_study": null,
+      "start_horizon": 0.0,
+      "hold_only": false
+    },
+    "status": "complete",
+    "final": [
+      {
+        "seed": 0,
+        "stage": "joint_18000",
+        "horizon": 1.0,
+        "passed": true,
+        "failed": []
+      },
+      {
+        "seed": 1,
+        "stage": "joint_18000",
+        "horizon": 1.0,
+        "passed": true,
+        "failed": []
+      }
+    ]
+  },
+  {
+    "path": "Deep reachability/output/nocoriolis_recheck/step17_2s_floorfix/manifest.json",
+    "settings": {
+      "out": "output/nocoriolis_recheck/step17_2s_floorfix",
+      "device": "cuda",
+      "steps": 30000,
+      "batch": 2048,
+      "seeds": [
+        0,
+        1
+      ],
+      "horizon": 2.0,
+      "lr": 0.0001,
+      "residual": "time_balanced",
+      "sampling": "encounter_replay_mixture",
+      "boundary_fraction": 0.25,
+      "replay_fraction": 0.25,
+      "headon_fraction": 0.0,
+      "structure_penalty": 0.5,
+      "hold_lr_scale": 0.3,
+      "initial_study": "output/nocoriolis_recheck/step16_1s_floorfix",
+      "start_horizon": 1.0,
+      "hold_only": false
+    },
+    "status": "complete",
+    "final": [
+      {
+        "seed": 0,
+        "stage": "joint_30000",
+        "horizon": 2.0,
+        "passed": false,
+        "failed": [
+          "vi_headon_l1"
+        ]
+      },
+      {
+        "seed": 1,
+        "stage": "joint_30000",
+        "horizon": 2.0,
+        "passed": false,
+        "failed": [
+          "vi_headon_l1"
+        ]
+      }
+    ]
+  },
+  {
+    "path": "Deep reachability/output/nocoriolis_recheck/step18_2s_headon_hold/manifest.json",
+    "settings": {
+      "out": "output/nocoriolis_recheck/step18_2s_headon_hold",
+      "device": "cuda",
+      "steps": 10000,
+      "batch": 2048,
+      "seeds": [
+        0,
+        1
+      ],
+      "horizon": 2.0,
+      "lr": 3e-05,
+      "residual": "time_balanced",
+      "sampling": "encounter_replay_mixture",
+      "boundary_fraction": 0.25,
+      "replay_fraction": 0.25,
+      "headon_fraction": 0.1,
+      "structure_penalty": 0.5,
+      "hold_lr_scale": 1.0,
+      "initial_study": "output/nocoriolis_recheck/step17_2s_floorfix",
+      "start_horizon": 2.0,
+      "hold_only": true
+    },
+    "status": "complete",
+    "final": [
+      {
+        "seed": 0,
+        "stage": "joint_10000",
+        "horizon": 2.0,
+        "passed": true,
+        "failed": []
+      },
+      {
+        "seed": 1,
+        "stage": "joint_10000",
+        "horizon": 2.0,
+        "passed": true,
+        "failed": []
+      }
+    ]
+  },
+  {
+    "path": "Deep reachability/output/nocoriolis_recheck/step19_3s_floorfix/manifest.json",
+    "settings": {
+      "out": "output/nocoriolis_recheck/step19_3s_floorfix",
+      "device": "cuda",
+      "steps": 30000,
+      "batch": 3072,
+      "seeds": [
+        0,
+        1
+      ],
+      "horizon": 3.0,
+      "lr": 0.0001,
+      "residual": "time_balanced",
+      "sampling": "encounter_replay_mixture",
+      "boundary_fraction": 0.25,
+      "replay_fraction": 0.25,
+      "headon_fraction": 0.0,
+      "structure_penalty": 0.5,
+      "hold_lr_scale": 0.3,
+      "initial_study": "output/nocoriolis_recheck/step18_2s_headon_hold",
+      "start_horizon": 2.0,
+      "hold_only": false
+    },
+    "status": "complete",
+    "final": [
+      {
+        "seed": 0,
+        "stage": "joint_30000",
+        "horizon": 3.0,
+        "passed": false,
+        "failed": [
+          "vi_uniform_l1",
+          "vi_headon_l1"
+        ]
+      },
+      {
+        "seed": 1,
+        "stage": "joint_30000",
+        "horizon": 3.0,
+        "passed": false,
+        "failed": [
+          "vi_uniform_l1",
+          "vi_headon_l1"
+        ]
+      }
+    ]
+  },
+  {
+    "path": "Deep reachability/output/nocoriolis_recheck/step20_3s_headon_hold/manifest.json",
+    "settings": {
+      "out": "output/nocoriolis_recheck/step20_3s_headon_hold",
+      "device": "cuda",
+      "steps": 10000,
+      "batch": 3072,
+      "seeds": [
+        0,
+        1
+      ],
+      "horizon": 3.0,
+      "lr": 3e-05,
+      "residual": "time_balanced",
+      "sampling": "encounter_replay_mixture",
+      "boundary_fraction": 0.25,
+      "replay_fraction": 0.25,
+      "headon_fraction": 0.1,
+      "structure_penalty": 0.5,
+      "hold_lr_scale": 1.0,
+      "initial_study": "output/nocoriolis_recheck/step19_3s_floorfix",
+      "start_horizon": 3.0,
+      "hold_only": true
+    },
+    "status": "complete",
+    "final": [
+      {
+        "seed": 0,
+        "stage": "joint_10000",
+        "horizon": 3.0,
+        "passed": false,
+        "failed": [
+          "vi_uniform_l1"
+        ]
+      },
+      {
+        "seed": 1,
+        "stage": "joint_10000",
+        "horizon": 3.0,
+        "passed": false,
+        "failed": [
+          "vi_uniform_l1"
+        ]
+      }
+    ]
+  },
+  {
+    "path": "Deep reachability/output/nocoriolis_recheck/step21_3s_uniform_hold/manifest.json",
+    "settings": {
+      "out": "output/nocoriolis_recheck/step21_3s_uniform_hold",
+      "device": "cuda",
+      "steps": 10000,
+      "batch": 3072,
+      "seeds": [
+        0,
+        1
+      ],
+      "horizon": 3.0,
+      "lr": 1e-05,
+      "residual": "time_balanced",
+      "sampling": "encounter_replay_mixture",
+      "boundary_fraction": 0.25,
+      "replay_fraction": 0.25,
+      "headon_fraction": 0.0,
+      "structure_penalty": 0.5,
+      "hold_lr_scale": 1.0,
+      "initial_study": "output/nocoriolis_recheck/step20_3s_headon_hold",
+      "start_horizon": 3.0,
+      "hold_only": true
+    },
+    "status": "complete",
+    "final": [
+      {
+        "seed": 0,
+        "stage": "joint_10000",
+        "horizon": 3.0,
+        "passed": false,
+        "failed": [
+          "vi_uniform_l1",
+          "vi_headon_l1"
+        ]
+      },
+      {
+        "seed": 1,
+        "stage": "joint_10000",
+        "horizon": 3.0,
+        "passed": false,
+        "failed": [
+          "vi_uniform_l1",
+          "vi_headon_l1"
+        ]
+      }
+    ]
+  },
+  {
+    "path": "Deep reachability/output/nocoriolis_recheck/step22_3s_balanced_hold/manifest.json",
+    "settings": {
+      "out": "output/nocoriolis_recheck/step22_3s_balanced_hold",
+      "device": "cuda",
+      "steps": 10000,
+      "batch": 3072,
+      "seeds": [
+        0,
+        1
+      ],
+      "horizon": 3.0,
+      "lr": 1e-05,
+      "residual": "time_balanced",
+      "sampling": "encounter_replay_mixture",
+      "boundary_fraction": 0.25,
+      "replay_fraction": 0.25,
+      "headon_fraction": 0.03,
+      "structure_penalty": 0.5,
+      "hold_lr_scale": 1.0,
+      "initial_study": "output/nocoriolis_recheck/step21_3s_uniform_hold",
+      "start_horizon": 3.0,
+      "hold_only": true
+    },
+    "status": "complete",
+    "final": [
+      {
+        "seed": 0,
+        "stage": "joint_10000",
+        "horizon": 3.0,
+        "passed": true,
+        "failed": []
+      },
+      {
+        "seed": 1,
+        "stage": "joint_10000",
+        "horizon": 3.0,
+        "passed": true,
+        "failed": []
+      }
+    ]
+  },
+  {
+    "path": "Deep reachability/output/nocoriolis_recheck/step23_4s/manifest.json",
+    "settings": {
+      "out": "output/nocoriolis_recheck/step23_4s",
+      "device": "cuda",
+      "steps": 30000,
+      "batch": 3072,
+      "seeds": [
+        0,
+        1
+      ],
+      "horizon": 4.0,
+      "lr": 0.0001,
+      "residual": "time_balanced",
+      "sampling": "encounter_replay_mixture",
+      "boundary_fraction": 0.25,
+      "replay_fraction": 0.25,
+      "headon_fraction": 0.0,
+      "structure_penalty": 0.5,
+      "hold_lr_scale": 0.3,
+      "initial_study": "output/nocoriolis_recheck/step22_3s_balanced_hold",
+      "start_horizon": 3.0,
+      "hold_only": false
+    },
+    "status": "running",
+    "final": []
+  },
+  {
+    "path": "Deep reachability/output/nocoriolis_recheck/step23_4s_taufix/manifest.json",
+    "settings": {
+      "out": "output/nocoriolis_recheck/step23_4s_taufix",
+      "device": "cuda",
+      "steps": 30000,
+      "batch": 3072,
+      "seeds": [
+        0,
+        1
+      ],
+      "horizon": 4.0,
+      "lr": 0.0001,
+      "residual": "time_balanced",
+      "sampling": "encounter_replay_mixture",
+      "boundary_fraction": 0.25,
+      "replay_fraction": 0.25,
+      "headon_fraction": 0.0,
+      "structure_penalty": 0.5,
+      "hold_lr_scale": 0.3,
+      "initial_study": "output/nocoriolis_recheck/step22_3s_balanced_hold",
+      "start_horizon": 3.0,
+      "hold_only": false
+    },
+    "status": "complete",
+    "final": [
+      {
+        "seed": 0,
+        "stage": "joint_30000",
+        "horizon": 4.0,
+        "passed": false,
+        "failed": [
+          "initial_slope_uniform_mae",
+          "initial_slope_encounter_max_error",
+          "small_time_fd_encounter_max_error",
+          "vi_uniform_l1",
+          "vi_headon_l1"
+        ]
+      },
+      {
+        "seed": 1,
+        "stage": "joint_30000",
+        "horizon": 4.0,
+        "passed": false,
+        "failed": [
+          "initial_slope_uniform_mae",
+          "initial_slope_encounter_max_error",
+          "small_time_fd_encounter_max_error",
+          "vi_uniform_l1",
+          "vi_headon_l1"
+        ]
+      }
+    ]
+  },
+  {
+    "path": "Deep reachability/output/nocoriolis_recheck/step23b_3.5s_taufix/manifest.json",
+    "settings": {
+      "out": "output/nocoriolis_recheck/step23b_3.5s_taufix",
+      "device": "cuda",
+      "steps": 30000,
+      "batch": 3072,
+      "seeds": [
+        0,
+        1
+      ],
+      "horizon": 3.5,
+      "lr": 0.0001,
+      "residual": "time_balanced",
+      "sampling": "encounter_replay_mixture",
+      "boundary_fraction": 0.25,
+      "replay_fraction": 0.25,
+      "headon_fraction": 0.0,
+      "structure_penalty": 0.5,
+      "hold_lr_scale": 0.3,
+      "initial_study": "output/nocoriolis_recheck/step22_3s_balanced_hold",
+      "start_horizon": 3.0,
+      "hold_only": false
+    },
+    "status": "running",
+    "final": []
+  },
+  {
+    "path": "Deep reachability/output/nocoriolis_recheck/step23c_3.5s_taufix_lr06/manifest.json",
+    "settings": {
+      "out": "output/nocoriolis_recheck/step23c_3.5s_taufix_lr06",
+      "device": "cuda",
+      "steps": 30000,
+      "batch": 3072,
+      "seeds": [
+        0,
+        1
+      ],
+      "horizon": 3.5,
+      "lr": 0.0001,
+      "residual": "time_balanced",
+      "sampling": "encounter_replay_mixture",
+      "boundary_fraction": 0.25,
+      "replay_fraction": 0.25,
+      "headon_fraction": 0.0,
+      "structure_penalty": 0.5,
+      "hold_lr_scale": 0.6,
+      "initial_study": "output/nocoriolis_recheck/step22_3s_balanced_hold",
+      "start_horizon": 3.0,
+      "hold_only": false
+    },
+    "status": "running",
+    "final": [
+      {
+        "seed": 0,
+        "stage": "joint_30000",
+        "horizon": 3.5,
+        "passed": false,
+        "failed": [
+          "initial_slope_uniform_mae",
+          "initial_slope_encounter_max_error",
+          "small_time_fd_encounter_max_error",
+          "vi_uniform_l1",
+          "vi_headon_l1"
+        ]
+      }
+    ]
+  },
+  {
+    "path": "Deep reachability/output/nocoriolis_recheck/step24_4s_carrylr/manifest.json",
+    "settings": {
+      "out": "output/nocoriolis_recheck/step24_4s_carrylr",
+      "device": "cuda",
+      "steps": 30000,
+      "batch": 3072,
+      "seeds": [
+        0,
+        1
+      ],
+      "horizon": 4.0,
+      "lr": 0.0001,
+      "residual": "time_balanced",
+      "sampling": "encounter_replay_mixture",
+      "boundary_fraction": 0.25,
+      "replay_fraction": 0.25,
+      "headon_fraction": 0.0,
+      "structure_penalty": 0.5,
+      "hold_lr_scale": 0.3,
+      "initial_study": "output/nocoriolis_recheck/step22_3s_balanced_hold",
+      "start_horizon": 3.0,
+      "hold_only": false,
+      "carry_lr": true
+    },
+    "status": "complete",
+    "final": [
+      {
+        "seed": 0,
+        "stage": "joint_30000",
+        "horizon": 4.0,
+        "passed": false,
+        "failed": [
+          "vi_headon_l1"
+        ]
+      },
+      {
+        "seed": 1,
+        "stage": "joint_30000",
+        "horizon": 4.0,
+        "passed": false,
+        "failed": [
+          "vi_headon_l1"
+        ]
+      }
+    ]
+  },
+  {
+    "path": "Deep reachability/output/nocoriolis_recheck/step25_4s_headon05/manifest.json",
+    "settings": {
+      "out": "output/nocoriolis_recheck/step25_4s_headon05",
+      "device": "cuda",
+      "steps": 30000,
+      "batch": 3072,
+      "seeds": [
+        0,
+        1
+      ],
+      "horizon": 4.0,
+      "lr": 0.0001,
+      "residual": "time_balanced",
+      "sampling": "encounter_replay_mixture",
+      "boundary_fraction": 0.25,
+      "replay_fraction": 0.25,
+      "headon_fraction": 0.05,
+      "structure_penalty": 0.5,
+      "hold_lr_scale": 0.3,
+      "initial_study": "output/nocoriolis_recheck/step22_3s_balanced_hold",
+      "start_horizon": 3.0,
+      "hold_only": false,
+      "carry_lr": false
+    },
+    "status": "running",
+    "final": []
+  },
+  {
+    "path": "Deep reachability/output/nocoriolis_recheck/step26_4s_headon05_carrylr/manifest.json",
+    "settings": {
+      "out": "output/nocoriolis_recheck/step26_4s_headon05_carrylr",
+      "device": "cuda",
+      "steps": 30000,
+      "batch": 3072,
+      "seeds": [
+        0,
+        1
+      ],
+      "horizon": 4.0,
+      "lr": 0.0001,
+      "residual": "time_balanced",
+      "sampling": "encounter_replay_mixture",
+      "boundary_fraction": 0.25,
+      "replay_fraction": 0.25,
+      "headon_fraction": 0.05,
+      "structure_penalty": 0.5,
+      "hold_lr_scale": 0.3,
+      "initial_study": "output/nocoriolis_recheck/step22_3s_balanced_hold",
+      "start_horizon": 3.0,
+      "hold_only": false,
+      "carry_lr": true
+    },
+    "status": "complete",
+    "final": [
+      {
+        "seed": 0,
+        "stage": "joint_30000",
+        "horizon": 4.0,
+        "passed": true,
+        "failed": []
+      },
+      {
+        "seed": 1,
+        "stage": "joint_30000",
+        "horizon": 4.0,
+        "passed": true,
+        "failed": []
+      }
+    ]
+  },
+  {
+    "path": "Deep reachability/output/nocoriolis_recheck/step27_5s_headon05_carrylr/manifest.json",
+    "settings": {
+      "out": "output/nocoriolis_recheck/step27_5s_headon05_carrylr",
+      "device": "cuda",
+      "steps": 30000,
+      "batch": 3072,
+      "seeds": [
+        0,
+        1
+      ],
+      "horizon": 5.0,
+      "lr": 0.0001,
+      "residual": "time_balanced",
+      "sampling": "encounter_replay_mixture",
+      "boundary_fraction": 0.25,
+      "replay_fraction": 0.25,
+      "headon_fraction": 0.05,
+      "structure_penalty": 0.5,
+      "hold_lr_scale": 0.3,
+      "initial_study": "output/nocoriolis_recheck/step26_4s_headon05_carrylr",
+      "start_horizon": 4.0,
+      "hold_only": false,
+      "carry_lr": true
+    },
+    "status": "complete",
+    "final": [
+      {
+        "seed": 0,
+        "stage": "joint_30000",
+        "horizon": 5.0,
+        "passed": true,
+        "failed": []
+      },
+      {
+        "seed": 1,
+        "stage": "joint_30000",
+        "horizon": 5.0,
+        "passed": true,
+        "failed": []
+      }
+    ]
+  },
+  {
+    "path": "Deep reachability/output/nocoriolis_recheck/step28_6s_headon05_carrylr/manifest.json",
+    "settings": {
+      "out": "output/nocoriolis_recheck/step28_6s_headon05_carrylr",
+      "device": "cuda",
+      "steps": 30000,
+      "batch": 3072,
+      "seeds": [
+        0,
+        1
+      ],
+      "horizon": 6.0,
+      "lr": 0.0001,
+      "residual": "time_balanced",
+      "sampling": "encounter_replay_mixture",
+      "boundary_fraction": 0.25,
+      "replay_fraction": 0.25,
+      "headon_fraction": 0.05,
+      "structure_penalty": 0.5,
+      "hold_lr_scale": 0.3,
+      "initial_study": "output/nocoriolis_recheck/step27_5s_headon05_carrylr",
+      "start_horizon": 5.0,
+      "hold_only": false,
+      "carry_lr": true
+    },
+    "status": "complete",
+    "final": [
+      {
+        "seed": 0,
+        "stage": "joint_30000",
+        "horizon": 6.0,
+        "passed": true,
+        "failed": []
+      },
+      {
+        "seed": 1,
+        "stage": "joint_30000",
+        "horizon": 6.0,
+        "passed": true,
+        "failed": []
+      }
+    ]
+  },
+  {
+    "path": "Deep reachability/output/nocoriolis_recheck/step29b_7s_lr3e6/manifest.json",
+    "settings": {
+      "out": "output/nocoriolis_recheck/step29b_7s_lr3e6",
+      "device": "cuda",
+      "steps": 30000,
+      "batch": 3072,
+      "seeds": [
+        0,
+        1
+      ],
+      "horizon": 7.0,
+      "lr": 3e-06,
+      "residual": "time_balanced",
+      "sampling": "encounter_replay_mixture",
+      "boundary_fraction": 0.25,
+      "replay_fraction": 0.25,
+      "headon_fraction": 0.05,
+      "structure_penalty": 0.5,
+      "hold_lr_scale": 1.0,
+      "initial_study": "output/nocoriolis_recheck/step28_6s_headon05_carrylr",
+      "start_horizon": 6.0,
+      "hold_only": false,
+      "carry_lr": false
+    },
+    "status": "complete",
+    "final": [
+      {
+        "seed": 0,
+        "stage": "joint_30000",
+        "horizon": 7.0,
+        "passed": true,
+        "failed": []
+      },
+      {
+        "seed": 1,
+        "stage": "joint_30000",
+        "horizon": 7.0,
+        "passed": true,
+        "failed": []
+      }
+    ]
+  },
+  {
+    "path": "Deep reachability/output/nocoriolis_recheck/step30_8s_lr3e6/manifest.json",
+    "settings": {
+      "out": "output/nocoriolis_recheck/step30_8s_lr3e6",
+      "device": "cuda",
+      "steps": 30000,
+      "batch": 3072,
+      "seeds": [
+        0,
+        1
+      ],
+      "horizon": 8.0,
+      "lr": 3e-06,
+      "residual": "time_balanced",
+      "sampling": "encounter_replay_mixture",
+      "boundary_fraction": 0.25,
+      "replay_fraction": 0.25,
+      "headon_fraction": 0.05,
+      "structure_penalty": 0.5,
+      "hold_lr_scale": 1.0,
+      "initial_study": "output/nocoriolis_recheck/step29b_7s_lr3e6",
+      "start_horizon": 7.0,
+      "hold_only": false,
+      "carry_lr": false
+    },
+    "status": "complete",
+    "final": [
+      {
+        "seed": 0,
+        "stage": "joint_30000",
+        "horizon": 8.0,
+        "passed": true,
+        "failed": []
+      },
+      {
+        "seed": 1,
+        "stage": "joint_30000",
+        "horizon": 8.0,
+        "passed": true,
+        "failed": []
+      }
+    ]
+  },
+  {
+    "path": "Deep reachability/output/nocoriolis_recheck/step31_9s_lr3e6/manifest.json",
+    "settings": {
+      "out": "output/nocoriolis_recheck/step31_9s_lr3e6",
+      "device": "cuda",
+      "steps": 30000,
+      "batch": 3072,
+      "seeds": [
+        0,
+        1
+      ],
+      "horizon": 9.0,
+      "lr": 3e-06,
+      "residual": "time_balanced",
+      "sampling": "encounter_replay_mixture",
+      "boundary_fraction": 0.25,
+      "replay_fraction": 0.25,
+      "headon_fraction": 0.05,
+      "structure_penalty": 0.5,
+      "hold_lr_scale": 1.0,
+      "initial_study": "output/nocoriolis_recheck/step30_8s_lr3e6",
+      "start_horizon": 8.0,
+      "hold_only": false,
+      "carry_lr": false
+    },
+    "status": "complete",
+    "final": [
+      {
+        "seed": 0,
+        "stage": "joint_30000",
+        "horizon": 9.0,
+        "passed": true,
+        "failed": []
+      },
+      {
+        "seed": 1,
+        "stage": "joint_30000",
+        "horizon": 9.0,
+        "passed": true,
+        "failed": []
+      }
+    ]
+  },
+  {
+    "path": "Deep reachability/output/nocoriolis_recheck/step32_10s_lr3e6/manifest.json",
+    "settings": {
+      "out": "output/nocoriolis_recheck/step32_10s_lr3e6",
+      "device": "cuda",
+      "steps": 30000,
+      "batch": 3072,
+      "seeds": [
+        0,
+        1
+      ],
+      "horizon": 10.0,
+      "lr": 3e-06,
+      "residual": "time_balanced",
+      "sampling": "encounter_replay_mixture",
+      "boundary_fraction": 0.25,
+      "replay_fraction": 0.25,
+      "headon_fraction": 0.05,
+      "structure_penalty": 0.5,
+      "hold_lr_scale": 1.0,
+      "initial_study": "output/nocoriolis_recheck/step31_9s_lr3e6",
+      "start_horizon": 9.0,
+      "hold_only": false,
+      "carry_lr": false
+    },
+    "status": "complete",
+    "final": [
+      {
+        "seed": 0,
+        "stage": "joint_30000",
+        "horizon": 10.0,
+        "passed": true,
+        "failed": []
+      },
+      {
+        "seed": 1,
+        "stage": "joint_30000",
+        "horizon": 10.0,
+        "passed": true,
+        "failed": []
+      }
+    ]
+  },
+  {
+    "path": "Deep reachability/output/nocoriolis_recheck/step33_10s_allorient/manifest.json",
+    "settings": {
+      "out": "output/nocoriolis_recheck/step33_10s_allorient",
+      "device": "cuda",
+      "steps": 30000,
+      "batch": 3072,
+      "seeds": [
+        0,
+        1
+      ],
+      "horizon": 10.0,
+      "lr": 3e-06,
+      "residual": "time_balanced",
+      "sampling": "encounter_replay_mixture",
+      "boundary_fraction": 0.15,
+      "replay_fraction": 0.15,
+      "headon_fraction": 0.05,
+      "orientation_fraction": 0.3,
+      "structure_penalty": 0.5,
+      "terminal_tau_fraction": 0.25,
+      "terminal_tau_window": 0.3,
+      "hold_lr_scale": 1.0,
+      "initial_study": "output/nocoriolis_recheck/step32_10s_lr3e6",
+      "start_horizon": 0.0,
+      "hold_only": true,
+      "carry_lr": false
+    },
+    "status": "complete",
+    "final": [
+      {
+        "seed": 0,
+        "stage": "joint_30000",
+        "horizon": 10.0,
+        "passed": true,
+        "failed": []
+      },
+      {
+        "seed": 1,
+        "stage": "joint_30000",
+        "horizon": 10.0,
+        "passed": true,
+        "failed": []
+      }
+    ]
+  },
+  {
+    "path": "Deep reachability/output/nocoriolis_recheck/step34_10s_sharpen/manifest.json",
+    "settings": {
+      "out": "output/nocoriolis_recheck/step34_10s_sharpen",
+      "device": "cuda",
+      "steps": 30000,
+      "batch": 3072,
+      "seeds": [
+        0,
+        1
+      ],
+      "horizon": 10.0,
+      "lr": 3e-06,
+      "residual": "time_balanced",
+      "sampling": "encounter_replay_mixture",
+      "boundary_fraction": 0.15,
+      "replay_fraction": 0.15,
+      "headon_fraction": 0.05,
+      "orientation_fraction": 0.3,
+      "structure_penalty": 0.5,
+      "terminal_tau_fraction": 0.25,
+      "terminal_tau_window": 0.3,
+      "capture_labels": "output/nocoriolis_recheck/capture_labels_step33.pt",
+      "capture_weight": 1.0,
+      "capture_safe_weight": 0.3,
+      "capture_buffer": 0.3,
+      "capture_margin": 0.05,
+      "capture_batch": 1024,
+      "hold_lr_scale": 1.0,
+      "initial_study": "output/nocoriolis_recheck/step33_10s_allorient",
+      "start_horizon": 0.0,
+      "hold_only": true,
+      "carry_lr": false
+    },
+    "status": "complete",
+    "final": [
+      {
+        "seed": 0,
+        "stage": "joint_30000",
+        "horizon": 10.0,
+        "passed": true,
+        "failed": []
+      },
+      {
+        "seed": 1,
+        "stage": "joint_30000",
+        "horizon": 10.0,
+        "passed": true,
+        "failed": []
+      }
+    ]
+  },
+  {
+    "path": "Deep reachability/output/nocoriolis_recheck/step34_probe_cap/manifest.json",
+    "settings": {
+      "out": "output/nocoriolis_recheck/step34_probe_cap",
+      "device": "cuda",
+      "steps": 8000,
+      "batch": 3072,
+      "seeds": [
+        0
+      ],
+      "horizon": 10.0,
+      "lr": 3e-06,
+      "residual": "time_balanced",
+      "sampling": "encounter_replay_mixture",
+      "boundary_fraction": 0.15,
+      "replay_fraction": 0.15,
+      "headon_fraction": 0.05,
+      "orientation_fraction": 0.3,
+      "structure_penalty": 0.5,
+      "terminal_tau_fraction": 0.25,
+      "terminal_tau_window": 0.3,
+      "capture_labels": "output/nocoriolis_recheck/capture_labels_step33.pt",
+      "capture_weight": 1.0,
+      "capture_safe_weight": 0.3,
+      "capture_buffer": 0.3,
+      "capture_margin": 0.05,
+      "capture_batch": 1024,
+      "hold_lr_scale": 1.0,
+      "initial_study": "output/nocoriolis_recheck/step33_10s_allorient",
+      "start_horizon": 0.0,
+      "hold_only": true,
+      "carry_lr": false
+    },
+    "status": "complete",
+    "final": [
+      {
+        "seed": 0,
+        "stage": "joint_08000",
+        "horizon": 10.0,
+        "passed": true,
+        "failed": []
+      }
+    ]
+  },
+  {
+    "path": "Deep reachability/output/nocoriolis_recheck/step9_1s/manifest.json",
+    "settings": {
+      "out": "output/nocoriolis_recheck/step9_1s",
+      "device": "cuda",
+      "steps": 18000,
+      "batch": 2048,
+      "seeds": [
+        0,
+        1
+      ],
+      "horizon": 1.0,
+      "lr": 0.0001,
+      "residual": "time_balanced",
+      "sampling": "encounter_replay_mixture",
+      "boundary_fraction": 0.25,
+      "replay_fraction": 0.25,
+      "headon_fraction": 0.0,
+      "structure_penalty": 0.5,
+      "hold_lr_scale": 0.3,
+      "initial_study": null,
+      "start_horizon": 0.0,
+      "hold_only": false
+    },
+    "status": "complete",
+    "final": [
+      {
+        "seed": 0,
+        "stage": "joint_18000",
+        "horizon": 1.0,
+        "passed": true,
+        "failed": []
+      },
+      {
+        "seed": 1,
+        "stage": "joint_18000",
+        "horizon": 1.0,
+        "passed": true,
+        "failed": []
+      }
+    ]
+  }
+]

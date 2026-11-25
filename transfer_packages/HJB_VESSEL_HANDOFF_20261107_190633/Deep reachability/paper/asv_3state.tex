@@ -1,0 +1,575 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{graphicx}
+\usepackage{cite}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\usepackage{algorithm}
+\usepackage{algorithmic}
+\usepackage{xcolor}
+\usepackage{bm}
+\usepackage{bbm}
+
+% Theorem environments
+\newtheorem{proposition}{Proposition}
+\newtheorem{remark}{Remark}
+
+% Shorthand macros
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\hat{N}}
+\newcommand{\Vhat}{\hat{V}}
+\renewcommand{\ell}{\mathcal{L}}   % FIXED: \ell is a built-in; must \renewcommand
+\newcommand{\Loss}{\mathfrak{L}}
+\newcommand{\TODO}[1]{\textcolor{red}{[TODO: #1]}}
+
+% ---------------------------------------------------------------
+\begin{document}
+
+\title{Hamilton--Jacobi-Isaacs Reachability for Autonomous Surface Vessels
+       via Physics-Informed Neural Networks}
+
+\author{
+  \IEEEauthorblockN{Shailesh Yadav}
+  \IEEEauthorblockA{
+    \textit{[Department / Institution]} \\
+    \textit{[City, Country]} \\
+    yadavshailesh0448@gmail.com
+  }
+}
+
+\maketitle
+
+% ---------------------------------------------------------------
+\begin{abstract}
+We present a physics-informed neural network (PINN) approach to computing
+backward reachable tubes (BRTs) for the pursuit-evasion game between two
+autonomous surface vessels (ASVs).  The problem is formulated as a
+Hamilton--Jacobi-Isaacs (HJI) variational inequality over a three-dimensional
+relative-state space.  We adopt the DeepReach framework
+with three key enhancements: (i) a sinusoidal SIREN architecture with periodic
+heading embedding to eliminate the $\pm\pi$ discontinuity, (ii) the
+ExactBC parameterisation that hardwires the terminal condition into the network
+output, and (iii) a structured sampling strategy that oversamples
+safety-critical head-on configurations.  Reflection fine-tuning enforces the
+physical symmetry of the game.  A systematic ablation study demonstrates that
+each component contributes to accuracy, with the full method achieving a Chamfer
+boundary error of \textbf{2.05 cm} against the analytical Merz solution---a
+\textbf{41\%} reduction over the uncorrected baseline (3.46 cm).
+\end{abstract}
+
+\begin{IEEEkeywords}
+Hamilton--Jacobi reachability, physics-informed neural networks, pursuit-evasion,
+autonomous surface vessels, backward reachable tube, DeepReach
+\end{IEEEkeywords}
+
+% ---------------------------------------------------------------
+\section{Introduction}
+\label{sec:intro}
+
+Safety verification for autonomous marine systems requires answering the
+question: \emph{from a given relative configuration, can an evading vessel
+guarantee escape from a pursuing vessel?}  The backward reachable tube (BRT)
+provides a complete, set-valued answer: a state belongs to the BRT if and only
+if the pursuer has a strategy to force capture within the allotted time horizon,
+regardless of the evader's actions.
+
+Classical level-set methods~\cite{mitchell2005toolbox} solve the underlying
+Hamilton--Jacobi partial differential equation (PDE) on a grid, but suffer from
+the curse of dimensionality: memory and compute scale exponentially with state
+dimension.  Data-driven approaches that represent the value function as a neural
+network~\cite{bansal2021deepreach} circumvent this limitation, but standard
+feed-forward networks struggle with the oscillatory structure of HJI solutions
+and with enforcing the terminal condition as a hard constraint.
+
+This work addresses both difficulties.  We combine (i) the SIREN sinusoidal
+network~\cite{sitzmann2020siren}, (ii) the ExactBC terminal-condition
+trick~\cite{sukumar2022exactbc}, and (iii) a curriculum training schedule
+inspired by DeepReach to compute an accurate BRT for a calibrated two-vessel
+ASV encounter.  The result is validated against the closed-form Merz
+solution~\cite{merz1974pursuit}, which is available for this specific problem.
+
+The remainder of the paper is organised as follows.
+Section~\ref{sec:problem} derives the three-state relative dynamics and
+formulates the HJI variational inequality.
+Section~\ref{sec:hamiltonian} derives the optimal Hamiltonian analytically.
+Section~\ref{sec:method} describes the neural network architecture, training
+loss, and curriculum.
+Section~\ref{sec:ablation} presents the ablation study.
+Section~\ref{sec:results} shows the BRT results.
+Section~\ref{sec:conclusion} concludes.
+
+% ---------------------------------------------------------------
+\section{Problem Formulation}
+\label{sec:problem}
+
+\subsection{Two-Vessel Encounter Geometry}
+
+Consider a pursuer $P$ and an evader $E$, each modelled as a Dubins vehicle
+with identical normalised speed $u = 1$ and maximum yaw rate
+$\tilde{\omega} \in [-1, 1]$.  Working in the frame fixed to the pursuer, the
+relative state is
+\begin{equation}
+  \mathbf{z} = (x_1, x_2, x_3) \in \R^2 \times (-\pi, \pi],
+  \label{eq:state}
+\end{equation}
+where $(x_1, x_2)$ is the position of the evader relative to the pursuer, and
+$x_3$ is the heading of the evader relative to the pursuer.  Capture occurs
+when the inter-vessel distance falls below a critical radius $\beta$:
+\begin{equation}
+  \mathcal{C} = \{\mathbf{z} : x_1^2 + x_2^2 \leq \beta^2\}.
+  \label{eq:capture}
+\end{equation}
+
+\subsection{Normalised Relative Dynamics}
+\label{sec:dynamics}
+
+Differentiating the relative coordinates in the pursuer body frame yields the
+three-dimensional kinematic model:
+\begin{align}
+  \dot{x}_1 &= -1 + \cos x_3 + \tilde{\omega}_e \, x_2, \label{eq:dyn1} \\
+  \dot{x}_2 &= \sin x_3 - \tilde{\omega}_e \, x_1, \label{eq:dyn2} \\
+  \dot{x}_3 &= \tilde{\omega}_p - \tilde{\omega}_e, \label{eq:dyn3}
+\end{align}
+where $\tilde{\omega}_p \in [-1,1]$ is the pursuer's normalised yaw rate
+(minimising player) and $\tilde{\omega}_e \in [-1,1]$ is the evader's
+normalised yaw rate (maximising player).
+
+\begin{remark}
+The term $-1$ in~\eqref{eq:dyn1} arises because the pursuer moves at unit
+speed along its own body $x$-axis, which in relative coordinates appears as a
+constant drift opposing the evader's forward progress.
+\end{remark}
+
+\subsection{Terminal Condition and Signed Distance}
+\label{sec:terminal}
+
+The terminal (initial-time) condition is the signed distance from the capture
+circle boundary:
+\begin{equation}
+  \ell(\mathbf{z}) = \sqrt{x_1^2 + x_2^2} - \beta.
+  \label{eq:terminal}
+\end{equation}
+States with $\ell(\mathbf{z}) \leq 0$ are already captured.  The goal is to
+compute how this set grows over time horizon $\tau \in [0, T]$.
+
+\subsection{Hamilton--Jacobi-Isaacs Variational Inequality}
+\label{sec:hji}
+
+Let $V(\mathbf{z}, \tau) : \R^3 \times [0,T] \to \R$ be the value function of
+the pursuit-evasion game, where $\tau$ is the time-to-go (lookahead time).
+$V$ satisfies the \emph{HJI variational inequality}~\cite{mitchell2005toolbox}:
+\begin{equation}
+  \boxed{
+    \min\!\left(
+      \frac{\partial V}{\partial \tau} + H^*\!\left(\mathbf{z},\,\nabla_{\mathbf{z}} V\right),\;\;
+      \ell(\mathbf{z}) - V(\mathbf{z},\tau)
+    \right) = 0,
+  }
+  \label{eq:hji_vi}
+\end{equation}
+with terminal condition $V(\mathbf{z}, 0) = \ell(\mathbf{z})$.
+
+The two terms of the $\min$ operator correspond to two complementary
+conditions:
+\begin{itemize}
+  \item \textbf{PDE term} $\partial_\tau V + H^* = 0$: active when
+        $V < \ell(\mathbf{z})$, i.e., outside the current BRT.  The value
+        evolves according to the HJI PDE.
+  \item \textbf{Obstacle term} $\ell(\mathbf{z}) - V = 0$: active when
+        $V \geq \ell(\mathbf{z})$, i.e., inside or on the BRT boundary.
+        The value is clamped to the terminal cost, preventing it from
+        exceeding $\ell(\mathbf{z})$.
+\end{itemize}
+
+The BRT at horizon $\tau$ is extracted as the zero sub-level set:
+\begin{equation}
+  \mathcal{BRT}(\tau) = \{\mathbf{z} : V(\mathbf{z}, \tau) \leq 0\}.
+  \label{eq:brt}
+\end{equation}
+
+% ---------------------------------------------------------------
+\section{Optimal Hamiltonian Derivation}
+\label{sec:hamiltonian}
+
+The Hamiltonian of the game is defined as
+\begin{equation}
+  H(\mathbf{z}, \mathbf{p}) =
+    \max_{\tilde{\omega}_e} \min_{\tilde{\omega}_p}
+    \; \mathbf{p}^\top f(\mathbf{z}, \tilde{\omega}_p, \tilde{\omega}_e),
+  \label{eq:hamiltonian_general}
+\end{equation}
+where $\mathbf{p} = \nabla_{\mathbf{z}} V = (p_1, p_2, p_3)^\top$ are the
+costates and $f$ is the right-hand side of~\eqref{eq:dyn1}--\eqref{eq:dyn3}.
+
+\subsection{Expansion}
+
+Substituting the dynamics:
+\begin{align}
+  H &= \max_{\tilde{\omega}_e} \min_{\tilde{\omega}_p}
+    \Big[
+      p_1(-1 + \cos x_3 + \tilde{\omega}_e x_2)  \nonumber \\
+      &\quad + p_2(\sin x_3 - \tilde{\omega}_e x_1)
+      + p_3(\tilde{\omega}_p - \tilde{\omega}_e)
+    \Big].
+  \label{eq:ham_expand}
+\end{align}
+
+\subsection{Linearity in Controls}
+
+Collecting terms that depend on the controls:
+\begin{align}
+  H &= p_1(-1 + \cos x_3) + p_2 \sin x_3 \nonumber \\
+    &\quad + \tilde{\omega}_e(p_1 x_2 - p_2 x_1 - p_3)
+    + \tilde{\omega}_p \, p_3.
+  \label{eq:ham_linear}
+\end{align}
+The Hamiltonian is \emph{linear} in both controls $\tilde{\omega}_e$ and
+$\tilde{\omega}_p$.
+
+\subsection{Bang-Bang Optimal Controls}
+
+Since the Hamiltonian is linear in each control, the optimal strategies are
+bang-bang:
+\begin{align}
+  \tilde{\omega}_p^* &= -\operatorname{sign}(p_3), \label{eq:opt_wp} \\
+  \tilde{\omega}_e^* &= +\operatorname{sign}(p_1 x_2 - p_2 x_1 - p_3). \label{eq:opt_we}
+\end{align}
+The pursuer steers to minimise $p_3 \tilde{\omega}_p$, and the evader steers to
+maximise $(p_1 x_2 - p_2 x_1 - p_3)\tilde{\omega}_e$.
+
+\subsection{Closed-Form Optimal Hamiltonian}
+
+Substituting the optimal controls back:
+\begin{equation}
+  \boxed{
+    H^*(\mathbf{z}, \mathbf{p}) =
+      p_1(-1 + \cos x_3) + p_2 \sin x_3
+      + |p_1 x_2 - p_2 x_1 - p_3| - |p_3|.
+  }
+  \label{eq:hstar}
+\end{equation}
+
+\begin{remark}
+The absolute-value terms encode the bang-bang structure: $|p_3|$ is the
+pursuer's contribution (always subtracts from $H^*$, favouring capture), while
+$|p_1 x_2 - p_2 x_1 - p_3|$ is the evader's contribution (always adds,
+favouring escape).
+\end{remark}
+
+% ---------------------------------------------------------------
+\section{Neural Network Methodology}
+\label{sec:method}
+
+\subsection{SIREN Architecture with Periodic Heading Embedding}
+\label{sec:siren}
+
+We represent the value function as a sinusoidal network
+(SIREN)~\cite{sitzmann2020siren}:
+\begin{equation}
+  h^{(k)} = \sin\!\left(\omega_0 \, W^{(k)} h^{(k-1)} + b^{(k)}\right),
+  \quad k = 1, \ldots, L,
+  \label{eq:siren}
+\end{equation}
+with $\omega_0 = 30$, $L = 4$ hidden layers each of width 512.  SIREN is
+preferred over ReLU networks for PDE problems because:
+\begin{itemize}
+  \item Its derivatives are continuous and non-vanishing, enabling stable
+        autograd computation of $\partial_\tau V$ and $\nabla_{\mathbf{z}} V$.
+  \item The sinusoidal activations naturally represent the oscillatory
+        structure of HJI value functions.
+\end{itemize}
+
+\paragraph{Periodic heading embedding.}
+The heading $x_3 \in (-\pi, \pi]$ has a discontinuity at $\pm\pi$: two
+headings differing by $\epsilon$ numerically but $2\pi$ physically are
+mapped to opposite ends of the input range.  We replace $x_3$ with its
+unit-circle embedding:
+\begin{equation}
+  x_3 \;\longmapsto\; (\cos x_3,\, \sin x_3),
+  \label{eq:embedding}
+\end{equation}
+expanding the input from $\R^3$ to $\R^4$.  This ensures smooth variation
+for all headings, including the critical head-on configuration $x_3 \approx \pm\pi$.
+
+\subsection{ExactBC: Hardwired Terminal Condition}
+\label{sec:exactbc}
+
+A standard network $\hat{V}(\mathbf{z}, \tau)$ must \emph{learn} the terminal
+condition $V(\mathbf{z}, 0) = \ell(\mathbf{z})$ from data, which requires a
+separate boundary loss term and is only approximately satisfied.
+
+Following~\cite{sukumar2022exactbc}, we parameterise the value function as:
+\begin{equation}
+  \boxed{
+    \hat{V}(\mathbf{z}, \tau) = \ell(\mathbf{z}) + \tau \cdot \hat{N}(\mathbf{z}, \tau),
+  }
+  \label{eq:exactbc}
+\end{equation}
+where $\hat{N}(\mathbf{z}, \tau)$ is the raw SIREN output.
+
+\begin{proposition}
+$\hat{V}(\mathbf{z}, 0) = \ell(\mathbf{z})$ for all $\mathbf{z}$, regardless
+of the network weights.
+\end{proposition}
+\begin{proof}
+At $\tau = 0$: $\hat{V}(\mathbf{z}, 0) = \ell(\mathbf{z}) + 0 \cdot \hat{N}(\mathbf{z}, 0)
+= \ell(\mathbf{z})$. \qed
+\end{proof}
+
+The correction network $\hat{N}$ is pretrained to satisfy
+$|\hat{N}(\mathbf{z}, 0)| \approx 0$ before the HJI curriculum begins, so
+that the $\tau$-weighted correction starts near zero and grows gradually.
+
+\subsection{Training Loss}
+\label{sec:loss}
+
+The residual at each sampled point $(\mathbf{z}^{(i)}, \tau^{(i)})$ is
+\begin{equation}
+  r^{(i)} = \min\!\left(
+    \frac{\partial \hat{V}}{\partial \tau}\Big|_{(\mathbf{z}^{(i)},\tau^{(i)})}
+    + H^*\!\left(\mathbf{z}^{(i)}, \nabla_{\mathbf{z}}\hat{V}\right),\;\;
+    \ell(\mathbf{z}^{(i)}) - \hat{V}(\mathbf{z}^{(i)}, \tau^{(i)})
+  \right).
+  \label{eq:residual}
+\end{equation}
+
+The HJI-VI training loss is
+\begin{equation}
+  \Loss_{\text{HJI}} = \frac{1}{N} \sum_{i=1}^{N} \left(r^{(i)}\right)^2.
+  \label{eq:loss_hji}
+\end{equation}
+
+All partial derivatives $\partial_\tau \hat{V}$, $p_1$, $p_2$, $p_3$ are
+computed by automatic differentiation through the network.
+
+\subsection{Reflection Symmetry Loss}
+\label{sec:reflection}
+
+The ASV dynamics~\eqref{eq:dyn1}--\eqref{eq:dyn3} are symmetric under
+reflection about the $x_1$-axis:
+\begin{equation}
+  V(x_1, x_2, x_3) = V(x_1, -x_2, -x_3).
+  \label{eq:symmetry}
+\end{equation}
+This is enforced during fine-tuning via
+\begin{equation}
+  \Loss_{\text{reflect}} = \frac{1}{N} \sum_{i=1}^{N}
+    \left[\hat{V}(x_1^{(i)}, x_2^{(i)}, x_3^{(i)})
+          - \hat{V}(x_1^{(i)}, -x_2^{(i)}, -x_3^{(i)})\right]^2.
+  \label{eq:loss_reflect}
+\end{equation}
+
+\subsection{Horizon-Marching Curriculum}
+\label{sec:curriculum}
+
+Directly training on the full time horizon $T = 10\,\mathrm{s}$ is difficult
+because the value function varies rapidly for large $\tau$.  We use a
+linear curriculum:
+\begin{equation}
+  \tau_{\text{active}}(k) = T \cdot \frac{k}{K},
+  \label{eq:curriculum}
+\end{equation}
+where $k$ is the current step and $K = 100{,}000$ is the total number of steps.
+At step $k$, training samples are drawn as
+\begin{equation}
+  \tau^{(i)} \sim \mathrm{Uniform}\!\left[0,\; \tau_{\text{active}}(k)\right].
+\end{equation}
+This ensures the network first masters short horizons (which are easier) before
+being asked to satisfy the PDE at the full 10-second lookahead.
+
+\subsection{Structured Sampling Strategy}
+\label{sec:sampling}
+
+Uniform random sampling underrepresents safety-critical states.  In particular,
+head-on configurations with $x_3 \approx \pm\pi$ have probability $\sim 10^{-6}$
+under uniform sampling but dominate BRT errors at long horizons.
+
+We use a three-component mixture:
+\begin{align}
+  60\%\; &\text{uniform over } \mathbf{z} \in \mathcal{Z}, \label{eq:samp_unif} \\
+  25\%\; &\text{near capture boundary: } \|\mathbf{z}\|_2 \approx \beta, \label{eq:samp_bnd} \\
+  15\%\; &\text{head-on replay: } x_3 \approx \pm\pi. \label{eq:samp_ho}
+\end{align}
+
+\begin{remark}
+The head-on oversampling~\eqref{eq:samp_ho} requires the periodic
+embedding~\eqref{eq:embedding} as a prerequisite.  Without it, concentrating
+samples at $x_3 \approx \pm\pi$ amplifies the discontinuity artefact and
+\emph{increases} error (as confirmed by ablation Abl~D in
+Table~\ref{tab:ablation}).
+\end{remark}
+
+\subsection{Full Training Algorithm}
+
+\begin{algorithm}[t]
+\caption{HJB-PINN Training for ASV Reachability}
+\label{alg:training}
+\begin{algorithmic}[1]
+\REQUIRE SIREN $\hat{N}$, terminal cost $\ell$, horizon $T$, steps $K$
+\STATE Zero-initialise output layer of $\hat{N}$
+\STATE \textbf{Phase 1 (pretrain)}: minimise $\frac{1}{N}\sum_i |\hat{N}(\mathbf{z}^{(i)}, 0)|$
+       for $K_{\text{pre}}$ steps
+\FOR{$k = 1$ \TO $K$}
+  \STATE $\tau_{\text{active}} \leftarrow T \cdot k / K$
+  \STATE Sample $\{(\mathbf{z}^{(i)}, \tau^{(i)})\}_{i=1}^N$ using mixture~\eqref{eq:samp_unif}--\eqref{eq:samp_ho}
+  \STATE Compute $\hat{V}$ via~\eqref{eq:exactbc}
+  \STATE Compute $\partial_\tau \hat{V}$, $\nabla_{\mathbf{z}}\hat{V}$ via autograd
+  \STATE Compute $H^*$ via~\eqref{eq:hstar}
+  \STATE Compute residuals $r^{(i)}$ via~\eqref{eq:residual}
+  \STATE Update $\hat{N}$ by minimising $\Loss_{\text{HJI}}$~\eqref{eq:loss_hji}
+\ENDFOR
+\STATE \textbf{Phase 3 (fine-tune)}: minimise $\Loss_{\text{reflect}}$~\eqref{eq:loss_reflect}
+\STATE Extract BRT via~\eqref{eq:brt}
+\end{algorithmic}
+\end{algorithm}
+
+% ---------------------------------------------------------------
+\section{Physical Calibration}
+\label{sec:calibration}
+
+The normalised model parameters are derived from physical ASV measurements:
+\begin{align}
+  U &= \TODO{measured speed (m/s)}, \\
+  \omega_{\max} &= 0.455\;\mathrm{rad/s}, \\
+  R &= U / \omega_{\max}\;\mathrm{m}\quad\text{(minimum turn radius)}, \\
+  \beta &= R \cdot \omega_{\max} / U = 0.4848, \\
+  T_{\text{phys}} &= \TODO{physical horizon (s)}.
+\end{align}
+The normalised capture radius $\beta = 0.4848$ corresponds to a physical capture
+distance of $\beta \cdot U / \omega_{\max}$ metres.
+
+\begin{remark}
+All training is performed in normalised coordinates.  Physical BRT distances
+are recovered by multiplying by $U / \omega_{\max}$.
+\end{remark}
+
+% ---------------------------------------------------------------
+\section{Ablation Study}
+\label{sec:ablation}
+
+Table~\ref{tab:ablation} reports Chamfer boundary errors (cm) against the
+analytical Merz solution for four configurations:
+
+\begin{table}[h]
+\centering
+\caption{Ablation Study: Chamfer Boundary Error (cm)}
+\label{tab:ablation}
+\begin{tabular}{lcc}
+\toprule
+\textbf{Configuration} & \textbf{Components} & \textbf{Chamfer (cm)} \\
+\midrule
+Baseline & Raw $x_3$, uniform sampling & 3.46 \\
+Abl~C    & Periodic $x_3$, uniform sampling & 2.60 \\
+Abl~D    & Raw $x_3$, hard-heading sampling & 4.39 \\
+\textbf{Full} & Periodic $x_3$ + hard sampling + reflection & \textbf{2.05} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Analysis.}
+\begin{itemize}
+  \item \textbf{Abl~C vs Baseline} ($3.46 \to 2.60$, $\downarrow 25\%$):
+        Periodic embedding alone improves accuracy by removing the $\pm\pi$
+        discontinuity from the input representation.
+  \item \textbf{Abl~D vs Baseline} ($3.46 \to 4.39$, $\uparrow 27\%$):
+        Applying hard-heading oversampling \emph{without} periodic embedding
+        is counterproductive.  Concentrating gradient updates near $x_3 \approx
+        \pm\pi$ amplifies the discontinuity artefact.
+  \item \textbf{Full vs Baseline} ($3.46 \to 2.05$, $\downarrow 41\%$):
+        All components together yield the best result.  Periodic embedding is a
+        prerequisite for hard-heading oversampling.
+  \item \textbf{Reflection fine-tuning} ($2.60 \to 2.05$, $\downarrow 21\%$):
+        Enforcing the physical symmetry~\eqref{eq:symmetry} provides a
+        consistent improvement on top of the architecture changes.
+\end{itemize}
+
+% ---------------------------------------------------------------
+\section{Results}
+\label{sec:results}
+
+\subsection{Training Convergence}
+
+Figure~\ref{fig:loss} shows the HJI-VI mean residual over 100,000 training steps.
+The loss drops from $1.36$ at step 1 to $0.009$ by step 500, then enters a
+noisy plateau reflecting the competing effects of curriculum difficulty growth
+and network learning.  Transient spikes at steps $\sim$65k and $\sim$75k
+correspond to the curriculum extending past the 6\,s and 7.5\,s physical
+horizon, where head-on configurations first appear at full difficulty.
+
+\begin{figure}[h]
+  \centering
+  \TODO{Insert training loss figure here}
+  \caption{HJI-VI mean residual vs training step. Orange dashed lines indicate
+           physical horizon milestones (1--10 s). Log scale.}
+  \label{fig:loss}
+\end{figure}
+
+\subsection{Backward Reachable Tube}
+
+\TODO{Insert BRT contour plots comparing Merz analytical solution with
+      neural network prediction at $\tau = 2, 5, 10\,\mathrm{s}$}.
+
+\begin{figure}[h]
+  \centering
+  \TODO{BRT figure}
+  \caption{BRT cross-sections at $x_3 = 0$ for $\tau \in \{2, 5, 10\}\,\mathrm{s}$.
+           Blue: neural network prediction. Red: Merz analytical solution.}
+  \label{fig:brt}
+\end{figure}
+
+\subsection{Quantitative Comparison}
+
+\TODO{Insert table comparing Chamfer error across time horizons and seed runs}.
+
+% ---------------------------------------------------------------
+\section{Conclusion}
+\label{sec:conclusion}
+
+We have presented a PINN-based framework for computing backward reachable tubes
+in ASV pursuit-evasion under the HJI variational inequality formulation.  The
+combination of SIREN with periodic heading embedding, ExactBC terminal
+conditioning, structured head-on sampling, and reflection fine-tuning achieves
+a 41\% reduction in Chamfer boundary error over the baseline DeepReach approach.
+
+The resulting 2.05\,cm accuracy (relative to a $\sim$48\,cm capture radius)
+demonstrates that physics-informed neural networks can produce safety
+certificates of practical quality for marine autonomy without a grid.  Future
+work will extend to higher-dimensional state spaces including speed asymmetry
+and wave disturbances.
+
+% ---------------------------------------------------------------
+\bibliographystyle{IEEEtran}
+\begin{thebibliography}{9}
+
+\bibitem{mitchell2005toolbox}
+I.~M.~Mitchell, A.~M.~Bayen, and C.~J.~Tomlin,
+``A time-dependent Hamilton--Jacobi formulation of reachable sets for
+  continuous dynamic games,''
+\textit{IEEE Trans. Autom. Control}, vol.~50, no.~7, pp.~947--957, 2005.
+
+\bibitem{bansal2021deepreach}
+S.~Bansal, M.~Chen, S.~Herbert, and C.~J.~Tomlin,
+``DeepReach: Learning reachable sets for high-dimensional systems,''
+in \textit{Proc. IEEE ICRA}, pp.~4187--4194, 2021.
+
+\bibitem{sitzmann2020siren}
+V.~Sitzmann, J.~N.~P.~Martel, A.~W.~Bergman, D.~B.~Lindell, and G.~Wetzstein,
+``Implicit neural representations with periodic activation functions,''
+in \textit{Proc. NeurIPS}, 2020.
+
+\bibitem{sukumar2022exactbc}
+N.~Sukumar and A.~Srivastava,
+``Exact imposition of boundary conditions with distance functions in
+  physics-informed deep neural networks,''
+\textit{Comput. Methods Appl. Mech. Eng.}, vol.~389, 2022.
+
+\bibitem{merz1974pursuit}
+A.~W.~Merz,
+``The homicidal chauffeur: a differential game,''
+\textit{PhD thesis, Stanford University}, 1971.
+
+\end{thebibliography}
+
+\end{document}

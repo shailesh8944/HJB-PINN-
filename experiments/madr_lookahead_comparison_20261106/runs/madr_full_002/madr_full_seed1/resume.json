@@ -1,0 +1,7 @@
+{
+  "checkpoint": "/mnt/newvolume/HJB-PINN1/experiments/madr_lookahead_comparison_20261106/runs/madr_full_001/madr_full_seed1/stage3_step2000.pt",
+  "sha256": "b9b01d62c809b2946184e1fac94b5c2276e96259c2e024379ffede2fb6b9b90f",
+  "dataset_sha256": "723b35ae55ea28bcb9d749ab4624b5164ff0059382efc9e82e9285f4b778f53e",
+  "stage": 3,
+  "update": 2000
+}

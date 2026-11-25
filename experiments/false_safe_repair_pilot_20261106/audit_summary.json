@@ -1,0 +1,44 @@
+{
+  "n_states": 144,
+  "value_min_m": 0.32978971683430336,
+  "value_max_m": 1.2597135629922371,
+  "predicted_capture_count": 0,
+  "predicted_escape_count": 144,
+  "anchors": {
+    "headon_4m": {
+      "z": [
+        4.0,
+        6.385597275184112e-30,
+        3.141592653589793,
+        -7.10421875552817e-35,
+        -1.3036966521407245e-30,
+        0.0,
+        0.0,
+        -3.4599333587842326e-30,
+        0.0
+      ],
+      "source": "/mnt/newvolume/HJB-PINN1/mavsim_deepreach_controller/journal_results/scenarios_20261102/20261105_230237_symmetrised/raw_controller_log.csv",
+      "sim_time_s": 7.099999999999991,
+      "observed_initial_value": 0.48021451694007755,
+      "observed_initial_separation_m": 4.0
+    },
+    "minus145_4m": {
+      "z": [
+        4.0,
+        5.264660567156171e-30,
+        -2.530727415391778,
+        -8.779656626107622e-35,
+        -1.6747160954102427e-30,
+        0.0,
+        0.0,
+        -4.165325017324924e-30,
+        0.0
+      ],
+      "source": "/mnt/newvolume/HJB-PINN1/mavsim_deepreach_controller/journal_results/scenarios_20261102/20261105_225801_symmetrised/raw_controller_log.csv",
+      "sim_time_s": 5.699999999999996,
+      "observed_initial_value": 0.9517769327343035,
+      "observed_initial_separation_m": 4.0
+    }
+  },
+  "next_gate": "independent bounded-exploitability solutions; no training before pass"
+}

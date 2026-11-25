@@ -1,0 +1,292 @@
+{
+  "seed": 1,
+  "trained_horizons": [
+    0.5,
+    1.0,
+    1.5,
+    1.8,
+    2.1,
+    2.4,
+    2.7,
+    3.0
+  ],
+  "records": [
+    {
+      "horizon": 1.8,
+      "update": 2000,
+      "passed": false,
+      "failures": {
+        "0.5": [],
+        "1.0": [
+          "dt_error_max"
+        ],
+        "1.5": [
+          "vi_mean"
+        ],
+        "1.8": [
+          "vi_mean",
+          "floor_max",
+          "value_response_distance_max",
+          "pursuer_improvement_max",
+          "evader_improvement_max",
+          "dt_error_max",
+          "false_safe_count"
+        ]
+      },
+      "checkpoint": "stage0_step2000.pt"
+    },
+    {
+      "horizon": 2.1,
+      "update": 2000,
+      "passed": false,
+      "failures": {
+        "0.5": [],
+        "1.0": [
+          "vi_mean",
+          "value_response_distance_mean",
+          "value_response_distance_max"
+        ],
+        "1.5": [
+          "vi_mean",
+          "evader_improvement_max"
+        ],
+        "1.8": [
+          "vi_mean",
+          "evader_improvement_max",
+          "false_safe_count"
+        ],
+        "2.1": [
+          "vi_mean",
+          "value_response_distance_max",
+          "pursuer_improvement_max",
+          "evader_improvement_max",
+          "dt_error_max",
+          "false_safe_count"
+        ]
+      },
+      "checkpoint": "stage1_step2000.pt"
+    },
+    {
+      "horizon": 2.4,
+      "update": 2000,
+      "passed": false,
+      "failures": {
+        "0.5": [
+          "vi_mean",
+          "value_response_distance_mean"
+        ],
+        "1.0": [
+          "vi_mean",
+          "value_response_distance_mean",
+          "value_response_distance_max",
+          "pursuer_improvement_max"
+        ],
+        "1.5": [
+          "vi_mean",
+          "floor_max",
+          "value_response_distance_mean",
+          "value_response_distance_max",
+          "evader_improvement_max"
+        ],
+        "1.8": [
+          "vi_mean",
+          "floor_max",
+          "evader_improvement_max"
+        ],
+        "2.1": [
+          "vi_mean",
+          "evader_improvement_max",
+          "dt_error_max"
+        ],
+        "2.4": [
+          "vi_mean",
+          "monotonic_max",
+          "value_response_distance_max",
+          "pursuer_improvement_max",
+          "evader_improvement_max",
+          "dt_error_max"
+        ]
+      },
+      "checkpoint": "stage2_step2000.pt"
+    },
+    {
+      "horizon": 2.7,
+      "update": 2000,
+      "passed": false,
+      "failures": {
+        "0.5": [
+          "vi_mean"
+        ],
+        "1.0": [
+          "vi_mean",
+          "value_response_distance_mean"
+        ],
+        "1.5": [
+          "vi_mean",
+          "floor_max",
+          "pursuer_improvement_max",
+          "evader_improvement_max"
+        ],
+        "1.8": [
+          "vi_mean",
+          "floor_max",
+          "value_response_distance_max",
+          "pursuer_improvement_max",
+          "evader_improvement_max"
+        ],
+        "2.1": [
+          "vi_mean",
+          "floor_max",
+          "value_response_distance_max",
+          "pursuer_improvement_max",
+          "evader_improvement_max"
+        ],
+        "2.4": [
+          "vi_mean",
+          "floor_max",
+          "monotonic_max",
+          "pursuer_improvement_max",
+          "evader_improvement_max"
+        ],
+        "2.7": [
+          "vi_mean",
+          "monotonic_max",
+          "pursuer_improvement_max",
+          "evader_improvement_max",
+          "dt_error_max"
+        ]
+      },
+      "checkpoint": "stage3_step2000.pt"
+    },
+    {
+      "horizon": 3.0,
+      "update": 2000,
+      "passed": false,
+      "failures": {
+        "0.5": [
+          "vi_mean"
+        ],
+        "1.0": [
+          "vi_mean"
+        ],
+        "1.5": [
+          "vi_mean",
+          "floor_max",
+          "value_response_distance_mean",
+          "value_response_distance_max",
+          "pursuer_improvement_max",
+          "evader_improvement_max"
+        ],
+        "1.8": [
+          "vi_mean",
+          "floor_max",
+          "monotonic_max",
+          "value_response_distance_mean",
+          "value_response_distance_max",
+          "pursuer_improvement_max",
+          "evader_improvement_max",
+          "dt_error_max"
+        ],
+        "2.1": [
+          "vi_mean",
+          "floor_max",
+          "value_response_distance_max",
+          "pursuer_improvement_max",
+          "evader_improvement_max",
+          "dt_error_max"
+        ],
+        "2.4": [
+          "vi_mean",
+          "monotonic_max",
+          "value_response_distance_max",
+          "pursuer_improvement_max",
+          "evader_improvement_max",
+          "dt_error_max"
+        ],
+        "2.7": [
+          "vi_mean",
+          "monotonic_max",
+          "value_response_distance_max",
+          "evader_improvement_max",
+          "dt_error_max"
+        ],
+        "3.0": [
+          "vi_mean",
+          "monotonic_max",
+          "value_response_distance_max",
+          "pursuer_improvement_max",
+          "evader_improvement_max",
+          "dt_error_max"
+        ]
+      },
+      "checkpoint": "stage4_step2000.pt"
+    },
+    {
+      "horizon": 3.0,
+      "update": 3000,
+      "passed": false,
+      "failures": {
+        "0.5": [
+          "vi_mean"
+        ],
+        "1.0": [
+          "vi_mean",
+          "value_response_distance_mean",
+          "value_response_distance_max",
+          "pursuer_improvement_max"
+        ],
+        "1.5": [
+          "vi_mean",
+          "floor_max",
+          "value_response_distance_mean",
+          "pursuer_improvement_max",
+          "evader_improvement_max"
+        ],
+        "1.8": [
+          "vi_mean",
+          "floor_max",
+          "value_response_distance_max",
+          "pursuer_improvement_max",
+          "evader_improvement_max",
+          "dt_error_max"
+        ],
+        "2.1": [
+          "vi_mean",
+          "floor_max",
+          "value_response_distance_mean",
+          "value_response_distance_max",
+          "pursuer_improvement_max",
+          "evader_improvement_max",
+          "dt_error_max"
+        ],
+        "2.4": [
+          "vi_mean",
+          "floor_max",
+          "monotonic_max",
+          "value_response_distance_max",
+          "pursuer_improvement_max",
+          "evader_improvement_max",
+          "dt_error_max"
+        ],
+        "2.7": [
+          "vi_mean",
+          "monotonic_max",
+          "value_response_distance_max",
+          "evader_improvement_max"
+        ],
+        "3.0": [
+          "vi_mean",
+          "monotonic_max",
+          "value_response_distance_max",
+          "evader_improvement_max",
+          "dt_error_max"
+        ]
+      },
+      "checkpoint": "stage4_step3000.pt"
+    }
+  ],
+  "status": "diagnostic_complete",
+  "all_stage_screening_passed": false,
+  "elapsed": 16571.628179364023,
+  "non_deployment": true
+}

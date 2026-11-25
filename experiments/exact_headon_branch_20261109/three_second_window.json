@@ -1,0 +1,26 @@
+[
+  {
+    "heading": 180.0,
+    "duration": 0.0,
+    "a": [
+      0,
+      0
+    ],
+    "label": "self",
+    "minimum_pre_capture_m": 2.2109533286539795,
+    "capture_s": null,
+    "domain_exit_s": null
+  },
+  {
+    "heading": 180.0,
+    "duration": 2.0,
+    "a": [
+      -0.5,
+      0.8660254037844386
+    ],
+    "label": "turn_2s",
+    "minimum_pre_capture_m": 2.7021418460934847,
+    "capture_s": null,
+    "domain_exit_s": null
+  }
+]

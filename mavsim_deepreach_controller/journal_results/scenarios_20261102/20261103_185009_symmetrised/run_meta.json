@@ -1,0 +1,42 @@
+{
+  "label": "frozen_costate_seed0_135deg",
+  "mode": "symmetrised",
+  "symmetrise": 1,
+  "controller_code": "4EVZE4",
+  "model": "model_frozen_costate_seed0_60000.npz",
+  "source_log": "/mnt/newvolume/HJB-PINN1/mavsim_deepreach_controller/logs/controller_1793711980.csv",
+  "scenario_id": "d4.0_b+0_h+135",
+  "scenario": {
+    "separation_m": 4.0,
+    "bearing_deg": 0.0,
+    "relative_heading_deg": 135.0,
+    "pursuer": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "evader": [
+      4.0,
+      1.509307206088566e-30,
+      135.0
+    ]
+  },
+  "policy_samples": 23,
+  "effective_rate_hz": 2.421,
+  "initial_separation_m": 4.0,
+  "min_separation_m": 1.3891793792575018,
+  "final_separation_m": 1.4210967021042273,
+  "captured": false,
+  "initial_value": 2.7117420789365436,
+  "final_value": 0.42267270899097414,
+  "value_vs_actual_margin_error_m": 2.3226,
+  "toward_los_fraction": 1.0,
+  "toward_los_samples": 14,
+  "yaw_sign_switches": 0,
+  "sum_raw_tau_r_Nm": 17.0832,
+  "mean_raw_tau_r_Nm": 0.7427,
+  "near_saturated_yaw_samples": 0,
+  "yaw_authority_Nm": 2.6503,
+  "domain_exit_samples": 0,
+  "plant": "NOT recorded in the controller log; confirm which .mavsim config was loaded"
+}

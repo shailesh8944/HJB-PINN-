@@ -1,0 +1,13 @@
+{
+  "case": "C90_D3",
+  "controller_code": "8BCK8O",
+  "initial_condition": {
+    "separation_m": 3.0,
+    "pursuer_heading_deg": 0.0,
+    "evader_heading_deg": 90.0
+  },
+  "raw_policy": true,
+  "pursuit_guard": false,
+  "warmup_s": 3.0,
+  "active_horizon_s": 10.0
+}

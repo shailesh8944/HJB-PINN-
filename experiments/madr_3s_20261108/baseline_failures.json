@@ -1,0 +1,189 @@
+[
+  {
+    "seed": 0,
+    "fixture": "regression_states.json",
+    "horizon": 0.5,
+    "failures": {}
+  },
+  {
+    "seed": 0,
+    "fixture": "regression_states.json",
+    "horizon": 1.0,
+    "failures": {
+      "pursuer_improvement_max": {
+        "value": 0.12372994422912598,
+        "limit": 0.1
+      },
+      "evader_improvement_max": {
+        "value": 0.11260747909545898,
+        "limit": 0.1
+      }
+    }
+  },
+  {
+    "seed": 0,
+    "fixture": "regression_states.json",
+    "horizon": 1.5,
+    "failures": {
+      "monotonic_max": {
+        "value": 0.04828670620918274,
+        "limit": 0.02
+      },
+      "evader_improvement_max": {
+        "value": 0.188818097114563,
+        "limit": 0.1
+      }
+    }
+  },
+  {
+    "seed": 0,
+    "fixture": "final_holdout.json",
+    "horizon": 0.5,
+    "failures": {}
+  },
+  {
+    "seed": 0,
+    "fixture": "final_holdout.json",
+    "horizon": 1.0,
+    "failures": {}
+  },
+  {
+    "seed": 0,
+    "fixture": "final_holdout.json",
+    "horizon": 1.5,
+    "failures": {
+      "monotonic_max": {
+        "value": 0.13509267568588257,
+        "limit": 0.02
+      }
+    }
+  },
+  {
+    "seed": 1,
+    "fixture": "regression_states.json",
+    "horizon": 0.5,
+    "failures": {}
+  },
+  {
+    "seed": 1,
+    "fixture": "regression_states.json",
+    "horizon": 1.0,
+    "failures": {
+      "evader_improvement_max": {
+        "value": 0.13598155975341797,
+        "limit": 0.1
+      }
+    }
+  },
+  {
+    "seed": 1,
+    "fixture": "regression_states.json",
+    "horizon": 1.5,
+    "failures": {
+      "monotonic_max": {
+        "value": 0.07942172884941101,
+        "limit": 0.02
+      },
+      "evader_improvement_max": {
+        "value": 0.1742335557937622,
+        "limit": 0.1
+      }
+    }
+  },
+  {
+    "seed": 1,
+    "fixture": "final_holdout.json",
+    "horizon": 0.5,
+    "failures": {}
+  },
+  {
+    "seed": 1,
+    "fixture": "final_holdout.json",
+    "horizon": 1.0,
+    "failures": {
+      "pursuer_improvement_max": {
+        "value": 0.12424588203430176,
+        "limit": 0.1
+      }
+    }
+  },
+  {
+    "seed": 1,
+    "fixture": "final_holdout.json",
+    "horizon": 1.5,
+    "failures": {
+      "monotonic_max": {
+        "value": 0.14225560426712036,
+        "limit": 0.02
+      },
+      "pursuer_improvement_max": {
+        "value": 0.1316952109336853,
+        "limit": 0.1
+      }
+    }
+  },
+  {
+    "seed": 2,
+    "fixture": "regression_states.json",
+    "horizon": 0.5,
+    "failures": {}
+  },
+  {
+    "seed": 2,
+    "fixture": "regression_states.json",
+    "horizon": 1.0,
+    "failures": {
+      "evader_improvement_max": {
+        "value": 0.15918827056884766,
+        "limit": 0.1
+      }
+    }
+  },
+  {
+    "seed": 2,
+    "fixture": "regression_states.json",
+    "horizon": 1.5,
+    "failures": {
+      "evader_improvement_max": {
+        "value": 0.13533902168273926,
+        "limit": 0.1
+      }
+    }
+  },
+  {
+    "seed": 2,
+    "fixture": "final_holdout.json",
+    "horizon": 0.5,
+    "failures": {}
+  },
+  {
+    "seed": 2,
+    "fixture": "final_holdout.json",
+    "horizon": 1.0,
+    "failures": {
+      "pursuer_improvement_max": {
+        "value": 0.11245816946029663,
+        "limit": 0.1
+      }
+    }
+  },
+  {
+    "seed": 2,
+    "fixture": "final_holdout.json",
+    "horizon": 1.5,
+    "failures": {
+      "monotonic_max": {
+        "value": 0.21037238836288452,
+        "limit": 0.02
+      },
+      "pursuer_improvement_max": {
+        "value": 0.23113316297531128,
+        "limit": 0.1
+      },
+      "evader_improvement_max": {
+        "value": 0.11225497722625732,
+        "limit": 0.1
+      }
+    }
+  }
+]

@@ -1,0 +1,27 @@
+{
+  "method": "average the value across members, then differentiate the average",
+  "note": "averaging the VALUE beats majority-voting the SIGN (85.3 vs 81.5 on R1b)",
+  "wrap": "each member is wrapped in EquivariantValue before averaging",
+  "horizon_s": 15.0,
+  "members": [
+    "run_r1b/seed0_exact_boundary/best_by_policy.pt",
+    "run_r1b/seed1_exact_boundary/best_by_policy.pt",
+    "run_r1b/seed2_exact_boundary/best_by_policy.pt",
+    "run_r1d/seed0_exact_boundary/best_by_policy.pt",
+    "run_r1d/seed1_exact_boundary/best_by_policy.pt",
+    "run_r1d/seed2_exact_boundary/best_by_policy.pt"
+  ],
+  "n_members": 6,
+  "gates": {
+    "mean_abs_err_m": 0.253,
+    "span_d5_m": 4.396,
+    "turn_pct": 91.5,
+    "turn_ci95": [
+      88.6,
+      93.7
+    ],
+    "margin_weighted": 92.7,
+    "grid": "yaw_oracle_final.npz (used for no selection decision)"
+  },
+  "caveat": "acceptance against our gates, not certification; all instruments share the restricted-strategy teacher family"
+}

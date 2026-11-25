@@ -1,0 +1,62 @@
+{
+  "status": "physics_convention_unresolved",
+  "raw_mass_matrix": [
+    [
+      21.72,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      29.214,
+      0.7626
+    ],
+    [
+      0.0,
+      0.7614,
+      2.8632
+    ]
+  ],
+  "raw_mass_symmetry_error": 0.0011999999999999789,
+  "raw_mass_eigenvalues": [
+    2.8411832527725345,
+    29.236016747227467,
+    21.72
+  ],
+  "symmetric_candidate_matrix": [
+    [
+      21.72,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      29.214,
+      0.762
+    ],
+    [
+      0.0,
+      0.762,
+      2.8632
+    ]
+  ],
+  "symmetric_candidate_eigenvalues": [
+    2.8411832391335006,
+    21.72,
+    29.236016760866498
+  ],
+  "cross_term_adjustment": {
+    "M23_old": 0.7626,
+    "M32_old": 0.7614,
+    "candidate": 0.762
+  },
+  "rigid_body_coriolis": {
+    "max_power_error": 6.1612394713124066e-15,
+    "max_reflection_error": 0.0
+  },
+  "symmetric_effective_mass_coriolis": {
+    "max_power_error": 8.881784197001252e-15,
+    "max_reflection_error": 0.0
+  },
+  "decision": "Both Coriolis constructions satisfy power and reflection structure, so those checks alone cannot select the physical convention. Select using the identification equations and measured manoeuvre data; enforce a symmetric inertia matrix before using effective-mass Coriolis."
+}

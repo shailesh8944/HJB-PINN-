@@ -1,0 +1,86 @@
+{
+  "status": "non_deployment_diagnostic",
+  "production_allowed": false,
+  "seed_list": [
+    0,
+    1,
+    2
+  ],
+  "variants": [
+    "madr_full"
+  ],
+  "horizons": [
+    0.7,
+    0.9,
+    1.1,
+    1.3,
+    1.5
+  ],
+  "network": {
+    "hidden": 512,
+    "layers": 3,
+    "w0": 30.0,
+    "nonneg": true,
+    "reflection": true,
+    "time_scale": 1.5
+  },
+  "training": {
+    "steps_per_stage": 6000,
+    "check_every": 2000,
+    "batch": 512,
+    "lr": 2e-05,
+    "mpc_warmup": 500,
+    "mpc_refresh": 1000,
+    "mpc_states": 768,
+    "mpc_weight": 10.0,
+    "gradient_clip": 10.0,
+    "loss_weighting": "official_mean_abs",
+    "data_batch": 512
+  },
+  "mpc": {
+    "dt": 0.02,
+    "segments": 3,
+    "candidates": 100,
+    "iterations": 10,
+    "sigma": 0.7,
+    "lookahead": 0.2,
+    "chunk_states": 16,
+    "full_horizon": true
+  },
+  "evaluation": {
+    "seed": 864209,
+    "dt": 0.05,
+    "fine_dt": 0.02,
+    "candidates": 96,
+    "iterations": 4,
+    "segments": 5
+  },
+  "screening_limits": {
+    "terminal_max": 1e-05,
+    "reflection_value_max": 1e-05,
+    "reflection_control_max": 0.0001,
+    "vi_mean": 0.05,
+    "obstacle_max": 1e-05,
+    "floor_max": 0.01,
+    "monotonic_max": 0.02,
+    "value_response_distance_mean": 0.15,
+    "value_response_distance_max": 0.3,
+    "pursuer_improvement_max": 0.1,
+    "evader_improvement_max": 0.1,
+    "dt_error_max": 0.05,
+    "domain_exit_fraction": 0.0,
+    "false_safe_count": 0
+  },
+  "notes": "Direct vessel checkpoint continuation. Full physical MPC targets; current-network warm terminal refinement; adaptive mean-absolute gradient balance; final fine tuning. Existing architecture/physics retained. Not an exact paper reproduction.",
+  "fine_tuning": {
+    "enabled": true,
+    "steps": 2000,
+    "lr": 1e-06,
+    "false_safe_weight": 100.0
+  },
+  "initial_checkpoints": {
+    "0": "/mnt/newvolume/HJB-PINN1/experiments/madr_section3_20261106/runs/section3_001/seed0/stage2_step2000.pt",
+    "1": "/mnt/newvolume/HJB-PINN1/experiments/madr_section3_20261106/runs/section3_001/seed1/stage2_step2000.pt",
+    "2": "/mnt/newvolume/HJB-PINN1/experiments/madr_section3_20261106/runs/section3_001/seed2/stage2_step2000.pt"
+  }
+}

@@ -46,8 +46,12 @@ added_mass:
   X_udot: -1.7200        # dimensional
   Y_vdot: -9.2140        # dimensional
   N_rdot: -0.4232        # dimensional
-  Y_rdot: -0.7626        # dimensional sway-yaw cross term  -> M[sway,yaw] = -Y_rdot = 0.7626
-  N_vdot: -0.7614        # dimensional yaw-sway cross term  -> M[yaw,sway] = -N_vdot = 0.7614
+  Y_rdot: -0.7620        # RECIPROCITY ENFORCED 2026-11-03 (was -0.7626). Added mass is a
+                         # kinetic-energy Hessian, so Y_rdot must equal N_vdot and M = M^T.
+                         # Both set to the mean of the independently fitted -0.7626/-0.7614.
+                         # -> M[sway,yaw] = -Y_rdot = 0.7620
+  N_vdot: -0.7620        # RECIPROCITY ENFORCED 2026-11-03 (was -0.7614)
+                         # -> M[yaw,sway] = -N_vdot = 0.7620
 
 # ---------------------------------------------------------------------------
 # 2. THRUSTER GEOMETRY & LIMITS
@@ -76,8 +80,22 @@ thrusters:
 # ---------------------------------------------------------------------------
 model:
   active_coeff_set: theta_anneal   # theta_anneal | theta_boot
-  include_coriolis: true           # ON: the identified polynomial is D(v)v only.
-                                   # The plant is M v_dot = tau - C(v)v - D(v)v.
+  # CORRECTED 2026-11-03. This previously read `include_coriolis: true` with the
+  # comment "the identified polynomial is D(v)v only". That was WRONG for the
+  # theta_anneal set and is superseded by COLLABORATION/DECISIONS.md
+  # (2026-11-03 Coriolis convention: NONE).
+  #
+  # theta_anneal was identified as the TOTAL velocity-dependent reaction
+  # (Deep reachability/Documents/PROBLEM_STATEMENT.md:31-41), so a separate
+  # C(v)v term double-counts the vr/ur/uv coupling already carried by Dx_vr,
+  # Dy_ur, Dn_uv, Dx_uvr, Dy_v2r and similar regressors. Empirically the
+  # Coriolis-enabled model had an unstable equilibrium at tau_r = -0.205940 N.m
+  # (eigenvalues 0.070445 +/- 0.517277i); with Coriolis removed the same sweep
+  # gives 0/15 unstable equilibria. See
+  # experiments/full9d_dynamics_foundation_20261103/candidate_plant_stability.json
+  #
+  # The plant is therefore  M v_dot = tau - D(v)v .
+  include_coriolis: false
   # Sign convention of the identified polynomial. The Fossen equation is
   #   M v_dot = tau - C v - D v ,   so D(v) v is SUBTRACTED (a resistive force).
   # If your fit produced the RHS force directly (already signed for +v_dot),
@@ -125,7 +143,10 @@ coefficients:
     Dy_v2r:   148.983
     Dy_vr2:    -4.43673
     Dy_absv_v: -8.63508
-    Dy_u_absv:  5.81447
+    Dy_u_absv:  0.0        # ZEROED 2026-11-03: u*|v| is parity-EVEN in the parity-ODD
+                           # sway equation, so it is inadmissible for a port-starboard
+                           # symmetric hull. Zeroing it restores exact mirror symmetry
+                           # (MANEUVER_AUDIT.md finding 1). Fitted value was 5.81447.
     Dn_v:       6.74496
     Dn_r:       0.974895
     Dn_uv:    -11.1648
@@ -137,7 +158,8 @@ coefficients:
     Dn_v2r:    62.4145
     Dn_vr2:    -8.60609
     Dn_absr_r: -6.27807
-    Dn_u_absr: -0.209728
+    Dn_u_absr:  0.0        # ZEROED 2026-11-03: u*|r| is parity-EVEN in the parity-ODD
+                           # yaw equation. Fitted value was -0.209728.
 
   theta_boot:        # ||theta|| = 43.37  (bootstrap / regularised set)
     Dx_u:      11.5192

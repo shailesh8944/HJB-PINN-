@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "checkpoint": "/mnt/newvolume/HJB-PINN1/experiments/madr_lookahead_comparison_20261106/runs/madr_full_001/madr_full_seed1/stage3_step2000.pt",
+  "checks": [
+    "exact next PDE sample",
+    "existing Adam step increments once",
+    "dataset restored and one joint update finite"
+  ]
+}

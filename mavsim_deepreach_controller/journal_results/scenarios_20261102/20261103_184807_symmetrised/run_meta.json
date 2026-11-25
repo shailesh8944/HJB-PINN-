@@ -1,0 +1,42 @@
+{
+  "label": "frozen_costate_seed0_C45P",
+  "mode": "symmetrised",
+  "symmetrise": 1,
+  "controller_code": "WUGX68",
+  "model": "model_frozen_costate_seed0_60000.npz",
+  "source_log": "/mnt/newvolume/HJB-PINN1/mavsim_deepreach_controller/logs/controller_1793711857.csv",
+  "scenario_id": "d4.0_b+0_h+0",
+  "scenario": {
+    "separation_m": 4.0,
+    "bearing_deg": 0.0,
+    "relative_heading_deg": 0.0,
+    "pursuer": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "evader": [
+      4.0,
+      6.779417959487766e-30,
+      8.9113192464026e-28
+    ]
+  },
+  "policy_samples": 23,
+  "effective_rate_hz": 2.396,
+  "initial_separation_m": 4.0,
+  "min_separation_m": 3.9076963157255076,
+  "final_separation_m": 3.9076963157255076,
+  "captured": false,
+  "initial_value": 3.005575269502773,
+  "final_value": 2.9077360741041747,
+  "value_vs_actual_margin_error_m": 0.0979,
+  "toward_los_fraction": 1.0,
+  "toward_los_samples": 6,
+  "yaw_sign_switches": 1,
+  "sum_raw_tau_r_Nm": 6.3975,
+  "mean_raw_tau_r_Nm": 0.2782,
+  "near_saturated_yaw_samples": 0,
+  "yaw_authority_Nm": 2.6503,
+  "domain_exit_samples": 0,
+  "plant": "NOT recorded in the controller log; confirm which .mavsim config was loaded"
+}

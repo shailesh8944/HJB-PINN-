@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "player": "e",
+  "states": 16,
+  "horizon": 1.3,
+  "max_replay_difference": 0.0,
+  "batch_score_drift": 7.176399230957031e-05,
+  "qualification": "same failed states and checkpoint; fresh candidate RNG, exact original replay recorded separately"
+}

@@ -1,0 +1,23 @@
+{
+  "controller_code": "FS33JC",
+  "encounter": "90-degree relative heading at 4 m",
+  "initial_state": {
+    "pursuer": [
+      0,
+      0,
+      0
+    ],
+    "evader": [
+      4,
+      0,
+      1.5707963267948966
+    ],
+    "velocities": "zero"
+  },
+  "model": "model_symmetric_action_diagnostic_unaccepted.npz",
+  "model_acceptance": "diagnostic_unaccepted",
+  "commands_enabled": true,
+  "pursuit_guard": false,
+  "run_s": 20,
+  "operation": "two consecutive 10-second cycles"
+}

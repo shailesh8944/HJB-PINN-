@@ -1,0 +1,14 @@
+{"seed": 0, "stage": 0, "horizon": 0.7, "update": 100, "pde": 0.03740087151527405, "data": 0.0, "weight": 10.0, "gradient_norm": 4.119351863861084, "elapsed": 3.0292716330150142}
+{"seed": 0, "stage": 0, "horizon": 0.7, "update": 200, "pde": 0.038656171411275864, "data": 0.0, "weight": 10.0, "gradient_norm": 2.9716548919677734, "elapsed": 4.106880678911693}
+{"seed": 0, "stage": 0, "horizon": 0.7, "update": 300, "pde": 0.05293186008930206, "data": 0.0, "weight": 10.0, "gradient_norm": 3.8923819065093994, "elapsed": 4.655213443911634}
+{"seed": 0, "stage": 0, "horizon": 0.7, "update": 400, "pde": 0.06216520071029663, "data": 0.0, "weight": 10.0, "gradient_norm": 4.892027854919434, "elapsed": 5.200450944015756}
+{"seed": 0, "stage": 0, "horizon": 0.7, "update": 500, "pde": 0.05487799644470215, "data": 0.015452391467988491, "weight": 10.0, "gradient_norm": 20.217506408691406, "elapsed": 103.50371847092174}
+{"seed": 0, "stage": 0, "horizon": 0.7, "update": 600, "pde": 0.049046553671360016, "data": 0.003933781757950783, "weight": 10.0, "gradient_norm": 10.820062637329102, "elapsed": 104.21374654001556}
+{"seed": 0, "stage": 0, "horizon": 0.7, "update": 700, "pde": 0.045716892927885056, "data": 0.002874732483178377, "weight": 10.0, "gradient_norm": 8.223724365234375, "elapsed": 104.92142668098677}
+{"seed": 0, "stage": 0, "horizon": 0.7, "update": 800, "pde": 0.038505565375089645, "data": 0.0023445691913366318, "weight": 10.0, "gradient_norm": 8.453344345092773, "elapsed": 105.63430344092194}
+{"seed": 0, "stage": 0, "horizon": 0.7, "update": 900, "pde": 0.04202095791697502, "data": 0.0023541166447103024, "weight": 10.0, "gradient_norm": 7.941694736480713, "elapsed": 106.34412705001887}
+{"seed": 0, "stage": 0, "horizon": 0.7, "update": 1000, "pde": 0.04486555978655815, "data": 0.0024435403756797314, "weight": 10.0, "gradient_norm": 9.507405281066895, "elapsed": 107.0560976859415}
+{"seed": 0, "stage": 0, "horizon": 0.7, "update": 1100, "pde": 0.04965057224035263, "data": 0.0021454179659485817, "weight": 10.0, "gradient_norm": 10.040266036987305, "elapsed": 107.76633617794141}
+{"seed": 0, "stage": 0, "horizon": 0.7, "update": 1200, "pde": 0.044927582144737244, "data": 0.0020376965403556824, "weight": 10.0, "gradient_norm": 8.450100898742676, "elapsed": 108.47473791998345}
+{"seed": 0, "stage": 0, "horizon": 0.7, "update": 1300, "pde": 0.04868355020880699, "data": 0.0019747705664485693, "weight": 10.0, "gradient_norm": 7.333911418914795, "elapsed": 109.18553338292986}
+{"seed": 0, "stage": 0, "horizon": 0.7, "update": 1400, "pde": 0.04339931532740593, "data": 0.0019539378117769957, "weight": 10.0, "gradient_norm": 8.473494529724121, "elapsed": 109.89760386198759}

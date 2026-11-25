@@ -1,0 +1,409 @@
+\documentclass[journal,onecolumn,11pt]{article}
+
+% ======================================================================
+%  DRAFT MANUSCRIPT -- HJ reachability for ASV collision avoidance
+%  Author: (add) ;  add plots into paper/figures/ and uncomment includes.
+% ======================================================================
+
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{bm}
+\usepackage[margin=1in]{geometry}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
+\newcommand{\figplace}[1]{\fbox{\parbox[c][3cm][c]{0.9\linewidth}{\centering\itshape Figure placeholder --- #1}}}
+
+\title{\bf Hamilton--Jacobi Reachability for Autonomous Surface Vessel
+Collision Avoidance:\\ Ill-Posedness of High-Dimensional Physics-Informed
+Value Functions in the Velocity Subspace}
+
+\author{\todo{author list, affiliations}}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We study backward reachable (capture) sets for collision avoidance between two
+autonomous surface vessels (ASVs) modelled as full three-degree-of-freedom
+rigid bodies with hydrodynamic damping, Coriolis/centripetal coupling, and
+bounded differential thrust. The two-vessel encounter is reduced to a
+nine-dimensional relative pursuit--evasion differential game and solved as an
+exact-boundary Hamilton--Jacobi--Isaacs (HJI) variational inequality using a
+physics-informed (DeepReach-style) neural value function. We show that the
+method recovers the analytic barrier of the classical reduced (constant-speed,
+direct-yaw) model to centimetre accuracy, but that the \emph{full} nine-state
+problem is \emph{ill-posed near the capture boundary}: the HJI residual does not
+uniquely determine the zero level set. We diagnose this rigorously --- two
+random seeds disagree on up to $37\%$ of the capturable set (intersection-over-
+union as low as $0.63$), and a value function that passes every self-consistency
+check is $\sim\!50\%$ false-safe against an independent best-response adversary.
+We trace the ill-posedness to the six body-velocity states, which do not enter
+the collision condition yet are amplified by the Coriolis coupling, creating an
+under-constrained, high-gain null space in the value gradient. We introduce
+(i) a model-independent min--max rollout verifier that exposes the false-safe
+error, and (ii) a velocity-subspace artificial-viscosity plus nuisance-gradient
+regulariser that measurably restores uniqueness (seed IoU $0.73\!\to\!0.89$).
+We further show that safety (danger coverage) and smoothness (uniqueness) trade
+off when coverage is supplied as scattered boundary labels. The results
+characterise a fundamental difficulty of high-dimensional PINN reachability for
+marine differential games and delineate what additional information is required
+to resolve it.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+Guaranteeing collision avoidance for autonomous surface vessels (ASVs) requires
+reasoning about the worst-case behaviour of nearby traffic. Hamilton--Jacobi
+(HJ) reachability provides exactly this: the backward reachable tube of a
+collision set is the set of states from which an adversarial intruder can force
+a collision within a time horizon, regardless of the ego vessel's evasive
+action \cite{bansal2017hj}. Classically, HJ reachability is computed on a state-
+space grid, which is limited to roughly five dimensions by the curse of
+dimensionality. Learned value functions (``DeepReach''
+\cite{bansal2021deepreach}) remove the grid and have pushed reachability to
+higher dimensions, but their correctness guarantees are weaker: the value is the
+minimiser of a PDE residual rather than a certified viscosity solution.
+
+Marine vehicles are a demanding test case. A faithful ASV model is a
+three-degree-of-freedom rigid body (surge, sway, yaw) with nonlinear
+hydrodynamic damping, Coriolis/centripetal coupling through the added-mass
+matrix, and actuation by two bounded, forward-only thrusters. A two-vessel
+encounter therefore has twelve states, reducible to nine in relative
+coordinates, and the interaction is a pursuit--evasion \emph{differential game}.
+
+\paragraph{Contributions.}
+\begin{enumerate}
+  \item We formulate the two-ASV encounter as a nine-dimensional relative
+  pursuit--evasion game and solve its exact-boundary HJI variational inequality
+  with a physics-informed value network, including a closed-form Isaacs
+  Hamiltonian for the differential-thrust (ellipse-bounded) control
+  (Section~\ref{sec:formulation}--\ref{sec:method}).
+  \item We validate the pipeline on the reduced three-state model against the
+  analytic Merz barrier (centimetre agreement), then show that the full
+  nine-state problem is ill-posed near the boundary
+  (Section~\ref{sec:results}).
+  \item We introduce a model-independent min--max rollout verifier and use it to
+  show that a self-consistent value function is $\sim\!50\%$ false-safe against a
+  strong adversary (Section~\ref{sec:verify}).
+  \item We identify the velocity subspace, amplified by Coriolis, as the source
+  of the ill-posedness, and show that a velocity-subspace viscosity plus
+  nuisance-gradient regulariser restores uniqueness, while exposing a
+  safety--smoothness trade-off (Section~\ref{sec:remedy}).
+\end{enumerate}
+
+\section{Vessel and Encounter Dynamics}
+\label{sec:formulation}
+
+\subsection{Single-vessel 3-DOF model}
+Each vessel has a world-frame pose $(x,y,\psi)$ and body-frame velocities
+$\nu=(u,v,r)$ (surge, sway, yaw rate). The kinematics are
+\begin{equation}
+\dot x = u\cos\psi - v\sin\psi,\quad
+\dot y = u\sin\psi + v\cos\psi,\quad
+\dot\psi = r,
+\end{equation}
+and the kinetics follow the Fossen form \cite{fossen2011handbook}
+\begin{equation}
+\bm M\dot\nu + \bm C(\nu)\nu + \bm D(\nu)\nu = \bm\tau,
+\qquad
+\dot\nu = \bm M^{-1}\!\big(\bm\tau - \bm C(\nu)\nu - \bm D(\nu)\nu\big).
+\label{eq:kinetics}
+\end{equation}
+
+\paragraph{Mass matrix.}
+$\bm M = \bm M_{\mathrm{RB}} + \bm M_{A}$ combines rigid-body inertia
+($m=20\,$kg, $I_{zz}=2.44\,$kg\,m$^2$, CoG offset $x_G=0$) and added mass,
+giving the coupled
+\begin{equation}
+\bm M=\begin{bmatrix}M_{11}&0&0\\ 0&M_{22}&M_{23}\\ 0&M_{32}&M_{33}\end{bmatrix}
+=\begin{bmatrix}21.72&0&0\\ 0&29.214&0.7626\\ 0&0.7614&2.8632\end{bmatrix},
+\quad \Delta \triangleq M_{22}M_{33}-M_{23}M_{32}=83.06 .
+\end{equation}
+The off-diagonal $M_{23},M_{32}$ couple sway and yaw: a yaw command also
+produces sway.
+
+\paragraph{Coriolis/centripetal.}
+We use the rigid-body Coriolis term built from the \emph{physical} mass only
+(with $x_G=0$, the yaw Coriolis moment vanishes):
+\begin{equation}
+-\bm C(\nu)\nu = \big[\,+m\,v\,r,\ \ -m\,u\,r,\ \ 0\,\big].
+\label{eq:coriolis}
+\end{equation}
+Building $\bm C$ from the effective (rigid+added) mass would inject a spurious
+$(M_{11}-M_{22})uv$ yaw moment absent from the identified force equations; we
+therefore exclude it.
+
+\paragraph{Damping.}
+$\bm D(\nu)\nu$ is an identified cubic polynomial in $(u,v,r)$ (coefficients of
+order $10$--$10^2$); see Appendix~\ref{app:constants}.
+
+\paragraph{Thruster model.}
+Two fixed thrusters at lateral arm $\ell_a=0.21\,$m each produce a forward-only
+force $F_{p},F_{s}\in[0,F_{\max}]$, $F_{\max}=17.85\,$N. The generalised surge
+force and yaw moment are
+\begin{equation}
+\tau_u = F_p + F_s,\qquad \tau_r = \ell_a (F_p - F_s),
+\end{equation}
+entering \eqref{eq:kinetics} through $\dot u \mathrel{+}= \tau_u/M_{11}$,
+$\dot v \mathrel{+}= -M_{23}\tau_r/\Delta$,
+$\dot r \mathrel{+}= M_{22}\tau_r/\Delta$. The box
+$[0,F_{\max}]^2$ maps to a square in $(\tau_u,\tau_r)$ centred at $(F_{\max},0)$;
+for a smooth Hamiltonian we use its inscribed ellipse
+\begin{equation}
+\tau_u = F_{\max} + \alpha_u\cos\theta,\qquad
+\tau_r = \alpha_r\sin\theta,\qquad
+\alpha_u=\tfrac{F_{\max}}{\sqrt2},\ \alpha_r=\tfrac{\ell_a F_{\max}}{\sqrt2},
+\label{eq:ellipse}
+\end{equation}
+so a single angle $\theta$ per vessel parameterises admissible thrust.
+
+\subsection{Nine-state relative game}
+Let the interceptor be the pursuer and the evader the target. With the evader
+expressed in the interceptor's body frame, the relative state is
+\begin{equation}
+\zeta=[\,X,\ Y,\ \psi_{\mathrm{rel}},\ u_e,\ v_e,\ u_i,\ v_i,\ r_e,\ r_i\,]
+\in\mathbb R^9 .
+\end{equation}
+The drift (control-independent dynamics) is
+\begin{align}
+\dot X &= u_e\cos\psi_{\mathrm{rel}} - v_e\sin\psi_{\mathrm{rel}} - u_i + r_i Y,\\
+\dot Y &= u_e\sin\psi_{\mathrm{rel}} + v_e\cos\psi_{\mathrm{rel}} - v_i - r_i X,\\
+\dot\psi_{\mathrm{rel}} &= r_e - r_i,
+\end{align}
+with each vessel's $(\dot u,\dot v,\dot r)$ given by
+\eqref{eq:kinetics}--\eqref{eq:coriolis}. The terms $r_iY,-r_iX$ are the
+rotating-frame transport of the turning interceptor.
+
+\subsection{Reach--avoid game and HJI-VI}
+Collision is the disc of radius $R=1\,$m; the signed-distance terminal cost is
+\begin{equation}
+\ell(\zeta)=\sqrt{X^2+Y^2}-R .
+\end{equation}
+The interceptor minimises, the evader maximises, the final separation. With
+costate $p=\nabla V$, the Isaacs Hamiltonian is closed form:
+\begin{equation}
+H(\zeta,p)=\langle p,\,a_0(\zeta)\rangle
++\big(F_{\max}c_{i0}-R_i\big)+\big(F_{\max}c_{e0}+R_e\big),
+\label{eq:ham}
+\end{equation}
+where $c_{i0}=p_{u_i}/M_{11}$, $c_{i1}=(M_{22}p_{r_i}-M_{23}p_{v_i})/\Delta$,
+$R_i=\sqrt{\sigma_0 c_{i0}^2+\sigma_1 c_{i1}^2}$,
+$\sigma_0=\alpha_u^2,\ \sigma_1=\alpha_r^2$ (likewise for the evader). The
+$\pm R$ terms are the support function of the ellipse \eqref{eq:ellipse}; we
+verify \eqref{eq:ham} against a brute-force min--max to $1.5\times10^{-4}$ and
+confirm the Isaacs condition (min--max $=$ max--min). The value function solves
+\begin{equation}
+\min\!\Big(\partial_t V + H(\zeta,\nabla V),\ \ \ell(\zeta)-V\Big)=0,
+\qquad V(\zeta,0)=\ell(\zeta),
+\label{eq:hjivi}
+\end{equation}
+and $\{V<0\}$ is the capture set (collision forced within the horizon).
+
+\section{Physics-Informed Solution}
+\label{sec:method}
+
+\paragraph{Exact-boundary parameterisation.}
+We represent $V$ with a sinusoidal-activation network (SIREN
+\cite{sitzmann2020siren}, width $512$, $3$ layers) and the exact-boundary ansatz
+\begin{equation}
+V(\zeta,t)=\ell(\zeta)+t\,N(\zeta,t),
+\end{equation}
+so $V(\zeta,0)=\ell$ holds identically; the last layer is zero-initialised
+($N\!\approx\!0$). This matches the ``exact'' mode of the DeepReach reference.
+
+\paragraph{Loss.}
+Spatial and temporal gradients are obtained by automatic differentiation of $V$
+with respect to its input (one backward pass with \texttt{create\_graph}), and
+$H$ by \eqref{eq:ham}. The loss is the mean absolute time-balanced HJI-VI
+residual plus light structure penalties (monotonicity, value floor, obstacle).
+
+\paragraph{Curriculum and sampling.}
+The horizon is grown $0\!\to\!10\,$s in stages (each warm-starting the next;
+learning rate $10^{-4}\!\to\!3\times10^{-6}$). Because uniform sampling places
+almost no points in the thin near-field, early-time region that determines the
+boundary (empirically $3$ of $32768$), we use an encounter-replay mixture that
+oversamples the collision disc ($15\%$), structured encounters ($15\%$),
+head-on ($5\%$) and all relative headings ($30\%$); a near-terminal
+$\tau$-window keeps boundary-slope supervision from vanishing as the horizon
+grows. Constants and sampler details are in Appendix~\ref{app:constants}.
+
+\section{Model-Independent Verification}
+\label{sec:verify}
+
+Self-consistency (low PDE residual, monotonicity, exact terminal) does not imply
+correctness: a value may satisfy \eqref{eq:hjivi} to low residual and still place
+the boundary incorrectly. We therefore build a \emph{model-independent} verifier.
+Both players' thrust-angle sequences are optimised by joint cross-entropy
+(min--max) rollouts of the full Coriolis dynamics --- the evader maximising and
+the pursuer minimising the realised minimum separation --- with \emph{no} value
+function in the loop. The converged minimum separation is the game value from
+each initial state, yielding boundary labels independent of the network. The
+head-on capture range under this strong adversary is $\sim\!3.9\,$m, versus
+$3.6\,$m under the (suboptimal) learned pursuer and $4.5\,$m predicted by the
+network --- already evidence that self-rollout verification understates the
+danger.
+
+\section{Results and Diagnosis}
+\label{sec:results}
+
+\subsection{Reduced model validates the pipeline}
+On the three-state (constant-speed, direct-yaw) reduced game the learned value
+matches the analytic Merz barrier to a heading-averaged $0.035\,$m, with zero
+rollout false-safe --- confirming the formulation, training, and verification are
+correct where the problem is well-posed.
+% \begin{figure}[t]\centering\includegraphics[width=.8\linewidth]{figures/merz_3state.png}
+% \caption{Three-state PINN (red) vs analytic Merz barrier (black).}\end{figure}
+\figplace{3-state PINN vs analytic Merz barrier (centimetre agreement).}
+
+\subsection{The full nine-state problem is ill-posed near the boundary}
+\label{sec:illposed}
+The full-dynamics value trains and passes all $13$ screening checks, yet its
+capture boundary is not uniquely determined. Two independent random seeds, with
+identical recipe, disagree substantially: intersection-over-union of the two
+capture sets is as low as $0.63$, and one seed develops disconnected spurious
+``islands'' the other lacks (Table~\ref{tab:tradeoff},
+Fig.~\ref{fig:seeddisagree}).
+% \begin{figure}[t]\centering\includegraphics[width=.9\linewidth]{figures/seed_disagreement.png}
+% \caption{Seed 0 (solid) vs seed 1 (dashed) boundaries.}\label{fig:seeddisagree}\end{figure}
+\figplace{Seed 0 vs seed 1 capture boundaries disagree (IoU $0.63$); \texttt{figures/seed\_disagreement.png}.}
+\refstepcounter{figure}\label{fig:seeddisagree}
+
+Against the independent min--max adversary of Section~\ref{sec:verify}, this
+self-consistent value is \textbf{$\sim\!50\%$ false-safe}: it labels half of the
+truly capturable states as safe. The earlier ``zero false-safe'' obtained from
+self-rollouts was an artefact of a suboptimal pursuer.
+
+\subsection{Mechanism: the velocity subspace, amplified by Coriolis}
+The collision condition depends only on $(X,Y)$; the six body-velocity states
+$(u_e,v_e,u_i,v_i,r_e,r_i)$ enter only through the dynamics. The Hamiltonian can
+therefore be satisfied while the value gradient in those directions is nearly
+unconstrained. The Coriolis coupling makes this worse: a gradient-decomposition
+at a representative head-on state shows the true spatial closing term
+($-1.72$) cancelled by a $+2.5$ contribution from the surge-velocity gradient,
+driving $H\!\approx\!0$ and flattening the value. The boundary slope
+$|\nabla_{xy}V|$ at the zero set is $0.35$--$0.6$ rather than $\approx\!1$, so a
+value error of $0.3$ displaces the boundary by $\sim\!0.9\,$m --- the measured
+over-/under-coverage.
+
+The controlled experiment is decisive: removing the Coriolis term (all nine
+states retained) yields a smooth, high-contrast value with crisp, island-free,
+unique boundaries that match the reference --- i.e.\ the method is well-posed
+without Coriolis and ill-posed with it. A force-balance confirms Coriolis is
+\emph{not} negligible in the capture regime: at a moderate turn
+($u=0.8,r=0.5$) the sway Coriolis $m u r = 8\,$N exceeds every damping force, so
+the omission cannot be justified physically for the hard-manoeuvring states that
+define capture.
+% \begin{figure}[t]\centering\includegraphics[width=.9\linewidth]{figures/nocoriolis_capture.png}
+% \caption{No-Coriolis full-state value: smooth, well-posed.}\end{figure}
+\figplace{No-Coriolis full-state capture set: smooth, unique, island-free.}
+
+\section{Remedies and the Safety--Smoothness Trade-off}
+\label{sec:remedy}
+
+The ill-posedness lives in the velocity subspace, so we regularise there:
+(i) an artificial-viscosity term $\varepsilon\,\Delta V$ over the nine state
+dimensions (Hutchinson estimate), turning the HJI branch into the
+vanishing-viscosity equation $\partial_tV+H=\varepsilon\Delta V$ that selects the
+unique solution; and (ii) a drift-scaled penalty on the velocity-state
+gradients. Together these raise seed agreement from mean IoU $0.73$ to $0.89$ and
+visibly smooth the set --- confirming the diagnosis --- but do not by themselves
+add danger coverage, so the false-safe error persists.
+
+Supplying coverage via the independent labels of Section~\ref{sec:verify}
+eliminates false-safe ($50\%\!\to\!0.2\%$) but, as scattered point supervision,
+shatters the geometry (many islands, IoU $0.49$); the mild viscosity cannot
+overcome the pointwise label forces. Table~\ref{tab:tradeoff} summarises the
+trade-off: across configurations the solution moves along a
+safety--smoothness frontier rather than reaching a point that is both.
+
+\begin{table}[t]
+\centering
+\caption{Full-state (with-Coriolis) configurations trade safety against
+smoothness. False-safe is measured against the independent min--max adversary.}
+\label{tab:tradeoff}
+\begin{tabular}{lccc}
+\toprule
+Configuration & False-safe & Seed IoU (mean) & Spurious islands \\
+\midrule
+Baseline (HJI + recipe)         & $\sim\!50\%$ & $0.73$ & $4$ \\
++ independent labels            & $\mathbf{0\%}$ & $--$   & $\sim\!25$ \\
++ velocity viscosity + nuisance & $\sim\!51\%$ & $\mathbf{0.89}$ & $\sim\!5$ \\
++ labels + viscosity + nuisance & $\mathbf{0.2\%}$ & $0.66$ & $\sim\!66$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Discussion}
+\label{sec:discussion}
+
+The difficulty compounds six effects: (1) nuisance velocity states absent from
+the terminal cost; (2) Coriolis/damping amplification of those directions;
+(3) sampling sparsity of the capture-determining region in nine dimensions;
+(4) low boundary contrast, making the zero set ill-conditioned; (5) absence of
+an analytic ground truth, so self-consistency $\neq$ correctness; and (6) the
+PINN residual not enforcing the unique viscosity solution. In the reduced model,
+(1), (2) and (5) vanish and the problem is well posed. No training
+hyperparameter resolves (1)--(6) because the information that would pin the
+boundary is not present in the objective; our experiments trace a single
+safety--smoothness frontier rather than escaping it. Resolving the full problem
+requires \emph{new information}: dense boundary-manifold supervision from the
+independent adversary, reduction of the velocity states onto their reachable
+slow manifold (removing the amplified null space), or verification-in-the-loop
+training.
+
+\section{Conclusion}
+We formulated two-ASV collision avoidance as a nine-dimensional relative
+pursuit--evasion game and solved its exact-boundary HJI variational inequality
+with a physics-informed value function. The pipeline is correct where the
+problem is well posed (reduced model, centimetre accuracy), but the full
+Coriolis dynamics render the value \emph{under-determined in the velocity
+subspace}: self-consistent yet $\sim\!50\%$ false-safe against an independent
+adversary, and seed-dependent by up to $37\%$. We contributed a model-
+independent min--max verifier that exposes this, and a velocity-subspace
+viscosity/nuisance regulariser that measurably restores uniqueness, while
+characterising a fundamental safety--smoothness trade-off. The study delineates
+why high-dimensional PINN reachability for marine differential games is hard and
+what additional information is needed to make it reliable.
+
+\appendix
+\section{Constants and sampler}
+\label{app:constants}
+\paragraph{Physical/numeric constants.}
+$g=9.80665$, $m=20\,$kg, $I_{zz}=2.44$, $x_G=0$;
+added mass $X_{\dot u}=-1.72,\ Y_{\dot v}=-9.214,\ Y_{\dot r}=-0.7626,\
+N_{\dot v}=-0.7614,\ N_{\dot r}=-0.4232$;
+$M_{11}=21.72,\ M_{22}=29.214,\ M_{33}=2.8632,\ M_{23}=0.7626,\ M_{32}=0.7614,\
+\Delta=83.06$;
+$\ell_a=0.21\,$m, $F_{\max}=1.82g=17.85\,$N,
+$\alpha_u=F_{\max}/\sqrt2=12.62,\ \alpha_r=\ell_aF_{\max}/\sqrt2=2.65$;
+$R=1\,$m, horizon $10\,$s.
+\paragraph{State box.}
+$X,Y\in[-15,15]$\,m, $\psi_{\mathrm{rel}}\in[-\pi,\pi]$,
+$u_{e,i}\in[-0.2,1.2]$, $v_{e,i}\in[-0.6,0.6]$, $r_{e,i}\in[-1.5,1.5]$,
+$t\in[-10,0]$.
+\paragraph{Sampler.} Mixture per batch: near-boundary $15\%$ (radius
+$1.01$--$1.6\,$m hugging the disc), encounter-replay $15\%$ (near/far
+$4$--$8\,$m, four encounter modes), head-on $5\%$, all-orientation $30\%$,
+uniform remainder; $\tau=-\text{horizon}\cdot U(0,1)$ with $25\%$ drawn in
+$[-0.3,0]$.
+\paragraph{Reproducibility.} Training: \texttt{exact\_boundary\_tests.py};
+verifier: \texttt{independent\_labels.py}; regulariser:
+\texttt{exact\_boundary\_tests\_visc.py}.
+
+\begin{thebibliography}{9}
+\bibitem{bansal2017hj} S.~Bansal, M.~Chen, S.~Herbert, C.~J.~Tomlin,
+``Hamilton--Jacobi reachability: A brief overview and recent advances,'' \emph{IEEE CDC}, 2017.
+\bibitem{bansal2021deepreach} S.~Bansal, C.~J.~Tomlin, ``DeepReach: A deep
+learning approach to high-dimensional reachability,'' \emph{IEEE ICRA}, 2021.
+\bibitem{fossen2011handbook} T.~I.~Fossen, \emph{Handbook of Marine Craft
+Hydrodynamics and Motion Control}, Wiley, 2011.
+\bibitem{sitzmann2020siren} V.~Sitzmann et al., ``Implicit neural
+representations with periodic activation functions,'' \emph{NeurIPS}, 2020.
+\todo{add Merz/Isaacs differential-games references, COLREGs/ASV avoidance refs}
+\end{thebibliography}
+
+\end{document}

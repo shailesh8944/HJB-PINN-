@@ -52,7 +52,7 @@ MASS       = 20.0
 
 
 M11, M22, M33 = 21.7200, 29.2140, 2.8632
-M23, M32   = 0.7626, 0.7614
+M23, M32   = 0.7620, 0.7620                     # reciprocity enforced 2026-11-03 (was 0.7626, 0.7614)
 DELTA      = M22 * M33 - M23 * M32               # determinant of the sway-yaw 2x2 block
 ARM        = 0.21                                # thruster lateral arm [m] (CAD: y = +/-0.21)
 FMAX       = 1.82 * G                            # 17.848 N per thruster (static)

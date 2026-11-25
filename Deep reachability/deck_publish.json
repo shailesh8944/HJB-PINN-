@@ -1,0 +1,20 @@
+{
+  "v": 4,
+  "createdOnFiles": {"v": 1, "at": "2026-10-21T00:00:00Z"},
+  "lists": "css",
+  "title": "HJB-PINN for ASV Pursuit-Evasion",
+  "order": ["cover","problem","asv_arch","hjb","hjb_detail","merz","deepreach","arch","improvements","periodic","hardsampling","structft","ablation","brt","results","training_curr","training_ft","asv9d_problem","asv9d_network","asv9d_results","asv9d_future","novelty","conclusion"],
+  "sections": {
+    "s1": {"description": "Problem setup: ASV physical model and pursuit-evasion game formulation", "start": "cover"},
+    "s2": {"description": "Hamilton-Jacobi reachability theory and the Merz analytical solution", "start": "hjb"},
+    "s3": {"description": "Baseline DeepReach approach and initial results", "start": "deepreach"},
+    "s4": {"description": "Three novel geometric improvements over DeepReach", "start": "improvements"},
+    "s5": {"description": "Ablation study, final results, and contributions", "start": "ablation"},
+    "s6": {"description": "9-State full rigid-body HJI game: dynamics, network, training results, and future improvements", "start": "asv9d_problem"}
+  },
+  "faces": {
+    "ibm-plex-sans": {"family": "IBM Plex Sans", "href": "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:ital,wght@0,300..700;1,300..700&display=swap"},
+    "source-serif-4": {"family": "Source Serif 4", "href": "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:ital,wght@0,300..700;1,300..700&display=swap"}
+  },
+  "designSystems": []
+}

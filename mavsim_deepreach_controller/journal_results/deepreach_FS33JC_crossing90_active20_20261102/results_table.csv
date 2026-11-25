@@ -1,0 +1,13 @@
+metric,value,unit_or_basis
+Initial separation,4.0,m
+Initial relative heading,90.0,deg
+Separation after cycle 1,2.27,m
+Minimum separation,2.268,m
+Time of minimum separation,10.2,s active control
+Final active separation,2.517,m
+Mean range rate,-0.069,m/s
+Closing intervals,70.2,%
+Pursuer-toward-evader intervals,76.6,%
+Domain exits,0.0,samples
+RPM saturation,0.0,events
+Pursuit-guard interventions,0.0,samples

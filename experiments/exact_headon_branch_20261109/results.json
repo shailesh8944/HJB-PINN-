@@ -1,0 +1,614 @@
+{
+  "checkpoint": "/mnt/newvolume/HJB-PINN1/experiments/madr_3s_20261108/runs/diagnostic_001/madr_full_seed1/stage4_step3000.pt",
+  "sha256": "5c7c3de29e973a146fb61af6bc1b42d4794fa5ca5173bb3e0f7888f98c9996c6",
+  "query_s": 3.0,
+  "duration_s": 15.0,
+  "search_dt_s": 0.05,
+  "replay_dt_s": 0.025,
+  "search": [
+    {
+      "heading": 179.9,
+      "duration": 0.0,
+      "a": [
+        0.0,
+        0.0
+      ],
+      "label": "neural_self",
+      "minimum_pre_capture_m": 1.2311859350853605,
+      "capture_s": null,
+      "domain_exit_s": null
+    },
+    {
+      "heading": 179.9,
+      "duration": 1.0,
+      "a": [
+        -0.5,
+        -0.8660254037844386
+      ],
+      "label": "turn_-1_1s",
+      "minimum_pre_capture_m": 1.6357704669428672,
+      "capture_s": null,
+      "domain_exit_s": null
+    },
+    {
+      "heading": 179.9,
+      "duration": 2.0,
+      "a": [
+        -0.5,
+        -0.8660254037844386
+      ],
+      "label": "turn_-1_2s",
+      "minimum_pre_capture_m": 1.8726761895914592,
+      "capture_s": null,
+      "domain_exit_s": null
+    },
+    {
+      "heading": 179.9,
+      "duration": 3.0,
+      "a": [
+        -0.5,
+        -0.8660254037844386
+      ],
+      "label": "turn_-1_3s",
+      "minimum_pre_capture_m": 1.8473304800816532,
+      "capture_s": null,
+      "domain_exit_s": null
+    },
+    {
+      "heading": 179.9,
+      "duration": 1.0,
+      "a": [
+        -0.5,
+        0.8660254037844386
+      ],
+      "label": "turn_+1_1s",
+      "minimum_pre_capture_m": 1.6156914937212647,
+      "capture_s": null,
+      "domain_exit_s": null
+    },
+    {
+      "heading": 179.9,
+      "duration": 2.0,
+      "a": [
+        -0.5,
+        0.8660254037844386
+      ],
+      "label": "turn_+1_2s",
+      "minimum_pre_capture_m": 1.8482473496877132,
+      "capture_s": null,
+      "domain_exit_s": null
+    },
+    {
+      "heading": 179.9,
+      "duration": 3.0,
+      "a": [
+        -0.5,
+        0.8660254037844386
+      ],
+      "label": "turn_+1_3s",
+      "minimum_pre_capture_m": 1.8456345498637026,
+      "capture_s": null,
+      "domain_exit_s": null
+    },
+    {
+      "heading": 180.0,
+      "duration": 0.0,
+      "a": [
+        0.0,
+        0.0
+      ],
+      "label": "neural_self",
+      "minimum_pre_capture_m": 0.9591142501706901,
+      "capture_s": 4.55,
+      "domain_exit_s": null
+    },
+    {
+      "heading": 180.0,
+      "duration": 1.0,
+      "a": [
+        -0.5,
+        -0.8660254037844386
+      ],
+      "label": "turn_-1_1s",
+      "minimum_pre_capture_m": 1.6258431565489844,
+      "capture_s": null,
+      "domain_exit_s": null
+    },
+    {
+      "heading": 180.0,
+      "duration": 2.0,
+      "a": [
+        -0.5,
+        -0.8660254037844386
+      ],
+      "label": "turn_-1_2s",
+      "minimum_pre_capture_m": 1.8630521407806677,
+      "capture_s": null,
+      "domain_exit_s": null
+    },
+    {
+      "heading": 180.0,
+      "duration": 3.0,
+      "a": [
+        -0.5,
+        -0.8660254037844386
+      ],
+      "label": "turn_-1_3s",
+      "minimum_pre_capture_m": 1.8430616349901001,
+      "capture_s": null,
+      "domain_exit_s": null
+    },
+    {
+      "heading": 180.0,
+      "duration": 1.0,
+      "a": [
+        -0.5,
+        0.8660254037844386
+      ],
+      "label": "turn_+1_1s",
+      "minimum_pre_capture_m": 1.6258431565489626,
+      "capture_s": null,
+      "domain_exit_s": null
+    },
+    {
+      "heading": 180.0,
+      "duration": 2.0,
+      "a": [
+        -0.5,
+        0.8660254037844386
+      ],
+      "label": "turn_+1_2s",
+      "minimum_pre_capture_m": 1.863052140780677,
+      "capture_s": null,
+      "domain_exit_s": null
+    },
+    {
+      "heading": 180.0,
+      "duration": 3.0,
+      "a": [
+        -0.5,
+        0.8660254037844386
+      ],
+      "label": "turn_+1_3s",
+      "minimum_pre_capture_m": 1.8430616349900888,
+      "capture_s": null,
+      "domain_exit_s": null
+    },
+    {
+      "heading": 180.1,
+      "duration": 0.0,
+      "a": [
+        0.0,
+        0.0
+      ],
+      "label": "neural_self",
+      "minimum_pre_capture_m": 1.2311859350853516,
+      "capture_s": null,
+      "domain_exit_s": null
+    },
+    {
+      "heading": 180.1,
+      "duration": 1.0,
+      "a": [
+        -0.5,
+        -0.8660254037844386
+      ],
+      "label": "turn_-1_1s",
+      "minimum_pre_capture_m": 1.6156914937213367,
+      "capture_s": null,
+      "domain_exit_s": null
+    },
+    {
+      "heading": 180.1,
+      "duration": 2.0,
+      "a": [
+        -0.5,
+        -0.8660254037844386
+      ],
+      "label": "turn_-1_2s",
+      "minimum_pre_capture_m": 1.848247349687712,
+      "capture_s": null,
+      "domain_exit_s": null
+    },
+    {
+      "heading": 180.1,
+      "duration": 3.0,
+      "a": [
+        -0.5,
+        -0.8660254037844386
+      ],
+      "label": "turn_-1_3s",
+      "minimum_pre_capture_m": 1.8456345498637143,
+      "capture_s": null,
+      "domain_exit_s": null
+    },
+    {
+      "heading": 180.1,
+      "duration": 1.0,
+      "a": [
+        -0.5,
+        0.8660254037844386
+      ],
+      "label": "turn_+1_1s",
+      "minimum_pre_capture_m": 1.6357704669427227,
+      "capture_s": null,
+      "domain_exit_s": null
+    },
+    {
+      "heading": 180.1,
+      "duration": 2.0,
+      "a": [
+        -0.5,
+        0.8660254037844386
+      ],
+      "label": "turn_+1_2s",
+      "minimum_pre_capture_m": 1.8726761895914545,
+      "capture_s": null,
+      "domain_exit_s": null
+    },
+    {
+      "heading": 180.1,
+      "duration": 3.0,
+      "a": [
+        -0.5,
+        0.8660254037844386
+      ],
+      "label": "turn_+1_3s",
+      "minimum_pre_capture_m": 1.8473304800816572,
+      "capture_s": null,
+      "domain_exit_s": null
+    },
+    {
+      "heading": 178.0,
+      "duration": 0.0,
+      "a": [
+        0.0,
+        0.0
+      ],
+      "label": "neural_self",
+      "minimum_pre_capture_m": 1.424701518296097,
+      "capture_s": null,
+      "domain_exit_s": null
+    },
+    {
+      "heading": 178.0,
+      "duration": 1.0,
+      "a": [
+        -0.5,
+        -0.8660254037844386
+      ],
+      "label": "turn_-1_1s",
+      "minimum_pre_capture_m": 1.5935465060500078,
+      "capture_s": null,
+      "domain_exit_s": null
+    },
+    {
+      "heading": 178.0,
+      "duration": 2.0,
+      "a": [
+        -0.5,
+        -0.8660254037844386
+      ],
+      "label": "turn_-1_2s",
+      "minimum_pre_capture_m": 1.9394173382225748,
+      "capture_s": null,
+      "domain_exit_s": null
+    },
+    {
+      "heading": 178.0,
+      "duration": 3.0,
+      "a": [
+        -0.5,
+        -0.8660254037844386
+      ],
+      "label": "turn_-1_3s",
+      "minimum_pre_capture_m": 1.9483275420922543,
+      "capture_s": null,
+      "domain_exit_s": null
+    },
+    {
+      "heading": 178.0,
+      "duration": 1.0,
+      "a": [
+        -0.5,
+        0.8660254037844386
+      ],
+      "label": "turn_+1_1s",
+      "minimum_pre_capture_m": 1.4996246172395389,
+      "capture_s": null,
+      "domain_exit_s": null
+    },
+    {
+      "heading": 178.0,
+      "duration": 2.0,
+      "a": [
+        -0.5,
+        0.8660254037844386
+      ],
+      "label": "turn_+1_2s",
+      "minimum_pre_capture_m": 1.7962514303653943,
+      "capture_s": null,
+      "domain_exit_s": null
+    },
+    {
+      "heading": 178.0,
+      "duration": 3.0,
+      "a": [
+        -0.5,
+        0.8660254037844386
+      ],
+      "label": "turn_+1_3s",
+      "minimum_pre_capture_m": 1.7532883203944876,
+      "capture_s": null,
+      "domain_exit_s": null
+    },
+    {
+      "heading": 182.0,
+      "duration": 0.0,
+      "a": [
+        0.0,
+        0.0
+      ],
+      "label": "neural_self",
+      "minimum_pre_capture_m": 1.4247015182961182,
+      "capture_s": null,
+      "domain_exit_s": null
+    },
+    {
+      "heading": 182.0,
+      "duration": 1.0,
+      "a": [
+        -0.5,
+        -0.8660254037844386
+      ],
+      "label": "turn_-1_1s",
+      "minimum_pre_capture_m": 1.4996246172395902,
+      "capture_s": null,
+      "domain_exit_s": null
+    },
+    {
+      "heading": 182.0,
+      "duration": 2.0,
+      "a": [
+        -0.5,
+        -0.8660254037844386
+      ],
+      "label": "turn_-1_2s",
+      "minimum_pre_capture_m": 1.796251430365393,
+      "capture_s": null,
+      "domain_exit_s": null
+    },
+    {
+      "heading": 182.0,
+      "duration": 3.0,
+      "a": [
+        -0.5,
+        -0.8660254037844386
+      ],
+      "label": "turn_-1_3s",
+      "minimum_pre_capture_m": 1.753288320394456,
+      "capture_s": null,
+      "domain_exit_s": null
+    },
+    {
+      "heading": 182.0,
+      "duration": 1.0,
+      "a": [
+        -0.5,
+        0.8660254037844386
+      ],
+      "label": "turn_+1_1s",
+      "minimum_pre_capture_m": 1.5935465060500082,
+      "capture_s": null,
+      "domain_exit_s": null
+    },
+    {
+      "heading": 182.0,
+      "duration": 2.0,
+      "a": [
+        -0.5,
+        0.8660254037844386
+      ],
+      "label": "turn_+1_2s",
+      "minimum_pre_capture_m": 1.93941733822257,
+      "capture_s": null,
+      "domain_exit_s": null
+    },
+    {
+      "heading": 182.0,
+      "duration": 3.0,
+      "a": [
+        -0.5,
+        0.8660254037844386
+      ],
+      "label": "turn_+1_3s",
+      "minimum_pre_capture_m": 1.948327542092247,
+      "capture_s": null,
+      "domain_exit_s": null
+    }
+  ],
+  "best": [
+    {
+      "heading": 179.9,
+      "duration": 2.0,
+      "a": [
+        -0.5,
+        -0.8660254037844386
+      ],
+      "label": "turn_-1_2s",
+      "minimum_pre_capture_m": 1.8726761895914592,
+      "capture_s": null,
+      "domain_exit_s": null
+    },
+    {
+      "heading": 180.0,
+      "duration": 2.0,
+      "a": [
+        -0.5,
+        0.8660254037844386
+      ],
+      "label": "turn_+1_2s",
+      "minimum_pre_capture_m": 1.863052140780677,
+      "capture_s": null,
+      "domain_exit_s": null
+    },
+    {
+      "heading": 180.1,
+      "duration": 2.0,
+      "a": [
+        -0.5,
+        0.8660254037844386
+      ],
+      "label": "turn_+1_2s",
+      "minimum_pre_capture_m": 1.8726761895914545,
+      "capture_s": null,
+      "domain_exit_s": null
+    },
+    {
+      "heading": 178.0,
+      "duration": 3.0,
+      "a": [
+        -0.5,
+        -0.8660254037844386
+      ],
+      "label": "turn_-1_3s",
+      "minimum_pre_capture_m": 1.9483275420922543,
+      "capture_s": null,
+      "domain_exit_s": null
+    },
+    {
+      "heading": 182.0,
+      "duration": 3.0,
+      "a": [
+        -0.5,
+        0.8660254037844386
+      ],
+      "label": "turn_+1_3s",
+      "minimum_pre_capture_m": 1.948327542092247,
+      "capture_s": null,
+      "domain_exit_s": null
+    }
+  ],
+  "replay": [
+    {
+      "heading": 179.9,
+      "duration": 0.0,
+      "a": [
+        0.0,
+        0.0
+      ],
+      "label": "neural_self",
+      "minimum_pre_capture_m": 1.2422314416060507,
+      "capture_s": null,
+      "domain_exit_s": null
+    },
+    {
+      "heading": 179.9,
+      "duration": 2.0,
+      "a": [
+        -0.5,
+        -0.8660254037844386
+      ],
+      "label": "turn_-1_2s",
+      "minimum_pre_capture_m": 1.8777397334383215,
+      "capture_s": null,
+      "domain_exit_s": null
+    },
+    {
+      "heading": 180.0,
+      "duration": 0.0,
+      "a": [
+        0.0,
+        0.0
+      ],
+      "label": "neural_self",
+      "minimum_pre_capture_m": 0.9984171852010058,
+      "capture_s": 4.825,
+      "domain_exit_s": null
+    },
+    {
+      "heading": 180.0,
+      "duration": 2.0,
+      "a": [
+        -0.5,
+        0.8660254037844386
+      ],
+      "label": "turn_+1_2s",
+      "minimum_pre_capture_m": 1.875982054547355,
+      "capture_s": null,
+      "domain_exit_s": null
+    },
+    {
+      "heading": 180.1,
+      "duration": 0.0,
+      "a": [
+        0.0,
+        0.0
+      ],
+      "label": "neural_self",
+      "minimum_pre_capture_m": 1.2422314416060196,
+      "capture_s": null,
+      "domain_exit_s": null
+    },
+    {
+      "heading": 180.1,
+      "duration": 2.0,
+      "a": [
+        -0.5,
+        0.8660254037844386
+      ],
+      "label": "turn_+1_2s",
+      "minimum_pre_capture_m": 1.8777397334383252,
+      "capture_s": null,
+      "domain_exit_s": null
+    },
+    {
+      "heading": 178.0,
+      "duration": 0.0,
+      "a": [
+        0.0,
+        0.0
+      ],
+      "label": "neural_self",
+      "minimum_pre_capture_m": 1.436714593992398,
+      "capture_s": null,
+      "domain_exit_s": null
+    },
+    {
+      "heading": 178.0,
+      "duration": 3.0,
+      "a": [
+        -0.5,
+        -0.8660254037844386
+      ],
+      "label": "turn_-1_3s",
+      "minimum_pre_capture_m": 1.965669065408195,
+      "capture_s": null,
+      "domain_exit_s": null
+    },
+    {
+      "heading": 182.0,
+      "duration": 0.0,
+      "a": [
+        0.0,
+        0.0
+      ],
+      "label": "neural_self",
+      "minimum_pre_capture_m": 1.4367145939923964,
+      "capture_s": null,
+      "domain_exit_s": null
+    },
+    {
+      "heading": 182.0,
+      "duration": 3.0,
+      "a": [
+        -0.5,
+        0.8660254037844386
+      ],
+      "label": "turn_+1_3s",
+      "minimum_pre_capture_m": 1.9656690654081945,
+      "capture_s": null,
+      "domain_exit_s": null
+    }
+  ]
+}

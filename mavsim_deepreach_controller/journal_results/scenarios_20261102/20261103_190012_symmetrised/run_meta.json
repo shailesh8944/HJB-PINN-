@@ -1,0 +1,42 @@
+{
+  "label": "frozen_costate_seed0_headon_180deg_5m_true_symmetry",
+  "mode": "symmetrised",
+  "symmetrise": 1,
+  "controller_code": "ZXHMRS",
+  "model": "model_frozen_costate_seed0_60000.npz",
+  "source_log": "/mnt/newvolume/HJB-PINN1/mavsim_deepreach_controller/logs/controller_1793712581.csv",
+  "scenario_id": "d5.0_b+0_h+180",
+  "scenario": {
+    "separation_m": 5.0,
+    "bearing_deg": 0.0,
+    "relative_heading_deg": 180.0,
+    "pursuer": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "evader": [
+      5.0,
+      5.239364871332598e-30,
+      180.0
+    ]
+  },
+  "policy_samples": 22,
+  "effective_rate_hz": 2.268,
+  "initial_separation_m": 5.0,
+  "min_separation_m": 0.232276415809442,
+  "final_separation_m": 0.232276415809442,
+  "captured": true,
+  "initial_value": 3.615553747237662,
+  "final_value": -0.7532880770177466,
+  "value_vs_actual_margin_error_m": 4.3833,
+  "toward_los_fraction": null,
+  "toward_los_samples": 0,
+  "yaw_sign_switches": 3,
+  "sum_raw_tau_r_Nm": -0.0048,
+  "mean_raw_tau_r_Nm": -0.0002,
+  "near_saturated_yaw_samples": 0,
+  "yaw_authority_Nm": 2.6503,
+  "domain_exit_samples": 0,
+  "plant": "NOT recorded in the controller log; confirm which .mavsim config was loaded"
+}

@@ -1,0 +1,42 @@
+{
+  "label": "frozen_costate_seed0_perturbed_headon_detected",
+  "mode": "symmetrised",
+  "symmetrise": 1,
+  "controller_code": "55VMAK",
+  "model": "model_frozen_costate_seed0_60000.npz",
+  "source_log": "/mnt/newvolume/HJB-PINN1/mavsim_deepreach_controller/logs/controller_1793718076.csv",
+  "scenario_id": "d5.0_b+0_h+179",
+  "scenario": {
+    "separation_m": 5.0,
+    "bearing_deg": 0.0,
+    "relative_heading_deg": 179.0,
+    "pursuer": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "evader": [
+      5.0,
+      6.442861625831104e-30,
+      179.0
+    ]
+  },
+  "policy_samples": 22,
+  "effective_rate_hz": 2.222,
+  "initial_separation_m": 5.0,
+  "min_separation_m": 0.04280525596557971,
+  "final_separation_m": 0.04280525596557971,
+  "captured": true,
+  "initial_value": 3.6155867720071653,
+  "final_value": -0.9571947440344173,
+  "value_vs_actual_margin_error_m": 4.5728,
+  "toward_los_fraction": 1.0,
+  "toward_los_samples": 2,
+  "yaw_sign_switches": 3,
+  "sum_raw_tau_r_Nm": 0.3104,
+  "mean_raw_tau_r_Nm": 0.0141,
+  "near_saturated_yaw_samples": 0,
+  "yaw_authority_Nm": 2.6503,
+  "domain_exit_samples": 0,
+  "plant": "NOT recorded in the controller log; confirm which .mavsim config was loaded"
+}

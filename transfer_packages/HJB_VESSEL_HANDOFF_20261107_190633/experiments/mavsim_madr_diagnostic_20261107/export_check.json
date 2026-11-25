@@ -1,0 +1,7 @@
+{
+  "states": 64,
+  "value_max_error": 1.2567724638756772e-13,
+  "gradient_max_error": 3.1530333899354446e-14,
+  "control_max_error": 2.4158453015843406e-13,
+  "intrinsic_reflection": true
+}

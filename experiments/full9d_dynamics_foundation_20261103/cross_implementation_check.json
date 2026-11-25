@@ -1,0 +1,44 @@
+{
+  "A frozen_nocoriolis_symmetric": {
+    "consts": {
+      "M11": 21.72,
+      "M22": 29.214,
+      "M33": 2.8632,
+      "M23": 0.762,
+      "M32": 0.762,
+      "DELTA": 83.06488079999998
+    },
+    "parity": {
+      "Dy_u_absv": 0.0,
+      "Dn_u_absr": 0.0
+    }
+  },
+  "B Deep reachability (live)": {
+    "consts": {
+      "M11": 21.72,
+      "M22": 29.214,
+      "M33": 2.8632,
+      "M23": 0.762,
+      "M32": 0.762,
+      "DELTA": 83.06488079999998
+    },
+    "parity": {
+      "Dy_u_absv": 0.0,
+      "Dn_u_absr": 0.0
+    }
+  },
+  "C src/dynamics + vessel_config": {
+    "consts": {
+      "M11": 21.72,
+      "M22": 29.214,
+      "M33": 2.8632,
+      "M23": 0.762,
+      "M32": 0.762,
+      "DELTA": 83.06488079999998
+    },
+    "parity": {
+      "Dy_u_absv": 0.0,
+      "Dn_u_absr": 0.0
+    }
+  }
+}

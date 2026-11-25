@@ -1,0 +1,144 @@
+{
+  "pretraining_error_without_reference": "TypeError: 'NoneType' object is not subscriptable",
+  "lr_flag_assignment_lines": [
+    342,
+    831
+  ],
+  "ladder": [
+    {
+      "start_step": 1,
+      "horizon": 0.5
+    },
+    {
+      "start_step": 4001,
+      "horizon": 1.0
+    },
+    {
+      "start_step": 8001,
+      "horizon": 1.5
+    },
+    {
+      "start_step": 12001,
+      "horizon": 2.0
+    },
+    {
+      "start_step": 16001,
+      "horizon": 2.5
+    },
+    {
+      "start_step": 20001,
+      "horizon": 3.0
+    },
+    {
+      "start_step": 24001,
+      "horizon": 3.5
+    },
+    {
+      "start_step": 28001,
+      "horizon": 4.0
+    },
+    {
+      "start_step": 32001,
+      "horizon": 4.5
+    },
+    {
+      "start_step": 36001,
+      "horizon": 5.0
+    },
+    {
+      "start_step": 40001,
+      "horizon": 5.5
+    },
+    {
+      "start_step": 44001,
+      "horizon": 6.0
+    },
+    {
+      "start_step": 48001,
+      "horizon": 6.5
+    },
+    {
+      "start_step": 52001,
+      "horizon": 7.0
+    },
+    {
+      "start_step": 56001,
+      "horizon": 7.5
+    },
+    {
+      "start_step": 60001,
+      "horizon": 8.0
+    },
+    {
+      "start_step": 64001,
+      "horizon": 8.5
+    },
+    {
+      "start_step": 68001,
+      "horizon": 9.0
+    },
+    {
+      "start_step": 72001,
+      "horizon": 9.5
+    },
+    {
+      "start_step": 76001,
+      "horizon": 10.0
+    },
+    {
+      "start_step": 80001,
+      "horizon": 10.5
+    },
+    {
+      "start_step": 84001,
+      "horizon": 11.0
+    },
+    {
+      "start_step": 88001,
+      "horizon": 11.5
+    },
+    {
+      "start_step": 92001,
+      "horizon": 12.0
+    },
+    {
+      "start_step": 96001,
+      "horizon": 12.5
+    },
+    {
+      "start_step": 100001,
+      "horizon": 13.0
+    },
+    {
+      "start_step": 104001,
+      "horizon": 13.5
+    },
+    {
+      "start_step": 108001,
+      "horizon": 14.0
+    },
+    {
+      "start_step": 112001,
+      "horizon": 14.5
+    },
+    {
+      "start_step": 116001,
+      "horizon": 15
+    }
+  ],
+  "gate_adversarial_inputs": {
+    "empty": [
+      true,
+      "verified teacher gate passed for 0 states"
+    ],
+    "only_15s": [
+      true,
+      "verified teacher gate passed for 1 states"
+    ],
+    "nan_metrics": [
+      true,
+      "verified teacher gate passed for 1 states"
+    ]
+  },
+  "notes": "AST execution reproduces extracted code only. Full PyTorch training was not run. Synthetic evidence assertions are for rejection tests, not scientific verification."
+}

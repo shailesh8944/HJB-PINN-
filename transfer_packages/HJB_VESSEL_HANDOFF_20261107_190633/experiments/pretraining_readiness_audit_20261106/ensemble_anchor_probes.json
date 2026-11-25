@@ -1,0 +1,92 @@
+[
+  {
+    "speed": 0.0,
+    "heading": 180.0,
+    "value": 0.4577688496537886,
+    "p_yaw": 4.0540774077366476e-17,
+    "e_yaw": 2.4326330814563166e-15,
+    "p_regularization_ratio": 0.9999996892590121,
+    "e_regularization_ratio": 0.9999918249832866
+  },
+  {
+    "speed": 0.0,
+    "heading": 179.0,
+    "value": 0.4575459890190303,
+    "p_yaw": -0.04884740608011399,
+    "e_yaw": 0.007236875637769813,
+    "p_regularization_ratio": 0.9999996840401003,
+    "e_regularization_ratio": 0.9999913983608046
+  },
+  {
+    "speed": 0.0,
+    "heading": 181.0,
+    "value": 0.4575459890190312,
+    "p_yaw": 0.04884740608011386,
+    "e_yaw": -0.007236875637770035,
+    "p_regularization_ratio": 0.9999996840401003,
+    "e_regularization_ratio": 0.9999913983608046
+  },
+  {
+    "speed": 0.0,
+    "heading": 135.0,
+    "value": 1.3098644507376709,
+    "p_yaw": 0.04651136769001859,
+    "e_yaw": 0.6128410489087429,
+    "p_regularization_ratio": 0.9999985639552296,
+    "e_regularization_ratio": 0.9999927172404351
+  },
+  {
+    "speed": 0.0,
+    "heading": -145.0,
+    "value": 0.9129943071644004,
+    "p_yaw": 0.5509044649305587,
+    "e_yaw": -0.4440993049523953,
+    "p_regularization_ratio": 0.999999267603106,
+    "e_regularization_ratio": 0.9999931789658656
+  },
+  {
+    "speed": 0.8,
+    "heading": 180.0,
+    "value": -0.7045116421856943,
+    "p_yaw": -4.615825192667738e-15,
+    "e_yaw": -6.127195623539325e-16,
+    "p_regularization_ratio": 0.9999954149442123,
+    "e_regularization_ratio": 0.999999373450024
+  },
+  {
+    "speed": 0.8,
+    "heading": 179.0,
+    "value": -0.7042752788191871,
+    "p_yaw": -0.055579215748106384,
+    "e_yaw": -0.05264377852885686,
+    "p_regularization_ratio": 0.999995447338314,
+    "e_regularization_ratio": 0.9999993729632064
+  },
+  {
+    "speed": 0.8,
+    "heading": 181.0,
+    "value": -0.7042752788191882,
+    "p_yaw": 0.05557921574811265,
+    "e_yaw": 0.05264377852885982,
+    "p_regularization_ratio": 0.999995447338314,
+    "e_regularization_ratio": 0.9999993729632064
+  },
+  {
+    "speed": 0.8,
+    "heading": 135.0,
+    "value": 0.18407938924837453,
+    "p_yaw": 2.284390488725904,
+    "e_yaw": -1.2304060828970684,
+    "p_regularization_ratio": 0.9999957386478434,
+    "e_regularization_ratio": 0.9999993609518507
+  },
+  {
+    "speed": 0.8,
+    "heading": -145.0,
+    "value": -0.18313752346823087,
+    "p_yaw": -1.9828806681037414,
+    "e_yaw": 1.127072170964797,
+    "p_regularization_ratio": 0.9999931618450392,
+    "e_regularization_ratio": 0.9999985750322785
+  }
+]

@@ -1,0 +1,37 @@
+{
+  "experiment": "frozen_plant_ladder_20261105",
+  "date": "2026-11-05",
+  "plant": "physics_snapshots/frozen_nocoriolis_symmetric (hash a868286c610735f8fac7fba7b3fe2b63f34867940bac8a949a0e3f0130c12c02)",
+
+  "hypothesis": "Every configuration that produced a non-trivial value function had BOTH external value labels AND gradual backward propagation of the horizon. No run has ever had both. step34 had labels (rollout capture labels) + a 16-link 1-second-at-a-time ladder and reached span 3.094. The supervised pretrain had labels but no ladder and reached 0.468 m / span 2.612, then a CONTINUOUS 0->15 s curriculum destroyed it. Plain DeepReach had neither and reached 1.431 m / span 0.362.",
+
+  "two_runs_one_variable": {
+    "A_ladder": "horizon advances in discrete 1 s rungs over the first 60% of training, then consolidates at 15 s for the remaining 40%",
+    "B_continuous": "identical in every other respect; horizon ramps continuously, as in every failed run",
+    "isolates": "the ladder, and nothing else. This is the untested claim."
+  },
+
+  "changes_from_frozen_plant_balanced_20261105": {
+    "data_weight": "FIXED at 10.0, not gradient-balanced. Gradient-norm balancing per the MPC-guided paper settled at lam ~= 1.06 and the solution collapsed anyway (0.468 -> 1.568 m by step 10000), so this is NOT a scale-matching problem: at parity the VI residual still dominates the direction of travel. The residual is satisfied to 0.017 by a function that is wrong by 1.4 m, i.e. it is a degenerate objective at achievable accuracy. The labels therefore have to lead and the PDE term has to act as a consistency regulariser, one decade below.",
+    "lr_schedule": "2e-5 dropping to 3e-6 (x0.15) once the horizon reaches 7 s. step34 used exactly this: 1e-4 for horizons 4-6 s, 3e-6 from step29b (7 s) onward.",
+    "steps": "150000, up from 100000. DeepReach 100k curriculum; ExactBC 100k-200k. The 30k and 60k runs were under-budgeted.",
+    "restored_from_step34": "structure_penalty 0.5, encounter_replay_mixture sampling, orientation_fraction 0.3, headon_fraction 0.05, replay_fraction 0.15, terminal_tau_fraction 0.25 - the configuration that actually reached span 3.094",
+    "analytic_weight": "0. DROPPED PERMANENTLY. At weight 1.0 it supervises V = d - R_COLLIDE on the tail chase, where the correct answer is also the degenerate V = ell answer; traced span 2.668 at step 20000 -> 0.418 at 30000 as its own error closed to 0.001.",
+    "costate_weight": "0. Ablated - it is a derivative consequence of R = 0, not new information, and the run that had it scored the same 0.363 span."
+  },
+
+  "pass_fail_defined_before_launch": {
+    "mean_abs_err_m": "< 0.5 AND must not regress above the 0.468 that pretraining alone reaches",
+    "span_d5_m": "> 3.0  (reference truth 4.127; step34 3.094; plain DeepReach 0.362)",
+    "turn_direction_test_pct": "> 85  (current best 78.6; chance 50). Scored with turn_direction_test.py, NOT toward-LOS, which flattered the policy by 17 points.",
+    "note": "If A clears these and B does not, the ladder is the mechanism. If neither clears them, labels+ladder is not sufficient and the next step is a verified teacher, not another weighting."
+  },
+
+  "fail_fast": "step 60000 (horizon 11 s by then), mean error > 0.8 m",
+
+  "caveats_stated_plainly": [
+    "Labels come from restricted-strategy rollouts (pursuer pure pursuit; evader best fixed thrust-ellipse angle). They are supervision, not a certificate, and they are biased HIGH, i.e. the pursuer is weaker than optimal. Precisely: the label pursuer uses theta in [-pi/2, pi/2], so it CAN reach full yaw torque (alpha_r*sin(theta) is maximal at theta = +-pi/2) but its surge never drops below FMAX, so it can never trade surge for a tighter turning radius. That is the residual bias, and it matters most at close range.",
+    "The reference table shares that method, so a checkpoint matching it is consistent with the reference, not proven correct. Proving correctness needs the unused Merz 3D benchmark.",
+    "Labels (6000 random states) are disjoint from the reference grid (240 structured states), so the score is not memorisation."
+  ]
+}

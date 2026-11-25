@@ -1,0 +1,8 @@
+{
+  "repository": "https://github.com/smlbansal/deepreach",
+  "branch": "robust_DeepReach_MPC",
+  "commit": "78ba2725b9513d99205dfbede6d5f0a45e22482e",
+  "paper_madr": "arXiv:2510.18845v1",
+  "paper_single_player": "arXiv:2505.03830v1",
+  "note": "MADR paper PDF not present in package; pinned released reference source and license included."
+}

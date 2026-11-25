@@ -1,0 +1,31 @@
+{
+  "initial_m": 5.0,
+  "heading_deg": -178.00000000000003,
+  "samples": 48,
+  "completed": true,
+  "minimum_m": 1.4368584899392491,
+  "minimum_time_s": 11.899999999999967,
+  "capture_s": null,
+  "last_m": 1.4907664104205207,
+  "p_displacement_m": 4.455434675039614,
+  "e_displacement_m": 2.768643250225263,
+  "callback_hz": 3.256744632872616,
+  "domain_exit_samples": 0,
+  "query_horizons": [
+    3.0
+  ],
+  "assist_flags": {
+    "pursuit_guard_active": 0,
+    "pursuer_yaw_strength_active": 0,
+    "branch_selector_active": 0,
+    "evader_branch_selector_active": 0,
+    "evader_yaw_hold_active": 0,
+    "danger_yaw_assist_active": 0
+  },
+  "p_net_yaw_deg": -46.61608915307244,
+  "p_initial_torque_Nm": -0.3974413695141352,
+  "p_yaw_gt5_s": 6.799999999999974,
+  "e_net_yaw_deg": 150.0319929658346,
+  "e_initial_torque_Nm": 0.5123736630422694,
+  "e_yaw_gt5_s": 4.499999999999982
+}

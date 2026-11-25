@@ -79,6 +79,12 @@ class DeepReachReferenceValue(nn.Module):
                 bound = math.sqrt(6.0/layer.weight.shape[1]) / 30.0
                 layer.weight.uniform_(-bound, bound)
 
+    def correction(self, x):
+        """Learnable correction N(z,tau) scaled by value_scale; V = ell + tau*correction."""
+        state, tau = x[:, :3], x[:, 3:4]
+        normalized_state = (state - self.state_mid) / self.state_half
+        return (self.value_scale * self.net(torch.cat((tau, normalized_state), 1))).squeeze(1)
+
     def forward(self, x):
         """x=(normalized x, normalized y, theta, positive normalized horizon)."""
         state, tau = x[:, :3], x[:, 3:4]

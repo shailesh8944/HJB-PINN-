@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "checks": {
+    "0.2_p_long_horizon": true,
+    "0.2_e_long_horizon": true,
+    "0.5_p_long_horizon": true,
+    "0.5_e_long_horizon": true,
+    "seed0_initial_sha256": "ce74e4fa742cbfe05108cedb741b3c349badbccc6dbdd23d936046daa17b3ee9",
+    "seed1_initial_sha256": "22edd381dda8ff961b90de4457f66796c62f2055ca3a2fc013140a6003e9eb4e",
+    "seed2_initial_sha256": "d940b4d2ddc74bd60a928a8895538d8757230532bcf633967f11f9cfdfcebdc8"
+  }
+}

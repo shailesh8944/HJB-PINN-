@@ -1,0 +1,35 @@
+\subsection{Twenty-second receding-horizon pursuit experiment}
+\label{subsec:mavsim_active20}
+
+A head-on pursuit experiment was conducted in MAVSim with an initial vessel separation of
+$4.0\,\mathrm{m}$. The controller used the symmetric-action diagnostic DeepReach checkpoint
+and commanded both vessels for $20\,\mathrm{s}$. Because the learned value function has a
+$10\,\mathrm{s}$ horizon, the time coordinate was reset after the first cycle and the same
+policy was applied for a second $10\,\mathrm{s}$ cycle. No pursuit guard or other action
+projection was applied. The capture radius was $1.0\,\mathrm{m}$.
+
+The first cycle reduced the separation from $4.000\,\mathrm{m}$ to
+$1.465\,\mathrm{m}$ but did not achieve capture. During the second cycle, the separation
+first crossed the capture radius after $17.9\,\mathrm{s}$ of active control and reached a
+minimum of $0.909\,\mathrm{m}$ at $18.4\,\mathrm{s}$. The pursuer velocity had a positive
+projection toward the instantaneous evader line of sight in all measured active intervals.
+No trained-velocity-domain exits or actuator-RPM saturation events occurred. The mean range
+rate was $-0.151\,\mathrm{m\,s^{-1}}$, and 78.3\% of measured intervals were closing.
+Figure~\ref{fig:mavsim_active20} shows the trajectories and separation history.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.96\textwidth]{figure_active20_publication.pdf}
+  \caption{MAVSim head-on pursuit under two consecutive $10\,\mathrm{s}$ DeepReach policy
+  cycles. Solid curves denote the pursuer and dashed curves denote the evader. The first
+  cycle did not capture; the second cycle crossed the $1.0\,\mathrm{m}$ capture radius at
+  $17.9\,\mathrm{s}$ and attained a minimum separation of $0.909\,\mathrm{m}$.}
+  \label{fig:mavsim_active20}
+\end{figure*}
+
+This experiment demonstrates sustained pursuit under receding-horizon reuse of the learned
+policy. It is not validation of a value function solved directly over a $20\,\mathrm{s}$
+horizon. Moreover, the checkpoint used here is a diagnostic export that did not jointly pass
+the HJI and geometry acceptance gates, and the calibrated MAVSim plant is not identical to
+the training model. Accordingly, the result is reported as functional closed-loop evidence
+rather than boundary certification.

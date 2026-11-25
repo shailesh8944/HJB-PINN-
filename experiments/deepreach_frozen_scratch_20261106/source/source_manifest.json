@@ -1,0 +1,13 @@
+{
+  "origin": "experiments/frozen_plant_ladder_20261105/source_snapshot",
+  "purpose": "clean from-scratch 15-second frozen-plant experiment",
+  "sha256": {
+    "config.py": "7ec0ce250d8d9853f808018cfeb43e71d7c6e502c007fdd493231989c854ffa9",
+    "hydrodynamics.py": "3d04f3b84bf1e43fd4abcdae6de76257f8cd607707b4fc2fae3c95ce0ffc4165",
+    "vessel_dynamics.py": "54c67c63a0b9f3549a6f52f9e2362fe960f56d0fb989bc8c5872e3a98f5ba032",
+    "value_network.py": "eeb5b26a58f791b904752d5cc2a6080523ef708144ee31b9292fd931f91a59c3",
+    "controlled_tests.py": "0ac7936070dccc12569ae9c650852749b39dddb4ec49b37a12287e54712d366d",
+    "equivariant_value.py": "57fe3bee85cf876cd485eee0aa4e403a2605ff6939f5fc5a933cd92a6dd5c86f",
+    "train_frozen.py": "4f8b489de7355deb06e2cadc4e0917f1fbeb96cccd8122e424714bfd88c9abc8"
+  }
+}

@@ -1,0 +1,230 @@
+[
+  {
+    "outcome_horizon": 1.3,
+    "rows": [
+      {
+        "heading": 178,
+        "duration": 0,
+        "a": [
+          -0.5,
+          -0.8660254037844386
+        ],
+        "label": "self",
+        "minimum_distance": 3.9978784300630115,
+        "domain_valid": true,
+        "capture_s": null,
+        "first_domain_exit_s": null
+      },
+      {
+        "heading": 178,
+        "duration": 3,
+        "a": [
+          -0.5,
+          -0.8660254037844386
+        ],
+        "label": "turn_prefix",
+        "minimum_distance": 3.9011361031795153,
+        "domain_valid": true,
+        "capture_s": null,
+        "first_domain_exit_s": null
+      },
+      {
+        "heading": 180,
+        "duration": 0,
+        "a": [
+          -0.5,
+          -0.8660254037844386
+        ],
+        "label": "self",
+        "minimum_distance": 3.9977201922002643,
+        "domain_valid": true,
+        "capture_s": null,
+        "first_domain_exit_s": null
+      },
+      {
+        "heading": 180,
+        "duration": 3,
+        "a": [
+          -0.5,
+          -0.8660254037844386
+        ],
+        "label": "turn_prefix",
+        "minimum_distance": 3.896237125414311,
+        "domain_valid": true,
+        "capture_s": null,
+        "first_domain_exit_s": null
+      }
+    ]
+  },
+  {
+    "outcome_horizon": 1.5,
+    "rows": [
+      {
+        "heading": 178,
+        "duration": 0,
+        "a": [
+          -0.5,
+          -0.8660254037844386
+        ],
+        "label": "self",
+        "minimum_distance": 3.750245910961023,
+        "domain_valid": true,
+        "capture_s": null,
+        "first_domain_exit_s": null
+      },
+      {
+        "heading": 178,
+        "duration": 3,
+        "a": [
+          -0.5,
+          -0.8660254037844386
+        ],
+        "label": "turn_prefix",
+        "minimum_distance": 3.6497423848184782,
+        "domain_valid": true,
+        "capture_s": null,
+        "first_domain_exit_s": null
+      },
+      {
+        "heading": 180,
+        "duration": 0,
+        "a": [
+          -0.5,
+          -0.8660254037844386
+        ],
+        "label": "self",
+        "minimum_distance": 3.7499036556958116,
+        "domain_valid": true,
+        "capture_s": null,
+        "first_domain_exit_s": null
+      },
+      {
+        "heading": 180,
+        "duration": 3,
+        "a": [
+          -0.5,
+          -0.8660254037844386
+        ],
+        "label": "turn_prefix",
+        "minimum_distance": 3.6422519832952434,
+        "domain_valid": true,
+        "capture_s": null,
+        "first_domain_exit_s": null
+      }
+    ]
+  },
+  {
+    "outcome_horizon": 3.0,
+    "rows": [
+      {
+        "heading": 178,
+        "duration": 0,
+        "a": [
+          -0.5,
+          -0.8660254037844386
+        ],
+        "label": "self",
+        "minimum_distance": 1.867828021703813,
+        "domain_valid": true,
+        "capture_s": null,
+        "first_domain_exit_s": null
+      },
+      {
+        "heading": 178,
+        "duration": 3,
+        "a": [
+          -0.5,
+          -0.8660254037844386
+        ],
+        "label": "turn_prefix",
+        "minimum_distance": 2.214029052898661,
+        "domain_valid": true,
+        "capture_s": null,
+        "first_domain_exit_s": null
+      },
+      {
+        "heading": 180,
+        "duration": 0,
+        "a": [
+          -0.5,
+          -0.8660254037844386
+        ],
+        "label": "self",
+        "minimum_distance": 1.8238971426921355,
+        "domain_valid": true,
+        "capture_s": null,
+        "first_domain_exit_s": null
+      },
+      {
+        "heading": 180,
+        "duration": 3,
+        "a": [
+          -0.5,
+          -0.8660254037844386
+        ],
+        "label": "turn_prefix",
+        "minimum_distance": 2.1749196186615767,
+        "domain_valid": true,
+        "capture_s": null,
+        "first_domain_exit_s": null
+      }
+    ]
+  },
+  {
+    "outcome_horizon": 5.0,
+    "rows": [
+      {
+        "heading": 178,
+        "duration": 0,
+        "a": [
+          -0.5,
+          -0.8660254037844386
+        ],
+        "label": "self",
+        "minimum_distance": 0.6145064799426186,
+        "domain_valid": true,
+        "capture_s": 3.9000000000000004,
+        "first_domain_exit_s": null
+      },
+      {
+        "heading": 178,
+        "duration": 3,
+        "a": [
+          -0.5,
+          -0.8660254037844386
+        ],
+        "label": "turn_prefix",
+        "minimum_distance": 1.7280612834039792,
+        "domain_valid": true,
+        "capture_s": null,
+        "first_domain_exit_s": null
+      },
+      {
+        "heading": 180,
+        "duration": 0,
+        "a": [
+          -0.5,
+          -0.8660254037844386
+        ],
+        "label": "self",
+        "minimum_distance": 0.019194095668926603,
+        "domain_valid": true,
+        "capture_s": 3.8000000000000003,
+        "first_domain_exit_s": null
+      },
+      {
+        "heading": 180,
+        "duration": 3,
+        "a": [
+          -0.5,
+          -0.8660254037844386
+        ],
+        "label": "turn_prefix",
+        "minimum_distance": 1.6685944953076406,
+        "domain_valid": true,
+        "capture_s": null,
+        "first_domain_exit_s": null
+      }
+    ]
+  }
+]

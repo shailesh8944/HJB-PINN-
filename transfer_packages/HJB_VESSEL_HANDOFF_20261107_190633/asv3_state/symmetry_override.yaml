@@ -1,0 +1,17 @@
+# Applied on top of ../config/vessel_config.yaml for the symmetric three-state
+# analytical/PINN verification only. The production configuration is unchanged.
+active_coefficient_set: theta_anneal
+coefficient_overrides:
+  Dy_u_absv: 0.0
+  Dn_u_absr: 0.0
+
+calibration_command:
+  total_surge_force_N: 12.0
+  yaw_moment_magnitude_Nm: 1.2356379
+  straight_settle_s: 60.0
+  turn_duration_s: 120.0
+  integration_step_s: 0.01
+
+reduced_game:
+  collision_radius_m: 1.0
+  physical_horizon_s: 10.0
