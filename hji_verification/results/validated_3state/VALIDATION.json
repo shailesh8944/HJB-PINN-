@@ -1,0 +1,20 @@
+{
+  "status": "validated_reference",
+  "problem": "three-state normalized KCS equal-vessel collision game",
+  "method": "paper-faithful DeepReach exact HJI-BRT",
+  "training_steps": 100000,
+  "collocation_points_per_step": 65000,
+  "horizon": 2.5,
+  "seed": 0,
+  "mean_hji_vi_residual": 0.009158633649349213,
+  "hji_vi_residual_p95": 0.02340492233633995,
+  "mean_symmetric_contour_error_R": 0.019759,
+  "worst_slice_mean_contour_error_R": 0.030162,
+  "mean_symmetric_contour_p95_R": 0.052849,
+  "checkpoint": "seed0_step100000.pt",
+  "comparison": "contours.png",
+  "training_plot": "training.png",
+  "metrics": "metrics.json",
+  "checksums": "SHA256SUMS",
+  "note": "Frozen baseline for five-state Nomoto development. Do not overwrite."
+}

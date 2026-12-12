@@ -101,13 +101,13 @@ class WaypointController:
         Fmax = self.thr.kgf_to_N(self.thr.f_max_kgf)
         Fmin = self.thr.kgf_to_N(self.thr.f_min_kgf)
         # desired forces in Newtons
-        Fs_N = tau_u / 2.0 + tau_r / (2.0 * d)
-        Fp_N = tau_u / 2.0 - tau_r / (2.0 * d)
+        Fp_N = tau_u / 2.0 + tau_r / (2.0 * d)
+        Fs_N = tau_u / 2.0 - tau_r / (2.0 * d)
         # clamp to forward-only band
         Fs_N = np.clip(Fs_N, Fmin, Fmax)
         Fp_N = np.clip(Fp_N, Fmin, Fmax)
         # actual generalised force after clamping
         tau_u_a = Fp_N + Fs_N
-        tau_r_a = d * (Fs_N - Fp_N)
+        tau_r_a = d * (Fp_N - Fs_N)
         tau_app = np.array([tau_u_a, 0.0, tau_r_a])
         return tau_app, (Fp_N / g, Fs_N / g)   # forces back in kgf

@@ -1,0 +1,134 @@
+[
+  {
+    "seed": 0,
+    "file": "targets_stage0_1000.pt",
+    "count": 24,
+    "current_horizon_count": 8,
+    "target_fit_mae": 0.0161956325173378,
+    "target_response_disagreement_mean": 0.007931548170745373,
+    "terminal_target_change_mean": 0.08326603472232819,
+    "initial_distance_min": 0.5382446646690369,
+    "initial_distance_max": 8.708771705627441
+  },
+  {
+    "seed": 0,
+    "file": "targets_stage0_1500.pt",
+    "count": 24,
+    "current_horizon_count": 8,
+    "target_fit_mae": 0.002077315701171756,
+    "target_response_disagreement_mean": 0.003532434580847621,
+    "terminal_target_change_mean": 0.06013624370098114,
+    "initial_distance_min": 0.4384443461894989,
+    "initial_distance_max": 9.186022758483887
+  },
+  {
+    "seed": 0,
+    "file": "targets_stage0_2000.pt",
+    "count": 24,
+    "current_horizon_count": 8,
+    "target_fit_mae": 0.02808568626642227,
+    "target_response_disagreement_mean": 0.009745514020323753,
+    "terminal_target_change_mean": 0.08289305865764618,
+    "initial_distance_min": 0.4117182195186615,
+    "initial_distance_max": 8.353350639343262
+  },
+  {
+    "seed": 0,
+    "file": "targets_stage0_500.pt",
+    "count": 24,
+    "current_horizon_count": 8,
+    "target_fit_mae": 0.019049186259508133,
+    "target_response_disagreement_mean": 0.006045997142791748,
+    "terminal_target_change_mean": 0.07086209207773209,
+    "initial_distance_min": 0.6713400483131409,
+    "initial_distance_max": 9.461299896240234
+  },
+  {
+    "seed": 1,
+    "file": "targets_stage0_1000.pt",
+    "count": 24,
+    "current_horizon_count": 8,
+    "target_fit_mae": 0.004361504223197699,
+    "target_response_disagreement_mean": 0.0029016907792538404,
+    "terminal_target_change_mean": 0.022399893030524254,
+    "initial_distance_min": 0.8352327346801758,
+    "initial_distance_max": 8.752902030944824
+  },
+  {
+    "seed": 1,
+    "file": "targets_stage0_1500.pt",
+    "count": 24,
+    "current_horizon_count": 8,
+    "target_fit_mae": 0.0034887446090579033,
+    "target_response_disagreement_mean": 0.00667949765920639,
+    "terminal_target_change_mean": 0.05128638073801994,
+    "initial_distance_min": 0.48596104979515076,
+    "initial_distance_max": 9.349453926086426
+  },
+  {
+    "seed": 1,
+    "file": "targets_stage0_2000.pt",
+    "count": 24,
+    "current_horizon_count": 8,
+    "target_fit_mae": 0.01765897497534752,
+    "target_response_disagreement_mean": 0.0043905130587518215,
+    "terminal_target_change_mean": 0.06417056918144226,
+    "initial_distance_min": 0.5044646263122559,
+    "initial_distance_max": 9.083243370056152
+  },
+  {
+    "seed": 1,
+    "file": "targets_stage0_500.pt",
+    "count": 24,
+    "current_horizon_count": 8,
+    "target_fit_mae": 0.0053139543160796165,
+    "target_response_disagreement_mean": 0.004318684339523315,
+    "terminal_target_change_mean": 0.0360005721449852,
+    "initial_distance_min": 0.5161428451538086,
+    "initial_distance_max": 7.949810981750488
+  },
+  {
+    "seed": 2,
+    "file": "targets_stage0_1000.pt",
+    "count": 24,
+    "current_horizon_count": 8,
+    "target_fit_mae": 0.013260944746434689,
+    "target_response_disagreement_mean": 0.01025117002427578,
+    "terminal_target_change_mean": 0.05744515359401703,
+    "initial_distance_min": 0.5840262174606323,
+    "initial_distance_max": 9.944076538085938
+  },
+  {
+    "seed": 2,
+    "file": "targets_stage0_1500.pt",
+    "count": 24,
+    "current_horizon_count": 8,
+    "target_fit_mae": 0.003829707857221365,
+    "target_response_disagreement_mean": 0.007332563400268555,
+    "terminal_target_change_mean": 0.03701566159725189,
+    "initial_distance_min": 0.3782394230365753,
+    "initial_distance_max": 8.916312217712402
+  },
+  {
+    "seed": 2,
+    "file": "targets_stage0_2000.pt",
+    "count": 24,
+    "current_horizon_count": 8,
+    "target_fit_mae": 0.007697588764131069,
+    "target_response_disagreement_mean": 0.002488464117050171,
+    "terminal_target_change_mean": 0.05273836478590965,
+    "initial_distance_min": 0.5367873311042786,
+    "initial_distance_max": 7.958310127258301
+  },
+  {
+    "seed": 2,
+    "file": "targets_stage0_500.pt",
+    "count": 24,
+    "current_horizon_count": 8,
+    "target_fit_mae": 0.008269544690847397,
+    "target_response_disagreement_mean": 0.005185852758586407,
+    "terminal_target_change_mean": 0.06271534413099289,
+    "initial_distance_min": 0.42203056812286377,
+    "initial_distance_max": 7.725013256072998
+  }
+]

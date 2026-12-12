@@ -1,0 +1,54 @@
+{
+  "checks": {
+    "V1": {
+      "value": 0.0,
+      "passed": true,
+      "note": "non-zero residual terms (0 = exact)"
+    },
+    "V2": {
+      "value": 3.1075884976417e-08,
+      "passed": true,
+      "note": "dt 0.01: 3.1e-08, dt 0.005: 1.9e-09, ratio 16.0 (RK4 => ~16; exact model => -> 0)"
+    },
+    "V3a": {
+      "value": 0.0,
+      "passed": true,
+      "note": "15D restricted to P1-E vs actual 9D drift0 + G tau"
+    },
+    "V3b": {
+      "value": 2.842170943040401e-14,
+      "passed": true,
+      "note": "H15(P2 costate=0) vs H9, exact norm; with 9D eps rounding the offset is -0.001000 = -sqrt(eps)"
+    },
+    "V4": {
+      "value": 1.0838330268825302e-06,
+      "passed": true,
+      "note": "H vs brute force; minmax-maxmin gap 0.0e+00; diamond violation 0.0e+00 N; 9D-eps rounding moves H by <= 1.05e-03 (bound 3 sqrt(eps) = 3.0e-03)"
+    },
+    "V5": {
+      "value": 0.0,
+      "passed": true,
+      "note": "f equivariant; ell, g, H invariant under port/starboard reflection"
+    },
+    "V6": {
+      "value": 7.105427357601002e-15,
+      "passed": true,
+      "note": "Pi o Pi = id, ell/g invariant (7.1e-15); rollout equivariance dt 0.01: 7.5e-08, dt 0.005: 4.6e-09, ratio 16.1"
+    },
+    "V7": {
+      "value": 0.0,
+      "passed": true,
+      "note": "recursion vs functional mismatches; event cases failed: none"
+    },
+    "V8": {
+      "value": 8.881784197001252e-16,
+      "passed": true,
+      "note": "terminal exact; bound violations 0; completeness err 8.9e-16; negative N 0"
+    }
+  },
+  "R_c": 1.0,
+  "R_PP": 1.5,
+  "source": "/mnt/newvolume/HJB-PINN1/experiments/madr_3s_20261108/source",
+  "seed": 20261207,
+  "all_passed": true
+}

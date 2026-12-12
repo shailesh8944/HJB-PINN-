@@ -1,0 +1,27 @@
+{
+  "passed": true,
+  "tests": {
+    "p_incumbent_monotonicity_and_suffix_times": true,
+    "e_incumbent_monotonicity_and_suffix_times": true,
+    "suffix_stops_before_min_and_keeps_initial": true,
+    "terminal_continuation_in_suffix_minimum": true,
+    "bootstrap_requires_accepted_time_and_frozen_model": true,
+    "continuous_times_detached_labels_optional_losses": true,
+    "terminal_snapshot_is_independent": true
+  },
+  "non_deployment_only": true,
+  "source_sha256": {
+    "anchor_audit.py": "8daf282fea40ea9e15223a176a887c8e763f10ca80a0dbded1ffa614324fb156",
+    "config.py": "7ec0ce250d8d9853f808018cfeb43e71d7c6e502c007fdd493231989c854ffa9",
+    "evaluate_pilot.py": "870f2c1e8033d11e6366650c5e2975c8d706e26c3f94a5bb2b47273fe841bf35",
+    "hydrodynamics.py": "3d04f3b84bf1e43fd4abcdae6de76257f8cd607707b4fc2fae3c95ce0ffc4165",
+    "mpc_dataset.py": "13f2f037c101a34de4a04bab4589e280cff31c13f54368a97b3edc1a423abefb",
+    "pilot_core.py": "761ca7557aa03aa3daab162b3d9c62ee34fe8db5fc72228140485be3cc00d511",
+    "preflight.py": "56fbe9a25315ead17b99fe4e8c5f5dca5da30a8b476ca8cf7a6e61b317b7a5a3",
+    "test_section3.py": "7780d6e340fbfdcee1d928f3b1b50fa88b3a879a599716605a146e7c0a1de12a",
+    "train_section3.py": "a775190838024a30fd5ee0d6d4d8a31babe32ae1e7129230892f1129323d75c0",
+    "value_network.py": "eeb5b26a58f791b904752d5cc2a6080523ef708144ee31b9292fd931f91a59c3",
+    "vessel_dynamics.py": "54c67c63a0b9f3549a6f52f9e2362fe960f56d0fb989bc8c5872e3a98f5ba032"
+  },
+  "config_sha256": "499f837056ca112d100e0916147b8810b1c988bd2066c20bdc9320e0ec7fc401"
+}

@@ -1,0 +1,59 @@
+{
+  "checks": {
+    "W1": {
+      "value": 0.0,
+      "passed": true,
+      "note": "non-zero residual terms (0 = exact); holds for j = E, 2, 3"
+    },
+    "W2": {
+      "value": 2.6968550059791596e-08,
+      "passed": true,
+      "note": "dt 0.01: 2.7e-08, dt 0.005: 1.7e-09, ratio 16.0 (RK4 => ~16)"
+    },
+    "W3a": {
+      "value": 0.0,
+      "passed": true,
+      "note": "vs DR1 f15: 0.0e+00; vs actual 9D drift0 + G tau: 0.0e+00"
+    },
+    "W3b": {
+      "value": 5.684341886080802e-14,
+      "passed": true,
+      "note": "H21(P3 costate 0) vs DR1 H15: 5.7e-14; H21(P2,P3 costate 0) vs H9: 4.3e-14"
+    },
+    "W3c": {
+      "value": 0.0,
+      "passed": true,
+      "note": "ell21, g21 vs DR1 ell15, g15 with P3 >= 100 m away (exact)"
+    },
+    "W4": {
+      "value": 1.7779541714446623e-06,
+      "passed": true,
+      "note": "H vs brute force; minmax-maxmin gap 0.0e+00; diamond violation 0.0e+00 N; eps rounding moves H by <= 2.04e-03 (bound 4 sqrt(eps) = 4.0e-03); mean offset with P2,P3 costate 0: -0.00200"
+    },
+    "W5": {
+      "value": 0.0,
+      "passed": true,
+      "note": "f equivariant; ell, g, H invariant under port/starboard reflection"
+    },
+    "W6": {
+      "value": 4.263256414560601e-14,
+      "passed": true,
+      "note": "sigma 4.3e-14; Pi involution/ell/g 7.1e-15; (sigma Pi)^3 = id 1.2e-14 (sigma Pi != id: 48.9); Pi rollout dt 0.01: 4.2e-08, dt 0.005: 2.6e-09, ratio 16.0"
+    },
+    "W7": {
+      "value": 5.329070518200751e-15,
+      "passed": true,
+      "note": "recursion mismatches 0; event cases failed 0/6; ell/g vs world 5.3e-15; sign disagreements 0"
+    },
+    "W8": {
+      "value": 5.329070518200751e-15,
+      "passed": true,
+      "note": "terminal exact; bound violations 0; completeness err 5.3e-15; negative N 0; constraint active (g > l) in 0.1% of samples"
+    }
+  },
+  "R_c": 1.0,
+  "R_PP": 1.5,
+  "dr1_reference": "/mnt/newvolume/HJB-PINN1/experiments/three_vessel_derivation_20261207/verify_derivation.py",
+  "seed": 20261208,
+  "all_passed": true
+}

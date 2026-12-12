@@ -1,0 +1,42 @@
+{
+  "label": "local_afcossim_10hz_check_WSUUCM",
+  "mode": "symmetrised",
+  "symmetrise": 1,
+  "controller_code": "WSUUCM",
+  "model": "./model_ens_r1b_s0.npz,./model_ens_r1b_s1.npz,./model_ens_r1b_s2.npz,./model_ens_r1d_s0.npz,./model_ens_r1d_s1.npz,./model_ens_r1d_s2.npz",
+  "source_log": "/mnt/newvolume/HJB-PINN1/mavsim_deepreach_controller/logs/controller_1793880703.csv",
+  "scenario_id": "d5.0_b-0_h+178",
+  "scenario": {
+    "separation_m": 5.0,
+    "bearing_deg": -0.0,
+    "relative_heading_deg": 178.0,
+    "pursuer": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "evader": [
+      5.0,
+      -7.058112748581292e-16,
+      178.00000000000003
+    ]
+  },
+  "policy_samples": 61,
+  "effective_rate_hz": 4.094,
+  "initial_separation_m": 5.0,
+  "min_separation_m": 0.15932985904270117,
+  "final_separation_m": 1.3422338992443117,
+  "captured": true,
+  "initial_value": 0.9093600154332113,
+  "final_value": 0.34216994237521003,
+  "value_vs_actual_margin_error_m": 1.75,
+  "toward_los_fraction": 0.6111,
+  "toward_los_samples": 36,
+  "yaw_sign_switches": 7,
+  "sum_raw_tau_r_Nm": -11.2343,
+  "mean_raw_tau_r_Nm": -0.1842,
+  "near_saturated_yaw_samples": 3,
+  "yaw_authority_Nm": 2.6503,
+  "domain_exit_samples": 0,
+  "plant": "NOT recorded in the controller log; confirm which .mavsim config was loaded"
+}

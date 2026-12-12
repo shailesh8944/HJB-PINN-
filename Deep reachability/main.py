@@ -1,11 +1,4 @@
-"""Entry point: parses CLI args, builds the value network + optimizer, runs
-the Isaacs self-consistency checks (fails loudly before burning GPU-hours on
-a broken Hamiltonian), then launches training.
 
-For the RTX 3050 6 GB laptop GPU, use run_reachability.ps1. It retains the
-paper's direct-SIREN/terminal-pretraining/curriculum method while reducing the
-physical batch size to fit GPU memory. If it runs out of memory, use batch 2048.
-"""
 import argparse
 import os
 import torch

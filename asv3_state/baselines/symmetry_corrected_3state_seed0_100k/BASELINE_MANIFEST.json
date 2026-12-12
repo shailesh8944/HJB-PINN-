@@ -1,0 +1,36 @@
+{
+  "created_utc": "2026-10-09T05:14:41.103483+00:00",
+  "purpose": "Frozen reduced three-state ASV analytical/DeepReach baseline",
+  "status": "diagnostic methodology verification; physical calibration is model-derived",
+  "source_run": "/mnt/newvolume/HJB-PINN1/asv_3state_verification/results/symmetry_corrected_100k_seed0",
+  "checkpoint": "seed0_step100000.pt",
+  "git_commit": "62d4f01bf678ae285141027458daa7ad80dad541",
+  "environment": {
+    "python": "3.13.7",
+    "torch": "2.14.0+cu130",
+    "numpy": "2.4.6",
+    "scipy": "1.15.3",
+    "cuda_available": true,
+    "cuda_version": "13.0",
+    "gpu": "NVIDIA RTX A4000"
+  },
+  "reproduce_training": "../.kcs-verification-venv/bin/python train.py --allow-model-derived-calibration --out results/symmetry_corrected_100k_seed0 --steps 100000 --points 65000 --source-points 1000 --checkpoint-every 10000 --log-every 100 --seed 0 --device cuda",
+  "sha256": {
+    "STATUS.json": "2f78fedadc2b38ddb608375197660ae79e742c8e5dcf0486e563654a19783fee",
+    "evaluation/contours.png": "27e9db5b8f7e83b59d57f9119532dfaed8809e4c4ea24962f549edaaf74c9bee",
+    "evaluation/metrics.json": "d5d21b2058c16b180c10dcf5a831742298987ddfa048c5c5c3b4bd060b1973f6",
+    "evaluation/summary.json": "dd8916ee9c73e90999ed1dcdd1f05afbafaf56c569d21eca8d5e57f667bb177b",
+    "evaluation/training.png": "1a64da6c30231d319041b0fd9bd3b6ecfcf7b002a530cadcf1cb31376d51af71",
+    "manifest.json": "9effe86369f9d1531a4a4211569c4b94c3af41b8ed27bc73a3a323f3bd5e40b2",
+    "seed0_step100000.pt": "0900b24ed1b035b477a7666d1d022d39d71f0419a979cebe9bb29e241bc3df54",
+    "source_snapshot/asv_problem.py": "9a4044e45a6f22d53599ab6869f60f41540071526f64de23f5e327d7c762b125",
+    "source_snapshot/calibrate_symmetry.py": "fe1d632d06bf3f42aea9212ac37e3ea14735932cc068e18c3c876eaa41644345",
+    "source_snapshot/calibration.json": "b3bb523f8692b8566ea024751fa068ff98889f693089c6933782e28773ef5a78",
+    "source_snapshot/evaluate.py": "300c839b6ac683dbdf8bba53367e5cbd9761b14b325f4215e97806ff65d1898f",
+    "source_snapshot/model.py": "63ea812d62d51bd5d5edad7b7e0ce1c9b6cf57bc4d0ce39a16597cfb98249d79",
+    "source_snapshot/symmetry_override.yaml": "de85062bb58457aa6de2d9193e7a5f8c7919b4ded81d37a5824ff7a2f1db25e8",
+    "source_snapshot/test_math.py": "224dd153d30e6243a850f8c1435741d06ade96b732c2610d70c7825d44f8bd12",
+    "source_snapshot/train.py": "a4acafee4c7f8d026d39355b39104135dbe8e4054f975f565274f55a715e5704",
+    "train.log": "f0f0c59443703ab4633d96e8d3f3b76e84913f5dd92e11a022bc225dd9a4969f"
+  }
+}

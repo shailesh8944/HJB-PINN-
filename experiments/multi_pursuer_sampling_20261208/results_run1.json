@@ -1,0 +1,138 @@
+{
+  "15D_uniform_baseline": {
+    "cap": 0.01354,
+    "clr": 0.01047,
+    "cont": 0.00073,
+    "kink": 0.00543
+  },
+  "15D": {
+    "S1": {
+      "value": 1.0,
+      "passed": true,
+      "note": "shape (200000, 15), finite, in box"
+    },
+    "S2": {
+      "value": 0.127055,
+      "passed": false,
+      "note": "capture band |l|<=0.5 (uniform baseline 0.0135)"
+    },
+    "S3": {
+      "value": 0.100325,
+      "passed": false,
+      "note": "clearance band |g|<=0.5 (uniform 0.0105)"
+    },
+    "S4": {
+      "value": 0.05712,
+      "passed": true,
+      "note": "contested |g|<=0.5 and l<=3 (uniform 0.0007)"
+    },
+    "S5": {
+      "value": 0.131345,
+      "passed": true,
+      "note": "kink d2-d1<=0.3 (uniform 0.0054)"
+    },
+    "S6": {
+      "value": 0.053300000000000014,
+      "passed": false,
+      "note": "closest-pursuer shares [0.5533, 0.4467] (target 0.500 +/- 0.05)"
+    },
+    "S7": {
+      "value": 0.15039622031106537,
+      "passed": true,
+      "note": "KS p-values Y_E 0.150, theta_E 0.224"
+    },
+    "S8": {
+      "value": 0.198855,
+      "passed": true,
+      "note": "coordinates covering both ends 15/15; U share 0.1989"
+    },
+    "S9": {
+      "value": 1.0,
+      "passed": true,
+      "note": "10039 D samples (share 0.0502) beyond the 3 s reach bound"
+    },
+    "S10": {
+      "value": 0.99875,
+      "passed": true,
+      "note": "label states inside the box after 3 s rollouts"
+    }
+  },
+  "15D_tag_shares": {
+    "U": 0.198855,
+    "C": 0.19993,
+    "K": 0.19982,
+    "E": 0.201085,
+    "Q": 0.10067,
+    "S": 0.049445,
+    "D": 0.050195
+  },
+  "21D_uniform_baseline": {
+    "cap": 0.01948,
+    "clr": 0.029965,
+    "cont": 0.003585,
+    "kink": 0.01132,
+    "kink3": 7.5e-05
+  },
+  "21D": {
+    "S1": {
+      "value": 1.0,
+      "passed": true,
+      "note": "shape (200000, 21), finite, in box"
+    },
+    "S2": {
+      "value": 0.136375,
+      "passed": false,
+      "note": "capture band |l|<=0.5 (uniform baseline 0.0195)"
+    },
+    "S3": {
+      "value": 0.1479,
+      "passed": false,
+      "note": "clearance band |g|<=0.5 (uniform 0.0300)"
+    },
+    "S4": {
+      "value": 0.088625,
+      "passed": true,
+      "note": "contested |g|<=0.5 and l<=3 (uniform 0.0036)"
+    },
+    "S5": {
+      "value": 0.149255,
+      "passed": true,
+      "note": "kink d2-d1<=0.3 (uniform 0.0113); three-way 0.0409 (uniform 0.0001)"
+    },
+    "S6": {
+      "value": 0.06409666666666669,
+      "passed": false,
+      "note": "closest-pursuer shares [0.3974, 0.3009, 0.3017] (target 0.333 +/- 0.05)"
+    },
+    "S7": {
+      "value": 0.0030705505965233767,
+      "passed": true,
+      "note": "KS p-values Y_E 0.003, theta_E 0.262, d_2 vs d_3 0.856, d_12 vs d_13 0.662, theta_2 vs theta_3 0.340, u_2 vs u_3 0.688"
+    },
+    "S8": {
+      "value": 0.1985,
+      "passed": true,
+      "note": "coordinates covering both ends 21/21; U share 0.1985"
+    },
+    "S9": {
+      "value": 1.0,
+      "passed": true,
+      "note": "9988 D samples (share 0.0499) beyond the 3 s reach bound"
+    },
+    "S10": {
+      "value": 0.99825,
+      "passed": true,
+      "note": "label states inside the box after 3 s rollouts"
+    }
+  },
+  "21D_tag_shares": {
+    "U": 0.1985,
+    "C": 0.19961,
+    "K": 0.20058,
+    "E": 0.20144,
+    "Q": 0.09986,
+    "S": 0.05007,
+    "D": 0.04994
+  },
+  "all_passed": false
+}

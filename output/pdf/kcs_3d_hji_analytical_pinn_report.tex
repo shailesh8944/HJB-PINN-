@@ -1,0 +1,619 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools,bm}
+\usepackage{booktabs,longtable,array,multirow}
+\usepackage{graphicx}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage{listings}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,calc}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{microtype}
+\usepackage{float}
+\usepackage{siunitx}
+
+\definecolor{navy}{HTML}{12355B}
+\definecolor{teal}{HTML}{157A6E}
+\definecolor{lightblue}{HTML}{EAF2F8}
+\definecolor{lightgray}{HTML}{F4F6F7}
+\definecolor{darkred}{HTML}{A93226}
+\hypersetup{colorlinks=true,linkcolor=navy,citecolor=teal,urlcolor=teal,pdftitle={Three-State KCS HJI Verification: Analytical Merz Barrier and DeepReach PINN}}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{Three-State KCS HJI Verification}
+\rhead{Analytical and PINN Report}
+\cfoot{\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlist{nosep,leftmargin=6mm}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\V}{V_{\boldsymbol\theta}}
+\newcommand{\z}{\bm z}
+\newcommand{\p}{\bm p}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newenvironment{keybox}{\begin{center}\begin{minipage}{0.94\textwidth}\color{navy}\hrule\vspace{5pt}\color{black}}{\vspace{5pt}\color{navy}\hrule\end{minipage}\end{center}}
+\lstset{basicstyle=\ttfamily\small,backgroundcolor=\color{lightgray},frame=single,breaklines=true,columns=fullflexible,showstringspaces=false}
+
+\title{\vspace{-12mm}\textbf{Three-State KCS Hamilton--Jacobi--Isaacs Verification}\\[2mm]
+\large Analytical Merz Barrier, DeepReach PINN, Implementation, and Validation}
+\author{Reproducible methodology report for the HJB-PINN1 workspace}
+\date{8 October 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+This report documents the complete three-state verification experiment used to test the Hamilton--Jacobi--Isaacs (HJI) neural training pipeline before applying it to higher-dimensional ship dynamics. The physical motivation is the KRISO Container Ship (KCS) and its published first-order Nomoto manoeuvring model. The verification problem deliberately removes the yaw-rate transient and retains a constant-speed, bounded-turn-rate Dubins model, because that three-state differential game has the independent, almost-analytic Merz boundary. We derive the relative dynamics, nondimensionalization, target set, backward reachable tube, Hamiltonian, optimal bang-bang controls, and variational inequality. We then explain the Python translation of the original MATLAB analytical construction, including trajectory families, crossover equations, case selection, coordinate conversion, and target-circle closure. Finally, we describe the SIREN/DeepReach value network, label-free collocation training, exact terminal parameterization, curriculum, numerical evaluation, and the final validated errors. The analytical solution is used only for post-training evaluation; it is never supplied as a training label.
+\end{abstract}
+
+\begin{keybox}
+\textbf{Validated result.} A 100,000-step, seed-0 DeepReach run with 65,000 collocation states per step achieved mean symmetric contour error $0.019759R$, worst heading-slice mean error $0.030162R$, mean symmetric 95th-percentile error $0.052849R$, held-batch mean HJI-VI residual $9.16\times10^{-3}$, and held-batch 95th-percentile residual $2.34\times10^{-2}$.
+\end{keybox}
+
+\tableofcontents
+\newpage
+
+\section{Purpose and verification logic}
+The main ASV model contains coupled surge, sway, yaw, added mass, nonlinear damping, and two thruster inputs. If a neural HJI result disagrees with expectation in that full model, it is difficult to determine whether the cause is the dynamics, the game formulation, the loss, the sampling, or the network. The three-state KCS experiment isolates the neural HJI method by using a game whose boundary can be generated independently.
+
+The evidence chain is:
+\begin{enumerate}
+  \item choose a published and reproducible ship manoeuvring context (KCS/Nomoto);
+  \item reduce it to equal constant-speed vehicles with symmetric bounded turn rate;
+  \item nondimensionalize so both turn controls lie in $[-1,1]$;
+  \item compute the Merz boundary independently from closed-form constant-control arcs plus a two-variable nonlinear crossover solve;
+  \item train a neural value function only from the terminal condition and HJI variational inequality;
+  \item compare the neural zero contour with the independent analytical boundary on seven held-out heading slices.
+\end{enumerate}
+
+This experiment verifies the neural PDE pipeline for the normalized three-state game. It does \emph{not} prove that a first-order Nomoto model reproduces every KCS manoeuvre, and it does not validate the full ASV hydrodynamic model.
+
+\section{KCS physical motivation and the three-state reduction}
+\subsection{Published first-order Nomoto model}
+The dimensional first-order Nomoto yaw model is
+\begin{equation}
+T\dot r+r=K\delta,
+\label{eq:nomoto}
+\end{equation}
+where $r$ is yaw rate, $\delta$ is rudder angle, $K$ is the steering gain, and $T$ is the yaw-response time constant. The published KCS operating point used in the project is
+\begin{align}
+L_{pp}&=\SI{230}{m}, & U&=\SI{24}{kn}=\SI{12.3466667}{m/s},\\
+K'&=1/0.7634=1.3099293, & T'&=1.405K'=1.8404506,\\
+K&=K'\frac{U}{L_{pp}}=\SI{0.07031852}{s^{-1}}, &
+T&=T'\frac{L_{pp}}{U}=\SI{34.28485}{s}.
+\end{align}
+For $|\delta|\leq35^\circ=0.6108652$ rad, the steady yaw-rate magnitude is
+\begin{equation}
+\omega_{\max}=K\delta_{\max}=\SI{0.04295514}{rad/s}.
+\end{equation}
+At constant speed, the corresponding nominal minimum turn radius and time scale are
+\begin{equation}
+R=\frac{U}{\omega_{\max}}=\SI{287.4316}{m},\qquad
+\frac{R}{U}=\frac{1}{\omega_{\max}}=\SI{23.2801}{s}.
+\end{equation}
+The independent six-curve digitization audit in the workspace estimated $K=0.07001767$ s$^{-1}$ and $T=33.91559$ s, within $-0.43\%$ and $-1.08\%$ of the selected published pair. This supports the parameter choice while preserving the exact published values in code.
+
+\subsection{What is retained and what is removed}
+For the three-state analytical experiment, equation~\eqref{eq:nomoto} is replaced by its steady bounded-rate form
+\begin{equation}
+\dot\psi_i=\omega_i,\qquad |\omega_i|\leq\omega_{\max},
+\end{equation}
+with constant speed $U$. Thus the state of each vessel is only planar position and heading. The transient $T\dot r$ is omitted. Retaining that transient introduces one yaw-rate state for each vessel and produces the five-state relative model discussed in Section~\ref{sec:five-state}.
+
+The normalized code uses $\beta=0.5$ and horizon $\tau_f=2.5$. Under the illustrative dimensional KCS mapping above, these correspond to a capture radius $\rho=\beta R=\SI{143.716}{m}$ and physical horizon $t_f=\tau_f/\omega_{\max}=\SI{58.200}{s}$. The numerical verification itself is nondimensional; these dimensional numbers are an interpretation, not additional training inputs.
+
+\section{Absolute and relative dynamics}
+\subsection{Two equal Dubins vessels}
+Let evader and pursuer states be $(X_e,Y_e,\psi_e)$ and $(X_p,Y_p,\psi_p)$. Their kinematics are
+\begin{equation}
+\dot X_i=U\cos\psi_i,\qquad
+\dot Y_i=U\sin\psi_i,\qquad
+\dot\psi_i=\omega_i,quad i\in\{e,p\}.
+\end{equation}
+The evader tries to avoid capture and the pursuer tries to force capture.
+
+\subsection{Evader-fixed relative coordinates}
+Put the evader at the origin and rotate the inertial separation into its body frame:
+\begin{equation}
+\begin{bmatrix}x_d\\y_d\end{bmatrix}
+=R(-\psi_e)
+\begin{bmatrix}X_p-X_e\\Y_p-Y_e\end{bmatrix},
+\qquad \theta=\psi_p-\psi_e,
+\end{equation}
+where $R(\alpha)$ is the planar rotation matrix. Differentiation gives
+\begin{equation}
+\begin{aligned}
+\dot x_d&=-U+U\cos\theta+\omega_e y_d,\\
+\dot y_d&=U\sin\theta-\omega_e x_d,\\
+\dot\theta&=\omega_p-\omega_e.
+\end{aligned}
+\label{eq:dimrel}
+\end{equation}
+The $\omega_e y_d$ and $-\omega_e x_d$ terms arise because the relative frame rotates with the evader.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.95,>=Latex]
+  \draw[->,thick] (-0.5,0)--(6.6,0) node[right] {$x$ (evader forward)};
+  \draw[->,thick] (0,-2.2)--(0,2.5) node[above] {$y$};
+  \fill[teal] (0,0) circle (2.5pt) node[below left] {evader};
+  \draw[->,very thick,teal] (0,0)--(1.5,0) node[midway,below] {$U$};
+  \coordinate (P) at (4.5,1.4);
+  \fill[darkred] (P) circle (2.5pt) node[above right] {pursuer};
+  \draw[->,very thick,darkred] (P)--++(1.2,0.85) node[right] {$U$};
+  \draw[->,navy] (0,0)--(P) node[midway,above] {$[x_d,y_d]^\top$};
+  \draw[dashed] (P)--(4.5,0);
+  \draw[->] (5.2,1.4) arc[start angle=0,end angle=35,radius=0.7] node[midway,right] {$\theta$};
+  \draw[<->,gray] (0,-1.45)--(4.5,-1.45) node[midway,fill=white] {$x_d$};
+  \draw[<->,gray] (5.9,0)--(5.9,1.4) node[midway,right] {$y_d$};
+\end{tikzpicture}
+\caption{Relative coordinate convention. The evader is fixed at the origin; $(x_d,y_d)$ locates the pursuer and $\theta$ is pursuer heading minus evader heading.}
+\label{fig:coordinates}
+\end{figure}
+
+\subsection{Nondimensionalization}
+Define
+\begin{equation}
+x=\frac{x_d}{R},\quad y=\frac{y_d}{R},\quad
+\tau=\frac{U}{R}t=\omega_{\max}t,\quad
+u_e=\frac{\omega_e}{\omega_{\max}},\quad
+u_p=\frac{\omega_p}{\omega_{\max}}.
+\end{equation}
+Since $R=U/\omega_{\max}$, equation~\eqref{eq:dimrel} becomes
+\begin{equation}
+\boxed{
+\begin{aligned}
+x'&=-1+\cos\theta+\nu_e y,\\
+y'&=\sin\theta-\nu_e x,\\
+\theta'&=\nu_p-\nu_e,
+\end{aligned}}
+\qquad \nu_e,\nu_p\in[-1,1],
+\label{eq:normdyn}
+\end{equation}
+where prime denotes $d/d\tau$. The neural and analytical solvers both use equation~\eqref{eq:normdyn}.
+
+\section{Capture target and backward reachable tube}
+Capture occurs when the centre-to-centre distance is no greater than $\rho$. In normalized coordinates,
+\begin{equation}
+\mathcal T=\{\z=(x,y,\theta):\sqrt{x^2+y^2}\leq\beta\},
+\qquad \beta=\frac{\rho}{R}=0.5.
+\end{equation}
+An implicit terminal function is
+\begin{equation}
+\ell(\z)=\sqrt{x^2+y^2}-\beta,
+\label{eq:terminal}
+\end{equation}
+so $\ell\leq0$ means capture. Because the target is independent of $\theta$, it is a cylinder in $(x,y,\theta)$.
+
+For horizon $\tau_f$, the robust controlled backward reachable tube is the set of states from which the pursuer can force entry into $\mathcal T$ at some time before the horizon despite the evader:
+\begin{equation}
+\mathcal R(\tau_f)=
+\left\{\z_0:\exists\,\gamma_p\;\forall\,\nu_e(\cdot)\;\exists s\in[0,\tau_f],\;z(s)\in\mathcal T\right\},
+\end{equation}
+where $\gamma_p$ is a nonanticipative pursuer strategy. The zero sublevel set of the value function represents this tube:
+\begin{equation}
+\mathcal R(\tau)=\{\z:V(\z,\tau)\leq0\}.
+\end{equation}
+
+\section{Hamiltonian and HJI variational inequality}
+\subsection{Closed-form min--max Hamiltonian}
+Let $\p=(p_x,p_y,p_\theta)=\nabla_{\z}V$. From equation~\eqref{eq:normdyn},
+\begin{align}
+\p^\top f
+&=p_x(-1+\cos\theta)+p_y\sin\theta
++\nu_e(p_xy-p_yx-p_\theta)+\nu_p p_\theta.
+\end{align}
+Define the evader switching function
+\begin{equation}
+A(\z,\p)=p_xy-p_yx-p_\theta.
+\label{eq:switch}
+\end{equation}
+For the information pattern used here, the evader maximizes and the pursuer minimizes. Because the inputs are separable,
+\begin{align}
+H(\z,\p)
+&=\max_{\nu_e\in[-1,1]}\min_{\nu_p\in[-1,1]}\p^\top f\\
+&=\boxed{p_x(-1+\cos\theta)+p_y\sin\theta+|A|-|p_\theta|}.
+\label{eq:ham}
+\end{align}
+The optimal bang-bang controls away from switching surfaces are
+\begin{equation}
+\nu_e^*=\operatorname{sign}(A),\qquad
+\nu_p^*=-\operatorname{sign}(p_\theta).
+\label{eq:controls}
+\end{equation}
+At $A=0$ or $p_\theta=0$, a control is set-valued; these switching surfaces are also locations where the value gradient can be nonsmooth.
+
+\subsection{Positive-horizon BRT variational inequality}
+Using elapsed backward horizon $\tau\geq0$, the BRT variational inequality implemented in the DeepReach trainer is
+\begin{equation}
+\boxed{\max\bigl(V_\tau-H(\z,\nabla V),\;V-\ell(\z)\bigr)=0,}
+\qquad V(\z,0)=\ell(\z).
+\label{eq:vi}
+\end{equation}
+The obstacle branch $V-\ell$ makes the solution a tube: once a state is captured at any earlier time, it remains in the BRT. Equivalent backward-time sign conventions can be written with a minimum instead of a maximum; mixing conventions changes the game and was explicitly avoided in the implementation.
+
+\section{Almost-analytic Merz solution}
+\subsection{Why it is almost analytic}
+Merz showed that the barrier is generated by piecewise-constant optimal controls. For each fixed relative heading, the boundary consists of an active arc of the capture circle and two smooth barrier branches that meet at a nonsmooth crossover point. The constant-control trajectory segments are explicit trigonometric functions. Only the crossover requires solving two nonlinear trigonometric equations for two durations, so the construction is called almost analytic.
+
+The implementation was translated from
+\code{arch-2020-benchmark/Code/Analytic/EvaderOrigin} into
+\code{hji\_verification/evaluate.py}. It uses no spatial grid and can sample the boundary as densely as desired.
+
+\subsection{Three constant-control trajectory families}
+Let an initial relative state be $z_0=(x_0,y_0,\theta_0)$, let $s\geq0$ be segment duration, and let $\sigma\in\{-1,+1\}$. Direct integration of equation~\eqref{eq:normdyn} yields the following families used in the Python translation.
+
+\paragraph{Family 1: opposite saturated inputs.}
+The heading evolves as $\theta_s=\theta_0+2\sigma s$, and
+\begin{align}
+x(s)&=x_0\cos s+\sigma\left[1-\cos s+y_0\sin s+\cos\theta_s-\cos(\theta_0+\sigma s)\right],\\
+y(s)&=y_0\cos s+\sin s-\sigma\left[x_0\sin s+\sin\theta_s-\sin(\theta_0+\sigma s)\right].
+\end{align}
+
+\paragraph{Family 2: equal saturated inputs.}
+The relative heading is constant, $\theta_s=\theta_0$, and
+\begin{align}
+x(s)&=x_0\cos s+\sigma\left[1-\cos s+y_0\sin s-\cos\theta_0+\cos(\theta_0+\sigma s)\right],\\
+y(s)&=y_0\cos s+\sin s-\sigma\left[x_0\sin s-\sin\theta_0+\sin(\theta_0+\sigma s)\right].
+\end{align}
+
+\paragraph{Family 3: pursuer straight, evader saturated.}
+Here $\theta_s=\theta_0+\sigma s$, and
+\begin{align}
+x(s)&=x_0\cos s-s\sin\theta_s+\sigma(1-\cos s+y_0\sin s),\\
+y(s)&=y_0\cos s-s\cos\theta_s+\sin s-\sigma x_0\sin s.
+\end{align}
+These equations are composed into one- or two-stage trajectories. The end of the first stage becomes the initial state of the second stage.
+
+\subsection{Terminal parameterization}
+One active parameterization of the capture-circle terminal states used in the implementation is
+\begin{equation}
+\z_f(\psi)=\left[-\beta\sin\psi,\;-\beta\cos\psi,\;2\psi\right]^\top.
+\label{eq:terminalparam}
+\end{equation}
+Backward integration of the appropriate one- or two-stage extremal from these terminal points sweeps out the left and right barrier branches.
+
+\subsection{Crossover equations}
+For a fixed nonpositive heading $\theta$, the code considers two possible left constructions and two possible right constructions. Their crossover coordinates are
+\begin{align}
+X_L^{(1)}(t)&=1-2\cos t+\cos\theta-(\beta+2t-2\pi-\theta)\sin t,\\
+Y_L^{(1)}(t)&=2\sin t-\sin\theta-(\beta+2t-2\pi-\theta)\cos t,\\
+X_L^{(2)}(t)&=1-\cos t-\beta\sin(\pi+\theta/2)-\cos(\theta-t)+\cos\theta,\\
+Y_L^{(2)}(t)&=\sin t-\beta\cos(\pi+\theta/2)+\sin(\theta-t)-\sin\theta,\\
+X_R^{(1)}(t)&=2\cos t-1-\cos\theta+(\beta+2t+\theta)\sin t,\\
+Y_R^{(1)}(t)&=2\sin t+\sin\theta-(\beta+2t+\theta)\cos t,\\
+X_R^{(2)}(t)&=-1+\cos\theta+(\beta-\theta)\sin t,\\
+Y_R^{(2)}(t)&=-\sin\theta-(\beta-\theta)\cos t.
+\end{align}
+For a candidate case pair $(i,j)$, solve
+\begin{equation}
+\begin{bmatrix}X_L^{(i)}(t_{2+})\\Y_L^{(i)}(t_{2+})\end{bmatrix}
+-
+\begin{bmatrix}X_R^{(j)}(t_{2-})\\Y_R^{(j)}(t_{2-})\end{bmatrix}=\bm0.
+\label{eq:crossover}
+\end{equation}
+The implementation uses a double-precision nonlinear root solver, then checks the implied first-switch times
+\begin{equation}
+t_{1+}=2t_{2+}-(2\pi+\theta),\qquad
+t_{1-}=2t_{2-}+\theta.
+\end{equation}
+If a duration is negative or a first switch lies beyond its second-stage duration, the corresponding construction is changed and equation~\eqref{eq:crossover} is solved again. This case logic selects the physically realizable extremal pair.
+
+\subsection{Complete boundary assembly}
+For each heading slice, the Python algorithm performs the following steps:
+\begin{enumerate}
+  \item if $\theta>0$, solve the reflected $-\theta$ slice and reflect it back;
+  \item solve the crossover equations and determine the valid left/right case pair;
+  \item sample the free duration of each admissible one- or two-stage extremal;
+  \item concatenate the right and left barrier branches;
+  \item compute the active capture-circle arc joining their terminal endpoints;
+  \item swap the first two plotted coordinates because the MATLAB figures use cross-track/along-track order while the HJI code uses along-track/cross-track order.
+\end{enumerate}
+The sampling increment used for the reported analytical curves is $0.025$ in normalized time. Reducing it increases curve density without introducing a state-space grid.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{kcs_analytic_3d_surface.png}
+\caption{Three-dimensional view generated from the Python Merz construction. Red curves are fixed-heading analytical boundary slices; the translucent blue cylinder is the capture target $x^2+y^2\leq\beta^2$.}
+\label{fig:analytic3d}
+\end{figure}
+
+\section{Python conversion from the MATLAB benchmark}
+Table~\ref{tab:translation} maps the MATLAB roles to the Python implementation.
+\begin{longtable}{p{0.29\textwidth}p{0.29\textwidth}p{0.34\textwidth}}
+\caption{MATLAB-to-Python analytical translation.}\label{tab:translation}\\
+\toprule
+MATLAB source & Python function & Role\\
+\midrule
+\endfirsthead
+\toprule
+MATLAB source & Python function & Role\\
+\midrule
+\endhead
+\code{crossX.m}, \code{crossY.m} & \code{cross\_xy} & Closed-form crossover coordinates for four case combinations.\\
+\code{crossover.m}, \code{equality.m} & \code{crossover} & Two-equation root solve and physically valid case selection.\\
+\code{trajODE.m}, \code{optTraj.m} & \code{traj} & Closed-form propagation for the three constant-control families.\\
+\code{optTraj2.m} & \code{two\_stage} & Composition of two extremal segments at a switch time.\\
+\code{barrier.m} & \code{barrier} & Samples both branches, closes with the capture arc, reflects positive headings, and converts coordinates.\\
+\code{plotSlices.m} & \code{main} in \code{evaluate.py} & Produces fixed-heading comparisons and geometric metrics.\\
+\bottomrule
+\end{longtable}
+
+The conversion was checked through direct contour agreement with the archived MATLAB benchmark figures. The nonlinear crossover remains numerical, but every propagated segment is an explicit expression rather than a discretized ODE solve.
+
+\section{DeepReach/PINN formulation}
+\subsection{Value-network parameterization}
+The final validated model uses the paper-style DeepReach SIREN architecture. Its physical input is
+\begin{equation}
+(\tau,x,y,\theta)\in\R^4.
+\end{equation}
+The three state variables are affinely normalized using
+\begin{equation}
+(x,y,\theta)\in[-1.5,4.0]\times[-2.5,2.5]\times[-\pi,\pi].
+\end{equation}
+The network contains four sine-activated hidden layers of width 512, with angular frequency $\omega_0=30$, followed by a scalar linear output. The value is parameterized as
+\begin{equation}
+\boxed{\V(\z,\tau)=\ell(\z)+25\tau\,N_{\boldsymbol\theta}(\tau,\widehat{\z}).}
+\label{eq:exactterminal}
+\end{equation}
+Therefore
+\begin{equation}
+\V(\z,0)=\ell(\z)
+\end{equation}
+for every network weight vector. The factor 25 is a fixed output scale: it improves the numerical amplitude of the learned correction and does not modify the terminal condition or physical dynamics.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=6mm and 7mm,>=Latex,every node/.style={font=\small}]
+\node[draw,rounded corners,fill=lightblue,minimum width=24mm,minimum height=10mm] (sample) {$(\z,\tau)$ samples};
+\node[draw,rounded corners,right=of sample,minimum width=22mm,minimum height=10mm] (norm) {normalize $\z$};
+\node[draw,rounded corners,right=of norm,fill=lightgray,minimum width=26mm,minimum height=10mm] (siren) {4$\times$512 SIREN};
+\node[draw,rounded corners,right=of siren,minimum width=23mm,minimum height=10mm] (value) {$\ell+25\tau N$};
+\node[draw,rounded corners,right=of value,fill=lightblue,minimum width=27mm,minimum height=10mm] (ad) {autodiff};
+\node[draw,rounded corners,below=10mm of ad,fill=lightgray,minimum width=31mm,minimum height=10mm] (loss) {HJI-VI residual};
+\draw[->] (sample)--(norm); \draw[->] (norm)--(siren); \draw[->] (siren)--(value); \draw[->] (value)--(ad); \draw[->] (ad)--(loss);
+\draw[->] (sample.south) |- (loss.west);
+\node[below=2mm of loss,align=center,font=\footnotesize] {Adam update; no analytical\\or grid labels};
+\end{tikzpicture}
+\caption{Neural HJI training path. Automatic differentiation supplies $V_\tau$ and $\nabla V$ to the closed Hamiltonian.}
+\end{figure}
+
+\subsection{Collocation sampling and curriculum}
+At optimization step $k$ out of $K=100{,}000$, the active horizon is
+\begin{equation}
+\tau_{\max}^{(k)}=2.5\frac{k}{K}.
+\end{equation}
+Each step draws 65,000 spatial states uniformly from the reference box and samples time uniformly from $[0,\tau_{\max}^{(k)}]$. The final 1,000 samples are forced to $\tau=0$ so every batch explicitly revisits the terminal surface. This is a curriculum in time: the network first learns close to the known terminal condition, then progressively extends the solution to the full horizon.
+
+\subsection{Loss and optimization}
+Automatic differentiation gives $V_\tau$ and $\nabla V$. For each collocation point,
+\begin{equation}
+r_{\mathrm{VI}}=max\left(V_\tau-H(\z,\nabla V),\;V-\ell(\z)\right).
+\end{equation}
+The implemented batch objective is
+\begin{equation}
+\mathcal L(\boldsymbol\theta)=\sum_{i=1}^{65{,}000}\left|r_{\mathrm{VI}}^{(i)}\right|.
+\label{eq:loss}
+\end{equation}
+Adam uses learning rate $2\times10^{-5}$ and seed 0. SIREN weights use frequency-aware initialization. The complete run took 11,826.7 s (3.285 h) on the recorded GPU environment.
+
+\subsection{Why this is a PINN/DeepReach method}
+It is physics-informed because the differential-game dynamics, Hamiltonian, variational inequality, and terminal condition define the loss. It is also specifically DeepReach because it uses a sinusoidal implicit value representation, automatic derivatives, random state-time collocation, and a time curriculum. It does not interpolate grid solutions and does not regress analytical boundary points.
+
+\section{Evaluation methodology}
+\subsection{Separation between training and reference}
+The training module imports only the problem dynamics, Hamiltonian, terminal function, and network. The analytical construction exists only in \code{evaluate.py}. This prevents the reference boundary from leaking into optimization.
+
+\subsection{Heading slices}
+The final checkpoint is evaluated on a $401\times401$ planar mesh for each
+\begin{equation}
+\theta\in\{-135^\circ,-90^\circ,-45^\circ,0^\circ,45^\circ,90^\circ,135^\circ\}.
+\end{equation}
+The red neural contour is extracted from $\V(x,y,\theta,2.5)=0$. The black dashed curve is generated independently by the Merz construction.
+
+\subsection{Symmetric Chamfer metric}
+Let $A$ be sampled analytical points and $P$ sampled PINN-contour points. The reported symmetric mean distance is
+\begin{equation}
+d_{\mathrm{SC}}(A,P)=\frac12\left[
+\frac1{|A|}\sum_{a\in A}\min_{p\in P}\norm{a-p}_2+
+\frac1{|P|}\sum_{p\in P}\min_{a\in A}\norm{p-a}_2
+\right].
+\label{eq:chamfer}
+\end{equation}
+The 95th-percentile statistic is the larger of the two directed 95th percentiles. All reported geometric errors are normalized by $R$.
+
+\section{Results}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{../../hji_verification/results/validated_3state/contours.png}
+\caption{Final validated comparison at normalized horizon 2.5. Black dashed: independent Merz boundary. Red: 100,000-step DeepReach zero contour.}
+\label{fig:contours}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{Per-heading final geometric errors.}
+\begin{tabular}{rccc}
+\toprule
+$\theta$ & symmetric mean ($R$) & directed analytical$\to$PINN & symmetric p95 ($R$)\\
+\midrule
+$-135^\circ$ & 0.025496 & 0.021947 & 0.110985\\
+$ -90^\circ$ & 0.016673 & 0.013831 & 0.033387\\
+$ -45^\circ$ & 0.014450 & 0.012492 & 0.028854\\
+$   0^\circ$ & 0.010782 & 0.009239 & 0.022133\\
+$  45^\circ$ & 0.021478 & 0.019868 & 0.038216\\
+$  90^\circ$ & 0.019272 & 0.017578 & 0.030190\\
+$ 135^\circ$ & 0.030162 & 0.028932 & 0.106182\\
+\midrule
+Mean & \textbf{0.019759} & -- & \textbf{0.052849}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The worst mean slice is $135^\circ$, while the smallest mean error occurs at $0^\circ$. The larger p95 values at $\pm135^\circ$ are concentrated near sharp/nonsmooth portions and long pointed branches, where small phase displacement causes a larger nearest-neighbour distance.
+
+The final held-batch residual statistics were
+\begin{equation}
+\operatorname{mean}|r_{\mathrm{VI}}|=0.0091586,qquad
+\operatorname{p95}|r_{\mathrm{VI}}|=0.0234049.
+\end{equation}
+Under the illustrative dimensional KCS scaling $R=\SI{287.4316}{m}$, the mean contour error is about \SI{5.68}{m}, the worst-slice mean is \SI{8.67}{m}, and the mean p95 is \SI{15.19}{m}. These dimensional values inherit all assumptions of the steady constant-speed reduction.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\textwidth]{../../hji_verification/results/validated_3state/training.png}
+\caption{Training history and active-horizon curriculum for the frozen validated baseline.}
+\label{fig:training}
+\end{figure}
+
+\section{What failed before the validated configuration}
+The project also tested the current ASV-oriented architecture: three hidden SIREN layers, exact terminal form, targeted near-boundary/replay/head-on sampling, and additional obstacle and monotonicity penalties. The original mixture under-sampled the relative-heading domain. Adding 35\% full-orientation samples and completing the curriculum after 30\% of training improved two-seed errors to $0.258R$ and $0.274R$ at 25,000 steps, but this remained much worse than the paper-style DeepReach result. Extending those tuned runs did not fix the discrepancy.
+
+The decisive controlled change was to reproduce the simpler released Air3D-style setup: four 512-unit sine layers, 65,000 uniform points, 1,000 terminal points, learning rate $2\times10^{-5}$, output scale 25, and a 100,000-step time curriculum. At 2,000 steps it reached mean contour error $0.108R$; at 100,000 steps it reached $0.019759R$. This shows that the earlier mismatch was caused by the training formulation and sampling schedule rather than the analytical reference or the three-state dynamics.
+
+\section{Capturability and interpretation}
+For a fixed heading slice, points with $V\leq0$ are capturable within the horizon under the worst-case evader response. Points with $V>0$ are outside the computed BRT. The same planar point can change classification when $\theta$ changes because relative orientation alters how quickly the pursuer can close while the evader turns.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{../../hji_verification/results/validated_3state/capturability_with_headings.png}
+\caption{Capturability slices with vessel headings. The evader is aligned with the local positive $x$ axis; the pursuer heading differs by $\theta$.}
+\label{fig:heading}
+\end{figure}
+
+Increasing the time horizon cannot shrink a true backward reachable \emph{tube}: more time gives the pursuer additional opportunities to reach the capture set. Numerically, monotone set growth should be checked because an unconverged neural approximation can violate this property locally.
+
+\section{Software implementation and reproducibility}
+\subsection{Core files}
+\begin{longtable}{p{0.42\textwidth}p{0.50\textwidth}}
+\toprule
+File & Responsibility\\
+\midrule
+\endfirsthead
+\toprule File & Responsibility\\\midrule\endhead
+\path{hji_verification/kcs_problem.py} & State box, horizon, $\beta$, terminal function, Hamiltonian, and VI residual.\\
+\path{hji_verification/model.py} & SIREN layers, exact-terminal value forms, weight initialization, and automatic derivatives.\\
+\path{hji_verification/train_deepreach.py} & Uniform collocation, terminal points, horizon curriculum, VI loss, Adam, and checkpoints.\\
+\path{hji_verification/evaluate.py} & Python Merz construction, checkpoint evaluation, contour extraction, plots, and Chamfer metrics.\\
+\path{arch-2020-benchmark/Code/Analytic/EvaderOrigin} & Original MATLAB analytical benchmark translated into Python.\\
+\path{hji_verification/results/validated_3state} & Frozen checkpoint, metrics, manifest, figures, validation status, and SHA-256 checksums.\\
+\bottomrule
+\end{longtable}
+
+\subsection{Reproduction commands}
+From \code{/mnt/newvolume/HJB-PINN1/hji\_verification}:
+\begin{lstlisting}
+../.kcs-verification-venv/bin/python train_deepreach.py \
+  --out results/deepreach_reference --device cuda \
+  --steps 100000 --points 65000 --source-points 1000 \
+  --lr 2e-5 --seed 0 --checkpoint-every 10000
+
+../.kcs-verification-venv/bin/python evaluate.py \
+  results/deepreach_reference/seed0_step100000.pt \
+  --out results/deepreach_reference/final_comparison --n 401
+\end{lstlisting}
+The frozen baseline is in \code{results/validated\_3state}. Its checksums prevent accidental overwriting or silent checkpoint substitution.
+
+\subsection{Pseudocode}
+\begin{lstlisting}
+initialize SIREN value network V_theta = ell(z) + 25*tau*N_theta
+for step = 1,...,100000:
+    active_horizon = 2.5*step/100000
+    sample 65000 states uniformly
+    sample tau uniformly in [0, active_horizon]
+    force the final 1000 tau values to zero
+    compute V, V_tau, grad(V) by automatic differentiation
+    H = V_x*(-1+cos(theta)) + V_y*sin(theta)
+        + abs(V_x*y - V_y*x - V_theta_state)
+        - abs(V_theta_state)
+    residual = max(V_tau-H, V-ell)
+    update weights with Adam on sum(abs(residual))
+extract V=0 contours only after training
+compare contours with independently generated Merz boundary
+\end{lstlisting}
+
+\section{Assumptions, limitations, and claims that are justified}
+\subsection{Assumptions}
+\begin{itemize}
+  \item Both vessels have equal constant speed and equal symmetric turn-rate limits.
+  \item The yaw-rate command is instantaneous in the three-state game.
+  \item Wind, current, sway, surge variation, actuator saturation dynamics, and COLREG rules are absent.
+  \item Capture depends only on centre distance, with normalized radius $\beta=0.5$.
+  \item The rectangular evaluation box is sufficiently large that the plotted boundary is not clipped.
+  \item Neural results are approximate and do not automatically carry a formal error certificate.
+\end{itemize}
+
+\subsection{Supported conclusion}
+The experiment supports the statement: \emph{for the normalized three-state equal-vessel KCS-motivated Dubins collision game, the implemented DeepReach training pipeline reproduces the independent Merz boundary to a mean geometric error of $0.019759R$ on the seven reported heading slices.}
+
+\subsection{Unsupported conclusions}
+The experiment alone does not establish that the full KCS follows three-state Dubins dynamics, that the full ASV hydrodynamic HJI is correct, that the neural BRT is formally conservative, or that a real collision threshold equals $0.5R$. Those require separate model validation, error bounds, and physical trials.
+
+\section{Transition to the five-state Nomoto game}
+\label{sec:five-state}
+Retaining the first-order yaw transients introduces normalized yaw-rate states
+\begin{equation}
+q_e=\frac{r_e}{\omega_{\max}},\qquad q_p=\frac{r_p}{\omega_{\max}},
+\end{equation}
+and normalized rudder commands $u_e,u_p\in[-1,1]$. With $\bar T=T\omega_{\max}=1.4727106$, the five-state dynamics are
+\begin{equation}
+\begin{aligned}
+x'&=-1+\cos\theta+q_e y,\\
+y'&=\sin\theta-q_e x,\\
+\theta'&=q_p-q_e,\\
+q_e'&=\frac{u_e-q_e}{\bar T},\\
+q_p'&=\frac{u_p-q_p}{\bar T}.
+\end{aligned}
+\end{equation}
+The three-state benchmark corresponds to the limiting assumption that yaw rate immediately reaches the commanded bound. The five-state game is more faithful to rudder response, but the complete Merz boundary no longer applies directly. It therefore needs semi-analytic characteristics, held-out PDE tests, gradient/control checks, and closed-loop rollouts rather than claiming a full analytical solution.
+
+\section{Summary}
+The verification succeeded because every component was made independently checkable:
+\begin{itemize}
+  \item the KCS/Nomoto operating point supplies a documented physical scale;
+  \item relative coordinates reduce two planar vehicles from six states to three;
+  \item nondimensionalization produces a universal equal-Dubins-car game;
+  \item the Hamiltonian is obtained exactly by optimizing two affine controls;
+  \item the Merz boundary is generated without a state-space grid;
+  \item the neural value satisfies the terminal condition exactly by construction;
+  \item training uses only HJI physics and terminal samples;
+  \item post-training boundary metrics quantify agreement over seven orientations;
+  \item frozen artifacts and checksums preserve the validated baseline.
+\end{itemize}
+This three-state result is the correct baseline from which to test the five-state Nomoto model and, later, the full ASV game.
+
+\begin{thebibliography}{99}
+\bibitem{merz1972} A. W. Merz, ``The game of two identical cars,'' \emph{Journal of Optimization Theory and Applications}, vol. 9, no. 5, pp. 324--343, 1972.
+\bibitem{mitchell2001} I. M. Mitchell, ``Games of two identical vehicles,'' Stanford University, SUDAAR 740, 2001.
+\bibitem{mitchell2020} I. M. Mitchell, ``A robust controlled backward reach tube with (almost) analytic solution for two Dubins cars,'' \emph{EPiC Series in Computing}, vol. 74, pp. 242--258, 2020.
+\bibitem{mitchell2005} I. M. Mitchell, A. M. Bayen, and C. J. Tomlin, ``A time-dependent Hamilton--Jacobi formulation of reachable sets for continuous dynamic games,'' \emph{IEEE Transactions on Automatic Control}, vol. 50, no. 7, pp. 947--957, 2005.
+\bibitem{deepreach} S. Bansal and C. J. Tomlin, ``DeepReach: A deep learning approach to high-dimensional reachability,'' \emph{IEEE International Conference on Robotics and Automation}, 2021, doi: 10.1109/ICRA48506.2021.9561949.
+\bibitem{siren} V. Sitzmann, J. Martel, A. Bergman, D. Lindell, and G. Wetzstein, ``Implicit neural representations with periodic activation functions,'' \emph{NeurIPS}, 2020.
+\bibitem{lotovskyi2026} E. Lotovskyi, B. M. Guerreiro Ramos, M. A. Ferreira Reis, and A. P. Teixeira, ``Evaluation of the first-order Nomoto model application for collision risk assessment in head-on encounter,'' in \emph{Innovations in Maritime Technology and Engineering}, pp. 146--154, 2026, doi: 10.1201/9781003795490-16.
+\bibitem{yun2021} Y. Yun, J. Choi, and D. Kim, KCS $\pm35^\circ$ manoeuvring traces used by the project identification audit, \emph{Journal of the Society of Naval Architects of Korea}, vol. 58, no. 6, 2021, doi: 10.3744/SNAK.2021.58.6.415.
+\bibitem{dubins1957} L. E. Dubins, ``On curves of minimal length with a constraint on average curvature, and with prescribed initial and terminal positions and tangents,'' \emph{American Journal of Mathematics}, vol. 79, no. 3, pp. 497--516, 1957.
+\end{thebibliography}
+
+\appendix
+\section{Code-to-equation audit}
+\begin{longtable}{p{0.30\textwidth}p{0.62\textwidth}}
+\toprule Code expression & Mathematical meaning\\\midrule\endfirsthead
+\toprule Code expression & Mathematical meaning\\\midrule\endhead
+\code{norm(z[:,:2])-BETA} & $\ell(\z)=\sqrt{x^2+y^2}-\beta$.\\
+{\footnotesize\code{qx*(-1+cos(th))+qy*sin(th)}} & Uncontrolled drift contribution to $H$.\\
+\code{qx*y-qy*x-qth} & Evader switching function $A$.\\
+\code{abs(switching)-abs(qth)} & $\max_{\nu_e}\nu_eA+\min_{\nu_p}\nu_pp_\theta$.\\
+\code{max(Vtau-H,V-ell)} & Positive-horizon BRT variational inequality residual.\\
+\code{ell+25*tau*raw} & Exact terminal value parameterization.\\
+\code{autograd.grad} & Computes $V_\tau$ and $\nabla_{\z}V$ for the PDE residual.\\
+\bottomrule
+\end{longtable}
+
+\section{Final artifact inventory}
+The frozen baseline contains the 100,000-step checkpoint, training manifest, validation JSON, seven-slice metrics, contour comparison, training graph, heading interpretation guide, and SHA-256 checksum file. The report values were read from these frozen artifacts rather than inferred from plot appearance.
+
+\end{document}

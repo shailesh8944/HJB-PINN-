@@ -1,0 +1,10 @@
+{
+  "counts": {
+    "all": 13824,
+    "range_le_2p5": 6196,
+    "near_headon": 51,
+    "both_surge_above_0p65": 1,
+    "both_yaw_rate_above_0p15": 1
+  },
+  "note": "Descriptive post-test coverage check, not proof of causal mechanism. Counts include all label horizons and repeated refreshes."
+}

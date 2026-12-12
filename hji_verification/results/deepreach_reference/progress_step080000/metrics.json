@@ -1,0 +1,51 @@
+[
+  {
+    "theta_deg": -135.0,
+    "symmetric_chamfer": 0.032979931585476,
+    "analytical_to_pinn_mean": 0.02312515913284448,
+    "pinn_to_analytical_mean": 0.04283470403810752,
+    "symmetric_p95": 0.2322945075283949
+  },
+  {
+    "theta_deg": -90.0,
+    "symmetric_chamfer": 0.013224793176369598,
+    "analytical_to_pinn_mean": 0.010740966327481886,
+    "pinn_to_analytical_mean": 0.01570862002525731,
+    "symmetric_p95": 0.026092436113914527
+  },
+  {
+    "theta_deg": -45.0,
+    "symmetric_chamfer": 0.010842051602126323,
+    "analytical_to_pinn_mean": 0.008882743646731762,
+    "pinn_to_analytical_mean": 0.012801359557520885,
+    "symmetric_p95": 0.0214118281443448
+  },
+  {
+    "theta_deg": 0.0,
+    "symmetric_chamfer": 0.009744324894448564,
+    "analytical_to_pinn_mean": 0.0076388721708361305,
+    "pinn_to_analytical_mean": 0.011849777618060997,
+    "symmetric_p95": 0.02821994960354943
+  },
+  {
+    "theta_deg": 45.0,
+    "symmetric_chamfer": 0.011394014511875494,
+    "analytical_to_pinn_mean": 0.008800663641069562,
+    "pinn_to_analytical_mean": 0.013987365382681428,
+    "symmetric_p95": 0.024286682564753678
+  },
+  {
+    "theta_deg": 90.0,
+    "symmetric_chamfer": 0.019678166195007424,
+    "analytical_to_pinn_mean": 0.017664519112933867,
+    "pinn_to_analytical_mean": 0.02169181327708098,
+    "symmetric_p95": 0.03321446698916619
+  },
+  {
+    "theta_deg": 135.0,
+    "symmetric_chamfer": 0.04529765542204092,
+    "analytical_to_pinn_mean": 0.023630725210572003,
+    "pinn_to_analytical_mean": 0.06696458563350985,
+    "symmetric_p95": 0.38622616509963636
+  }
+]

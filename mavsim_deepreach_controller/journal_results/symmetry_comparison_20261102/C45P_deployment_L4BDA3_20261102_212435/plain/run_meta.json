@@ -1,0 +1,18 @@
+{
+  "model": "model_retrain_seed1.npz",
+  "checkpoint": "experiments/step34_symmetry_full_retrain_20261101/full_lr_schedule_v2/seed1_exact_boundary/joint_60000.pt",
+  "checkpoint_sha256": "39c05568c641ad4ee089f45245cae8666e5b24f1434b19dda878cd6ca3f3c07d",
+  "checkpoint_status": "completed_not_accepted (uniform HJI-VI L1 0.06384 vs 0.05 gate; rollout IoU 0.281)",
+  "symmetrise": 0,
+  "pursuit_guard": 0,
+  "controller_code": "L4BDA3",
+  "scenario_detected_from_log": {
+    "pursuer": [0.0, 0.0, 0.0],
+    "evader": [4.0, 0.0, 45.0],
+    "separation_m": 4.0,
+    "id": "C45P (bearing 0 deg, relative heading +45 deg, 4 m)"
+  },
+  "plant": "NOT RECORDED IN THE CONTROLLER LOG. The loaded config was not one of mavsim_configs/ (none uses a 45 deg heading), so it is the session's own sookshma_multi lineage: presumably Y_u_av=5.81447, N_u_ar=-0.209728 live with coriolis_flag=true, i.e. the asymmetric deployment plant. Unverified.",
+  "effective_control_rate_hz": 1.7,
+  "note": "17 policy samples over 10 s despite --rate 10."
+}

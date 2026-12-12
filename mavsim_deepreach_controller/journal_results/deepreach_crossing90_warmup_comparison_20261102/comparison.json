@@ -1,0 +1,26 @@
+[
+  {
+    "run": "warmup3_FS33JC",
+    "warmup_s": 3,
+    "initial_separation_m": 4.0,
+    "cycle1_final_m": 2.2702692736810075,
+    "minimum_m": 2.2678135828146533,
+    "minimum_time_s": 10.199999999999978,
+    "final_m": 2.51706456508868,
+    "captured": false,
+    "domain_exits": 0,
+    "guard_samples": 0
+  },
+  {
+    "run": "warmup1_FL6Q4N",
+    "warmup_s": 1,
+    "initial_separation_m": 4.0,
+    "cycle1_final_m": 2.284296965517412,
+    "minimum_m": 1.0852323197518654,
+    "minimum_time_s": 19.500000000000053,
+    "final_m": 1.087567900095849,
+    "captured": false,
+    "domain_exits": 0,
+    "guard_samples": 0
+  }
+]

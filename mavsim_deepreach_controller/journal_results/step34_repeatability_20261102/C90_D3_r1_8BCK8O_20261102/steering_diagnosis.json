@@ -1,0 +1,10 @@
+{
+  "initial_heading_error_deg": 0.0,
+  "final_heading_error_deg": 59.96093601883413,
+  "pursuer_yaw_change_deg": -12.105427409930469,
+  "line_of_sight_change_deg": 47.85550860890366,
+  "initial_applied_yaw_moment_Nm": -0.7132727516560565,
+  "yaw_toward_los_fraction": 0.043478260869565216,
+  "yaw_away_from_los_fraction": 0.8260869565217391,
+  "interpretation": "raw learned policy turns away from the moving line of sight despite initial range closure"
+}

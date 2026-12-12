@@ -1,0 +1,32 @@
+{
+  "178_182": {
+    "n_common_times": 29,
+    "mean_abs_sep_gap_m": 0.056417455397242564,
+    "max_abs_sep_gap_m": 0.12311233922625142,
+    "mean_abs_x_gap_m": 0.055704806033265976,
+    "mean_abs_y_mirror_gap_m": 0.013845361292882124,
+    "mean_abs_p_yaw_torque_mirror_gap_Nm": 0.11721406082734419,
+    "mean_abs_e_yaw_torque_mirror_gap_Nm": 0.08361885081688761,
+    "max_abs_p_yaw_torque_mirror_gap_Nm": 0.7444388637737352,
+    "max_abs_e_yaw_torque_mirror_gap_Nm": 0.31573172639064895,
+    "callback_hz": [
+      3.209321790068578,
+      3.256744632872616
+    ]
+  },
+  "161_199": {
+    "n_common_times": 29,
+    "mean_abs_sep_gap_m": 0.023440459626926747,
+    "max_abs_sep_gap_m": 0.06546763456955151,
+    "mean_abs_x_gap_m": 0.022476562010017086,
+    "mean_abs_y_mirror_gap_m": 0.01598383177797621,
+    "mean_abs_p_yaw_torque_mirror_gap_Nm": 0.0499300473068463,
+    "mean_abs_e_yaw_torque_mirror_gap_Nm": 0.040977069698907354,
+    "max_abs_p_yaw_torque_mirror_gap_Nm": 0.1557149564069038,
+    "max_abs_e_yaw_torque_mirror_gap_Nm": 0.1783847668822791,
+    "callback_hz": [
+      3.3276739268413498,
+      2.7210527979027113
+    ]
+  }
+}

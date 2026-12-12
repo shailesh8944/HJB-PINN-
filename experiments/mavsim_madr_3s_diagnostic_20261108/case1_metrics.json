@@ -1,0 +1,27 @@
+{
+  "geometry": "5m 180deg",
+  "rows": 49,
+  "completed": true,
+  "initial_m": 5.0,
+  "minimum_m": 0.04302116849201876,
+  "first_sampled_capture_s": 10.299999999999967,
+  "final_active_m": 2.426993291399419,
+  "p_displacement_m": 4.50449861296447,
+  "e_displacement_m": 2.9300747732253307,
+  "p_yaw_deg": -40.072904863446745,
+  "e_yaw_deg": -11.181325366777001,
+  "domain_exit_samples": 0,
+  "callback_hz": 3.3188988540371205,
+  "median_policy_ms": 75.34351700451225,
+  "query_s": [
+    3.0
+  ],
+  "assist_flags": {
+    "pursuit_guard_active": 0,
+    "pursuer_yaw_strength_active": 0,
+    "branch_selector_active": 0,
+    "evader_branch_selector_active": 0,
+    "evader_yaw_hold_active": 0,
+    "danger_yaw_assist_active": 0
+  }
+}

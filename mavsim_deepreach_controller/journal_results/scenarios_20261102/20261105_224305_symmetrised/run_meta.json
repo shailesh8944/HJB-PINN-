@@ -1,0 +1,42 @@
+{
+  "label": "minmax_schmitt_different_condition_X4Y1IW",
+  "mode": "symmetrised",
+  "symmetrise": 1,
+  "controller_code": "X4Y1IW",
+  "model": "./model_ens_r1b_s0.npz,./model_ens_r1b_s1.npz,./model_ens_r1b_s2.npz,./model_ens_r1d_s0.npz,./model_ens_r1d_s1.npz,./model_ens_r1d_s2.npz",
+  "source_log": "/mnt/newvolume/HJB-PINN1/mavsim_deepreach_controller/logs/controller_1793898742.csv",
+  "scenario_id": "d4.0_b+0_h-145",
+  "scenario": {
+    "separation_m": 4.0,
+    "bearing_deg": 0.0,
+    "relative_heading_deg": -145.0,
+    "pursuer": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "evader": [
+      4.0,
+      2.2561641118431205e-30,
+      214.99999999999997
+    ]
+  },
+  "policy_samples": 19,
+  "effective_rate_hz": 1.319,
+  "initial_separation_m": 4.0,
+  "min_separation_m": 4.0,
+  "final_separation_m": 4.0,
+  "captured": false,
+  "initial_value": 0.9129943071644004,
+  "final_value": 2.928592060159297,
+  "value_vs_actual_margin_error_m": -2.087,
+  "toward_los_fraction": null,
+  "toward_los_samples": 0,
+  "yaw_sign_switches": 2,
+  "sum_raw_tau_r_Nm": 11.7949,
+  "mean_raw_tau_r_Nm": 0.6208,
+  "near_saturated_yaw_samples": 0,
+  "yaw_authority_Nm": 2.6503,
+  "domain_exit_samples": 0,
+  "plant": "NOT recorded in the controller log; confirm which .mavsim config was loaded"
+}

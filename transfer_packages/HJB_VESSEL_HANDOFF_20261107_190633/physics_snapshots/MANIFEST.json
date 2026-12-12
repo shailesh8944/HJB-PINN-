@@ -1,0 +1,41 @@
+{
+  "purpose": "Recorded training-physics lineages, so an audit can import the dynamics a checkpoint was actually fitted to instead of whatever currently sits in 'Deep reachability'.",
+  "created_utc": "2026-11-02",
+  "derived_from": "experiments/step34_symmetry_full_retrain_20261101/source_snapshot",
+  "lineages": {
+    "nocoriolis_symmetric": {
+      "description": "M nu_dot = -D(nu), no Coriolis; both parity-breaking damping regressors zeroed. Port/starboard reflection symmetric.",
+      "Dy_u_absv": 0.0,
+      "Dn_u_absr": 0.0,
+      "coriolis": false,
+      "used_by": "experiments/step34_symmetry_full_retrain_20261101 (seed0, seed1)"
+    },
+    "nocoriolis_parity_live": {
+      "description": "M nu_dot = -D(nu), no Coriolis; both parity-breaking damping regressors at their identified values. NOT reflection symmetric.",
+      "Dy_u_absv": 5.81447,
+      "Dn_u_absr": -0.209728,
+      "coriolis": false,
+      "used_by": "Deep reachability/output/nocoriolis_recheck/** (step34 lineage)"
+    },
+    "frozen_nocoriolis_symmetric": {
+      "description": "FROZEN PLANT (2026-11-03 joint decision). theta_anneal damping; both parity-breaking regressors zeroed; M23 = M32 = 0.7620 (reciprocity enforced, was 0.7626/0.7614); NO Coriolis term. M nu_dot = tau - D(nu).",
+      "Dy_u_absv": 0.0,
+      "Dn_u_absr": 0.0,
+      "coriolis": false,
+      "M23": 0.762,
+      "M32": 0.762,
+      "joint_hash_sha256": "a868286c610735f8fac7fba7b3fe2b63f34867940bac8a949a0e3f0130c12c02",
+      "decision": "COLLABORATION/DECISIONS.md, 2026-11-03 Coriolis convention: NONE",
+      "rationale": "PROBLEM_STATEMENT.md:31-41 - theta_anneal was identified as the TOTAL velocity-dependent reaction, so a separate C(nu)nu would double-count the vr/ur/uv coupling already in D(nu)nu. Validated in experiments/full9d_dynamics_foundation_20261103/candidate_plant_stability.json: 0/15 unstable equilibria (the Coriolis-enabled model had an unstable equilibrium at tau_r=-0.205940 with eigenvalues 0.070445+/-0.517277i), exact port/starboard mirror symmetry, and 0/19217 non-dissipative states inside the operational envelope.",
+      "used_by": "all training and audits from 2026-11-03"
+    },
+    "legacy_deployment_rigidbody_coriolis": {
+      "description": "Archived snapshot of 'Deep reachability/*.py' as it stood before the 2026-11-03 fix: parity regressors live AND rigid-body Coriolis (+m*v*r, -m*u*r). Matched neither PROBLEM_STATEMENT nor vessel_config. Preserved so pre-2026-11-03 audit results stay reproducible.",
+      "Dy_u_absv": 5.81447,
+      "Dn_u_absr": -0.209728,
+      "coriolis": true,
+      "used_by": "audits run before 2026-11-03; physics_source lineage 'deployment'"
+    }
+  },
+  "note": "The frozen plant is 'frozen_nocoriolis_symmetric'. 'deployment' now resolves to 'legacy_deployment_rigidbody_coriolis', the archived pre-fix state of the shared modules, NOT to the live directory."
+}

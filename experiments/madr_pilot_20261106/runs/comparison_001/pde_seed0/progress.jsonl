@@ -1,0 +1,10 @@
+{"variant": "pde", "seed": 0, "stage": 0, "update": 100, "horizon": 0.5, "pde": 0.19505295157432556, "data": 0.0, "gradient_norm": 0.4655148386955261, "elapsed": 1.2996515140403062}
+{"variant": "pde", "seed": 0, "stage": 0, "update": 200, "horizon": 0.5, "pde": 0.1103803813457489, "data": 0.0, "gradient_norm": 1.0673950910568237, "elapsed": 1.8096966750454158}
+{"variant": "pde", "seed": 0, "stage": 0, "update": 300, "horizon": 0.5, "pde": 0.08701199293136597, "data": 0.0, "gradient_norm": 1.5114498138427734, "elapsed": 2.3204398839734495}
+{"variant": "pde", "seed": 0, "stage": 0, "update": 400, "horizon": 0.5, "pde": 0.0817788615822792, "data": 0.0, "gradient_norm": 2.6682324409484863, "elapsed": 2.829372972017154}
+{"variant": "pde", "seed": 0, "stage": 0, "update": 500, "horizon": 0.5, "pde": 0.08769464492797852, "data": 0.0, "gradient_norm": 2.7577950954437256, "elapsed": 3.340007856953889}
+{"variant": "pde", "seed": 0, "stage": 0, "update": 600, "horizon": 0.5, "pde": 0.07690258324146271, "data": 0.0, "gradient_norm": 2.6187970638275146, "elapsed": 3.846167366951704}
+{"variant": "pde", "seed": 0, "stage": 0, "update": 700, "horizon": 0.5, "pde": 0.0690029114484787, "data": 0.0, "gradient_norm": 2.41536283493042, "elapsed": 4.3497697410639375}
+{"variant": "pde", "seed": 0, "stage": 0, "update": 800, "horizon": 0.5, "pde": 0.05491351708769798, "data": 0.0, "gradient_norm": 3.1042070388793945, "elapsed": 4.851211547967978}
+{"variant": "pde", "seed": 0, "stage": 0, "update": 900, "horizon": 0.5, "pde": 0.05948076769709587, "data": 0.0, "gradient_norm": 2.568037271499634, "elapsed": 5.355876047047786}
+{"variant": "pde", "seed": 0, "stage": 0, "update": 1000, "horizon": 0.5, "pde": 0.05519373342394829, "data": 0.0, "gradient_norm": 2.8704535961151123, "elapsed": 5.86249832296744}

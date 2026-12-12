@@ -117,9 +117,9 @@ class HJBTorch:
         tau_u = torch.clamp(self.K_u * (self.V_e_max - u_e), min=0.0)
         tau_r = self.K_psi * e_psi - self.K_r * r_e
         d = self.arm
-        Fs = torch.clamp(tau_u / 2.0 + tau_r / (2.0 * d), self.Fmin, self.Fmax)
-        Fp = torch.clamp(tau_u / 2.0 - tau_r / (2.0 * d), self.Fmin, self.Fmax)
-        return Fp + Fs, d * (Fs - Fp)
+        Fp = torch.clamp(tau_u / 2.0 + tau_r / (2.0 * d), self.Fmin, self.Fmax)
+        Fs = torch.clamp(tau_u / 2.0 - tau_r / (2.0 * d), self.Fmin, self.Fmax)
+        return Fp + Fs, d * (Fp - Fs)
 
     # -----------------------------------------------------------------------
     def drift(self, zeta):

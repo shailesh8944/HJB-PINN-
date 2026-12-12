@@ -1,0 +1,371 @@
+{
+  "qualification": "restricted finite open-loop game diagnostic; cannot settle feedback optimality or a true-value cusp",
+  "strategy_codes": {
+    "0": "maximum surge, zero yaw",
+    "1": "centre surge, positive maximum yaw",
+    "2": "centre surge, negative maximum yaw"
+  },
+  "strategies_per_player": 27,
+  "reports": [
+    {
+      "speed": 0.0,
+      "heading_deg": 180.0,
+      "horizon": 0.5,
+      "restricted_lower": 2.7585208818870384,
+      "restricted_upper": 2.7585208818870384,
+      "pursuer_straight_penalty": 0.0,
+      "evader_straight_penalty": 0.06955703297724769,
+      "dt_error_max": 0.007125243621023625,
+      "pursuer_best_sequence": [
+        0,
+        0,
+        0
+      ],
+      "evader_best_sequence": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "speed": 0.0,
+      "heading_deg": 180.0,
+      "horizon": 1.0,
+      "restricted_lower": 2.141149454336845,
+      "restricted_upper": 2.141149454336845,
+      "pursuer_straight_penalty": 0.0,
+      "evader_straight_penalty": 0.26634077058037997,
+      "dt_error_max": 0.008172795825839074,
+      "pursuer_best_sequence": [
+        0,
+        0,
+        0
+      ],
+      "evader_best_sequence": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "speed": 0.0,
+      "heading_deg": 180.0,
+      "horizon": 1.5,
+      "restricted_lower": 1.382002878930384,
+      "restricted_upper": 1.382002878930384,
+      "pursuer_straight_penalty": 0.0,
+      "evader_straight_penalty": 0.537640668602203,
+      "dt_error_max": 9.00494443012434e-07,
+      "pursuer_best_sequence": [
+        0,
+        0,
+        0
+      ],
+      "evader_best_sequence": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "speed": 0.0,
+      "heading_deg": 179.0,
+      "horizon": 0.5,
+      "restricted_lower": 2.758674597945466,
+      "restricted_upper": 2.758674597945466,
+      "pursuer_straight_penalty": 0.0,
+      "evader_straight_penalty": 0.0696860644092232,
+      "dt_error_max": 0.007129952576705012,
+      "pursuer_best_sequence": [
+        0,
+        0,
+        0
+      ],
+      "evader_best_sequence": [
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "speed": 0.0,
+      "heading_deg": 179.0,
+      "horizon": 1.0,
+      "restricted_lower": 2.1431904913143933,
+      "restricted_upper": 2.1431904913143933,
+      "pursuer_straight_penalty": 0.0,
+      "evader_straight_penalty": 0.26827935471224507,
+      "dt_error_max": 0.008215365100931571,
+      "pursuer_best_sequence": [
+        0,
+        0,
+        0
+      ],
+      "evader_best_sequence": [
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "speed": 0.0,
+      "heading_deg": 179.0,
+      "horizon": 1.5,
+      "restricted_lower": 1.3907629086099487,
+      "restricted_upper": 1.3907629086099487,
+      "pursuer_straight_penalty": 0.0,
+      "evader_straight_penalty": 0.5461406285543917,
+      "dt_error_max": 9.055672518520907e-07,
+      "pursuer_best_sequence": [
+        0,
+        0,
+        0
+      ],
+      "evader_best_sequence": [
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "speed": 0.0,
+      "heading_deg": 181.0,
+      "horizon": 0.5,
+      "restricted_lower": 2.758674597945466,
+      "restricted_upper": 2.758674597945466,
+      "pursuer_straight_penalty": 0.0,
+      "evader_straight_penalty": 0.0696860644092232,
+      "dt_error_max": 0.007129952576705012,
+      "pursuer_best_sequence": [
+        0,
+        0,
+        0
+      ],
+      "evader_best_sequence": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "speed": 0.0,
+      "heading_deg": 181.0,
+      "horizon": 1.0,
+      "restricted_lower": 2.1431904913143933,
+      "restricted_upper": 2.1431904913143933,
+      "pursuer_straight_penalty": 0.0,
+      "evader_straight_penalty": 0.26827935471224507,
+      "dt_error_max": 0.008215365100931571,
+      "pursuer_best_sequence": [
+        0,
+        0,
+        0
+      ],
+      "evader_best_sequence": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "speed": 0.0,
+      "heading_deg": 181.0,
+      "horizon": 1.5,
+      "restricted_lower": 1.3907629086099487,
+      "restricted_upper": 1.3907629086099487,
+      "pursuer_straight_penalty": 0.0,
+      "evader_straight_penalty": 0.5461406285543917,
+      "dt_error_max": 9.055672518520907e-07,
+      "pursuer_best_sequence": [
+        0,
+        0,
+        0
+      ],
+      "evader_best_sequence": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "speed": 0.8,
+      "heading_deg": 180.0,
+      "horizon": 0.5,
+      "restricted_lower": 2.10712129905891,
+      "restricted_upper": 2.10712129905891,
+      "pursuer_straight_penalty": 0.0,
+      "evader_straight_penalty": 0.04922611725807924,
+      "dt_error_max": 0.004762824797223786,
+      "pursuer_best_sequence": [
+        0,
+        0,
+        0
+      ],
+      "evader_best_sequence": [
+        1,
+        2,
+        2
+      ]
+    },
+    {
+      "speed": 0.8,
+      "heading_deg": 180.0,
+      "horizon": 1.0,
+      "restricted_lower": 1.1384611411928995,
+      "restricted_upper": 1.1384611411928995,
+      "pursuer_straight_penalty": 0.0,
+      "evader_straight_penalty": 0.1377328785166103,
+      "dt_error_max": 0.00540354236158036,
+      "pursuer_best_sequence": [
+        0,
+        0,
+        0
+      ],
+      "evader_best_sequence": [
+        1,
+        1,
+        2
+      ]
+    },
+    {
+      "speed": 0.8,
+      "heading_deg": 180.0,
+      "horizon": 1.5,
+      "restricted_lower": 0.3027611958108798,
+      "restricted_upper": 0.3027611958108798,
+      "pursuer_straight_penalty": 0.0,
+      "evader_straight_penalty": 0.3764284188926823,
+      "dt_error_max": 2.2037837226207557e-06,
+      "pursuer_best_sequence": [
+        0,
+        0,
+        0
+      ],
+      "evader_best_sequence": [
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "speed": 0.8,
+      "heading_deg": 179.0,
+      "horizon": 0.5,
+      "restricted_lower": 2.1074899063510704,
+      "restricted_upper": 2.1074899063510704,
+      "pursuer_straight_penalty": 0.0,
+      "evader_straight_penalty": 0.04951193039508173,
+      "dt_error_max": 0.004784886770859753,
+      "pursuer_best_sequence": [
+        0,
+        0,
+        0
+      ],
+      "evader_best_sequence": [
+        2,
+        1,
+        2
+      ]
+    },
+    {
+      "speed": 0.8,
+      "heading_deg": 179.0,
+      "horizon": 1.0,
+      "restricted_lower": 1.1434516635237246,
+      "restricted_upper": 1.1434516635237246,
+      "pursuer_straight_penalty": 0.0,
+      "evader_straight_penalty": 0.14249509521518622,
+      "dt_error_max": 0.005526178237556412,
+      "pursuer_best_sequence": [
+        0,
+        0,
+        0
+      ],
+      "evader_best_sequence": [
+        2,
+        2,
+        1
+      ]
+    },
+    {
+      "speed": 0.8,
+      "heading_deg": 179.0,
+      "horizon": 1.5,
+      "restricted_lower": 0.32075993409011705,
+      "restricted_upper": 0.32075993409011705,
+      "pursuer_straight_penalty": 0.0,
+      "evader_straight_penalty": 0.39380496942008203,
+      "dt_error_max": 2.2108337445203574e-06,
+      "pursuer_best_sequence": [
+        0,
+        0,
+        0
+      ],
+      "evader_best_sequence": [
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "speed": 0.8,
+      "heading_deg": 181.0,
+      "horizon": 0.5,
+      "restricted_lower": 2.1074899063510704,
+      "restricted_upper": 2.1074899063510704,
+      "pursuer_straight_penalty": 0.0,
+      "evader_straight_penalty": 0.04951193039508173,
+      "dt_error_max": 0.004784886770859753,
+      "pursuer_best_sequence": [
+        0,
+        0,
+        0
+      ],
+      "evader_best_sequence": [
+        1,
+        2,
+        1
+      ]
+    },
+    {
+      "speed": 0.8,
+      "heading_deg": 181.0,
+      "horizon": 1.0,
+      "restricted_lower": 1.1434516635237246,
+      "restricted_upper": 1.1434516635237246,
+      "pursuer_straight_penalty": 0.0,
+      "evader_straight_penalty": 0.14249509521518622,
+      "dt_error_max": 0.005526178237556412,
+      "pursuer_best_sequence": [
+        0,
+        0,
+        0
+      ],
+      "evader_best_sequence": [
+        1,
+        1,
+        2
+      ]
+    },
+    {
+      "speed": 0.8,
+      "heading_deg": 181.0,
+      "horizon": 1.5,
+      "restricted_lower": 0.32075993409011727,
+      "restricted_upper": 0.32075993409011727,
+      "pursuer_straight_penalty": 0.0,
+      "evader_straight_penalty": 0.39380496942008225,
+      "dt_error_max": 2.2108337445203574e-06,
+      "pursuer_best_sequence": [
+        0,
+        0,
+        0
+      ],
+      "evader_best_sequence": [
+        1,
+        1,
+        1
+      ]
+    }
+  ]
+}

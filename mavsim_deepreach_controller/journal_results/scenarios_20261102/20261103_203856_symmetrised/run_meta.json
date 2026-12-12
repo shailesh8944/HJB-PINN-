@@ -1,0 +1,42 @@
+{
+  "label": "frozen_costate_seed0_160deg_5m_repeat",
+  "mode": "symmetrised",
+  "symmetrise": 1,
+  "controller_code": "WXMEBX",
+  "model": "model_frozen_costate_seed0_60000.npz",
+  "source_log": "/mnt/newvolume/HJB-PINN1/mavsim_deepreach_controller/logs/controller_1793718503.csv",
+  "scenario_id": "d5.0_b+0_h+160",
+  "scenario": {
+    "separation_m": 5.0,
+    "bearing_deg": 0.0,
+    "relative_heading_deg": 160.0,
+    "pursuer": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "evader": [
+      5.0,
+      4.9548065005618446e-30,
+      160.0
+    ]
+  },
+  "policy_samples": 22,
+  "effective_rate_hz": 2.316,
+  "initial_separation_m": 5.0,
+  "min_separation_m": 0.8906831609871849,
+  "final_separation_m": 0.8906831609871849,
+  "captured": true,
+  "initial_value": 3.638921300740571,
+  "final_value": -0.09939466231474342,
+  "value_vs_actual_margin_error_m": 3.7482,
+  "toward_los_fraction": 1.0,
+  "toward_los_samples": 11,
+  "yaw_sign_switches": 0,
+  "sum_raw_tau_r_Nm": 7.0529,
+  "mean_raw_tau_r_Nm": 0.3206,
+  "near_saturated_yaw_samples": 0,
+  "yaw_authority_Nm": 2.6503,
+  "domain_exit_samples": 0,
+  "plant": "NOT recorded in the controller log; confirm which .mavsim config was loaded"
+}

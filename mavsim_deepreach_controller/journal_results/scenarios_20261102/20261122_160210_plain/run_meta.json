@@ -1,0 +1,48 @@
+{
+  "label": "my_label",
+  "mode": "plain",
+  "symmetrise": 0,
+  "controller_code": "L5CJ82",
+  "model": "model_madr_3s_seed1_20261108.npz",
+  "source_log": "/mnt/newvolume/HJB-PINN1/mavsim_deepreach_controller/logs/controller_1795343492.csv",
+  "scenario_id": "d5.0_b+0_h-161",
+  "scenario": {
+    "separation_m": 5.0,
+    "bearing_deg": 0.0,
+    "relative_heading_deg": -161.0,
+    "pursuer": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "evader": [
+      5.0,
+      8.220604076199272e-30,
+      199.0
+    ]
+  },
+  "policy_samples": 9,
+  "effective_rate_hz": 3.6,
+  "initial_separation_m": 5.0,
+  "min_separation_m": 4.9201282209480794,
+  "final_separation_m": 4.9201282209480794,
+  "captured": false,
+  "initial_value": 1.5935941642199793,
+  "final_value": 1.524311583764249,
+  "value_vs_actual_margin_error_m": -2.3265,
+  "toward_los_fraction": null,
+  "toward_los_samples": 0,
+  "yaw_sign_switches": 0,
+  "sum_raw_tau_r_Nm": -22.3407,
+  "mean_raw_tau_r_Nm": -2.4823,
+  "near_saturated_yaw_samples": 4,
+  "yaw_authority_Nm": 2.6503,
+  "domain_exit_samples": 0,
+  "symmetry_branch_commit": 0,
+  "policy_class": "raw HJI gradient",
+  "sbc_active_samples": 0,
+  "sbc_choices": [],
+  "pursuer_displacement_m": 0.047,
+  "evader_displacement_m": 0.034,
+  "plant": "NOT recorded in the controller log; confirm which .mavsim config was loaded"
+}

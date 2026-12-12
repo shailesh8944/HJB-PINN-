@@ -41,6 +41,10 @@ class VesselDynamics:
         rb = cfg["rigid_body"]
         m = float(rb["mass_kg"])
         Izz = float(rb["Izz_kg_m2"])
+        # physical rigid-body params kept for the Coriolis term (eqs 7-9 use the
+        # PHYSICAL mass m and CoG offset x_G, NOT the effective rigid+added mass)
+        self.m = m
+        self.xg = float(rb.get("x_G_m", 0.0))
 
         # ---- rigid-body inertia (CoG at origin, port-stbd symmetric) --------
         M_rb = np.diag([m, m, Izz]).astype(float)
@@ -136,11 +140,21 @@ class VesselDynamics:
         return np.array([X_D, Y_D, N_D])
 
     def coriolis(self, u, v, r):
-        """Skew-symmetric Coriolis force C(v) v built from the full M."""
-        a = self.M22 * v + self.m23 * r          # = m22 v + m23 r
-        C = np.array([[0.0,        0.0,      -a       ],
-                      [0.0,        0.0,       self.M11 * u],
-                      [a,   -self.M11 * u,    0.0      ]])
+        """Rigid-body Coriolis/centripetal force C_RB(v) v, built from the
+        PHYSICAL mass m and CoG offset x_G (identified force eqs 7-9), NOT the
+        effective rigid+added mass. With  a = m (v + x_G r):
+            C_RB = [[0,  0, -a  ],
+                    [0,  0,  m u],
+                    [a, -m u, 0 ]]
+        so  -C_RB(v) v = [ +m v r + m x_G r^2,  -m u r,  -m x_G u r ]  matches the
+        + m v r (+ m x_G r^2) surge, - m u r sway, and - m x_G u r yaw Coriolis
+        terms of eqs (7)-(9). With x_G = 0 the yaw Coriolis vanishes. Building C
+        from the effective M instead injects a phantom (M11-M22) u v yaw moment
+        absent from (7)-(9), which drives an unphysical turning spiral."""
+        a = self.m * (v + self.xg * r)
+        C = np.array([[0.0,          0.0,        -a         ],
+                      [0.0,          0.0,         self.m * u ],
+                      [a,     -self.m * u,        0.0        ]])
         return C @ np.array([u, v, r])
 
     # -----------------------------------------------------------------------

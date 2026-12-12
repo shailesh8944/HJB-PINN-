@@ -58,8 +58,8 @@ def main():
     ti, te = phys.optimal_controls(Pt)
     d = phys.arm
     def outside(tau):
-        Fs = tau[:, 0] / 2 + tau[:, 1] / (2 * d)
-        Fp = tau[:, 0] / 2 - tau[:, 1] / (2 * d)
+        Fp = tau[:, 0] / 2 + tau[:, 1] / (2 * d)
+        Fs = tau[:, 0] / 2 - tau[:, 1] / (2 * d)
         return float(torch.maximum(torch.clamp(-torch.minimum(Fs, Fp), min=0),
                                    torch.clamp(torch.maximum(Fs, Fp) - Fmax, min=0)).max())
     worst = max(outside(ti), outside(te))

@@ -1,0 +1,11 @@
+{
+  "checkpoint": "/mnt/newvolume/HJB-PINN1/experiments/frozen_plant_ladder_20261105/run_r1b/seed0_exact_boundary/best_by_policy.pt",
+  "checkpoint_sha256": "e322bd70b2e0a83fa05c70bc966780900e7492ac0089bed4f10873772031dd12",
+  "horizon_s": 15.0,
+  "formulation": "V=ell+t*N; three 512-wide sine layers; w0=30",
+  "nonneg_correction": true,
+  "N_definition": "softplus(raw)",
+  "physics": "frozen_nocoriolis_symmetric",
+  "note": "ensemble member r1b seed0; 6-net value ensemble passed gates (err 0.253, span 4.396, turn 91.5% CI[88.6,93.7])",
+  "accepted_safety_model": false
+}

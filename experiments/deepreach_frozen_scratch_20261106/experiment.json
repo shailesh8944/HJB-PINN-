@@ -1,0 +1,82 @@
+{
+  "experiment": "deepreach_frozen_scratch_20261106",
+  "status": "prepared_waiting_for_verified_teacher",
+  "from_scratch": true,
+  "old_checkpoint": null,
+  "horizon_seconds": 15.0,
+  "capture_radius_m": 1.0,
+  "physics": {
+    "model": "frozen_nocoriolis_symmetric",
+    "separate_coriolis": false,
+    "parity_breaking_coefficients_zero": ["Dy_u_absv", "Dn_u_absr"],
+    "terminal_condition": "sqrt(X^2+Y^2)-1",
+    "game": "pursuer_min_evader_max"
+  },
+  "network": {
+    "family": "SIREN",
+    "hidden_width": 512,
+    "hidden_layers": 3,
+    "w0": 30.0,
+    "exact_terminal": true,
+    "nonnegative_correction": true,
+    "reflection_equivariant": true
+  },
+  "training": {
+    "seeds": [0, 1, 2],
+    "steps": 150000,
+    "batch": 3072,
+    "learning_rate": 0.00002,
+    "pretrain_steps": 30000,
+    "teacher_weight": 10.0,
+    "label_batch": 1024,
+    "horizon_ladder": true,
+    "rung_seconds": 0.5,
+    "ladder_fraction": 0.8,
+    "full_horizon_hold_fraction": 0.2,
+    "learning_rate_drop_horizon": 7.0,
+    "learning_rate_drop_scale": 0.15,
+    "sampling": "encounter_replay_mixture",
+    "boundary_fraction": 0.30,
+    "replay_fraction": 0.15,
+    "headon_fraction": 0.05,
+    "orientation_fraction": 0.30,
+    "pde_symmetry_sigma": 0.15,
+    "pde_far_weight": 0.05,
+    "structure_penalty": 0.5,
+    "analytic_weight": 0.0,
+    "costate_weight": 0.0,
+    "capture_label_weight": 0.0,
+    "checkpoint_every": 2500,
+    "fresh_optimizer": true
+  },
+  "teacher_gate": {
+    "dataset": "data/verified_teacher_15s.npz",
+    "verification": "data/verified_teacher_15s.verification.json",
+    "max_exploitability": 0.05,
+    "max_reflection_value_error": 1e-06,
+    "max_reflection_costate_error": 1e-05,
+    "max_dt_value_error_m": 0.05,
+    "requires_multistart_agreement": true,
+    "requires_domain_containment": true,
+    "prohibited_sources": [
+      "neural policy",
+      "MAVSIM outcome",
+      "line of sight",
+      "pursuit guard",
+      "branch selector",
+      "yaw strength layer",
+      "yaw hold"
+    ]
+  },
+  "acceptance": {
+    "mean_value_error_m": 0.15,
+    "mean_eight_angle_iou_min": 0.85,
+    "mean_boundary_error_m": 0.15,
+    "inside_capture_rate_min": 0.90,
+    "outside_escape_rate_min": 0.90,
+    "raw_turn_direction_rate_min": 0.90,
+    "disconnected_capture_islands_max": 0,
+    "domain_exit_rate_max": 0.0,
+    "integration_steps_seconds": [0.05, 0.02]
+  }
+}

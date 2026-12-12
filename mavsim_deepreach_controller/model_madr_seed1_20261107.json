@@ -1,0 +1,12 @@
+{
+  "checkpoint": "/mnt/newvolume/HJB-PINN1/experiments/madr_lookahead_comparison_20261106/runs/madr_full_002/madr_full_seed1/stage4_step8000.pt",
+  "checkpoint_sha256": "b202a6212dbe79de98d51f9ba2e73f888abd0268c721b0795ec34dcb63b69410",
+  "horizon_s": 1.5,
+  "formulation": "V=ell+t*N; three 512-wide sine layers; w0=30",
+  "nonneg_correction": true,
+  "N_definition": "softplus(raw)",
+  "physics": "frozen no-Coriolis vessel pilot",
+  "note": "Diagnostic only; intrinsic reflection retained; query 1.3s rolling for initial MAVSIM test",
+  "accepted_safety_model": false,
+  "reflection_required": true
+}

@@ -6,9 +6,9 @@ Provides:
   * force clamping to the configured operating band [F_min, F_max] (kgf)
   * thrust allocation  (F_port, F_stbd) -> (tau_u, tau_r)
 
-Allocation follows the paper's B = [[1, 1], [-d, d]]:
+Allocation for x forward, y starboard, z down is B = [[1, 1], [d, -d]]:
       tau_u = F_port + F_stbd                 (surge force, N)
-      tau_r = arm * (F_stbd - F_port)         (yaw moment, N.m)
+      tau_r = arm * (F_port - F_stbd)         (yaw moment, N.m)
 Body frame: x forward, y starboard, z down; +r = bow to starboard.
 """
 
@@ -74,7 +74,7 @@ class Thruster:
         Fp_N = self.kgf_to_N(Fp)
         Fs_N = self.kgf_to_N(Fs)
         tau_u = Fp_N + Fs_N
-        tau_r = self.arm * (Fs_N - Fp_N)
+        tau_r = self.arm * (Fp_N - Fs_N)
         tau = np.array([tau_u, 0.0, tau_r])
         return tau, (Fp, Fs)
 

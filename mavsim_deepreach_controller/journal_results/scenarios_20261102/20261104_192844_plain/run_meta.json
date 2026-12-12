@@ -1,0 +1,42 @@
+{
+  "label": "matched_step34_H4",
+  "mode": "plain",
+  "symmetrise": 0,
+  "controller_code": "WQNNOH",
+  "model": "model_step34.npz",
+  "source_log": "/mnt/newvolume/HJB-PINN1/mavsim_deepreach_controller/logs/controller_1793800691.csv",
+  "scenario_id": "d5.0_b+0_h+178",
+  "scenario": {
+    "separation_m": 5.0,
+    "bearing_deg": 0.0,
+    "relative_heading_deg": 178.0,
+    "pursuer": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "evader": [
+      5.0,
+      9.172260170879867e-30,
+      178.00000000000003
+    ]
+  },
+  "policy_samples": 15,
+  "effective_rate_hz": 1.63,
+  "initial_separation_m": 5.0,
+  "min_separation_m": 1.9294563021071687,
+  "final_separation_m": 1.9294563021071687,
+  "captured": false,
+  "initial_value": 3.69320193018408,
+  "final_value": 0.9439589257907375,
+  "value_vs_actual_margin_error_m": 2.7637,
+  "toward_los_fraction": 0.2,
+  "toward_los_samples": 5,
+  "yaw_sign_switches": 1,
+  "sum_raw_tau_r_Nm": -6.6143,
+  "mean_raw_tau_r_Nm": -0.441,
+  "near_saturated_yaw_samples": 0,
+  "yaw_authority_Nm": 2.6503,
+  "domain_exit_samples": 0,
+  "plant": "NOT recorded in the controller log; confirm which .mavsim config was loaded"
+}

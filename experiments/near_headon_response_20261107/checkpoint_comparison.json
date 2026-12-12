@@ -1,0 +1,458 @@
+[
+  {
+    "checkpoint": "/mnt/newvolume/HJB-PINN1/experiments/madr_lookahead_comparison_20261106/runs/madr_full_001/madr_full_seed0/stage4_step8000.pt",
+    "sha256": "482788ed6cb6a55d9314fcac417fe9d7bf084e5cc33b7818eeb776254a2aa99f",
+    "rows": [
+      {
+        "heading": 178,
+        "duration": 0,
+        "a": [
+          0,
+          0
+        ],
+        "label": "self",
+        "minimum_distance": 0.7161916092869246,
+        "domain_valid": true,
+        "capture_s": 3.625,
+        "first_domain_exit_s": null
+      },
+      {
+        "heading": 178,
+        "duration": 3.0,
+        "a": [
+          -0.5,
+          -0.8660254037844386
+        ],
+        "label": "evader_turn_prefix",
+        "minimum_distance": 1.8612840174832117,
+        "domain_valid": true,
+        "capture_s": null,
+        "first_domain_exit_s": null
+      },
+      {
+        "heading": 180,
+        "duration": 0,
+        "a": [
+          0,
+          0
+        ],
+        "label": "self",
+        "minimum_distance": 0.016896349185932413,
+        "domain_valid": false,
+        "capture_s": 3.825,
+        "first_domain_exit_s": 13.025
+      },
+      {
+        "heading": 180,
+        "duration": 3.0,
+        "a": [
+          -0.5,
+          -0.8660254037844386
+        ],
+        "label": "evader_turn_prefix",
+        "minimum_distance": 1.80707449172703,
+        "domain_valid": true,
+        "capture_s": null,
+        "first_domain_exit_s": null
+      },
+      {
+        "heading": 182,
+        "duration": 0,
+        "a": [
+          0,
+          0
+        ],
+        "label": "self",
+        "minimum_distance": 0.7161916092869166,
+        "domain_valid": true,
+        "capture_s": 3.625,
+        "first_domain_exit_s": null
+      },
+      {
+        "heading": 182,
+        "duration": 3.0,
+        "a": [
+          -0.5,
+          0.8660254037844386
+        ],
+        "label": "evader_turn_prefix",
+        "minimum_distance": 1.8612840174832104,
+        "domain_valid": true,
+        "capture_s": null,
+        "first_domain_exit_s": null
+      }
+    ],
+    "initial_value": [
+      2.989692641727477,
+      2.989020995993349,
+      2.9896926417274767
+    ],
+    "initial_gradient": [
+      [
+        0.9973849965631969,
+        0.002580885729414257,
+        -0.03810350754694997,
+        -0.6861885604968299,
+        -0.012699685318044343,
+        -0.7743414210278006,
+        -0.014552910599367898,
+        -0.009705808272617942,
+        0.0017507339764236615
+      ],
+      [
+        0.9975273458361993,
+        -3.2959746043559335e-17,
+        -1.1284169340839758e-16,
+        -0.6870173343594344,
+        -9.71445146547012e-17,
+        -0.7746533101724942,
+        -9.71445146547012e-17,
+        -3.9898639947466563e-17,
+        7.632783294297951e-17
+      ],
+      [
+        0.9973849965631969,
+        -0.0025808857294142857,
+        0.0381035075469497,
+        -0.6861885604968299,
+        0.012699685318044468,
+        -0.7743414210278006,
+        0.014552910599367655,
+        0.009705808272617971,
+        -0.001750733976423488
+      ]
+    ],
+    "initial_p_control": [
+      [
+        30.468463587145152,
+        -0.011696522129340428
+      ],
+      [
+        30.468586517051165,
+        -4.328193670676352e-16
+      ],
+      [
+        30.468463587145152,
+        0.011696522129339441
+      ]
+    ],
+    "initial_e_control": [
+      [
+        5.230657779611118,
+        -0.05806985216287771
+      ],
+      [
+        5.22762793555683,
+        -2.312290805663691e-16
+      ],
+      [
+        5.230657779611118,
+        0.058069852162877876
+      ]
+    ]
+  },
+  {
+    "checkpoint": "/mnt/newvolume/HJB-PINN1/experiments/madr_lookahead_comparison_20261106/runs/madr_full_002/madr_full_seed1/stage4_step8000.pt",
+    "sha256": "b202a6212dbe79de98d51f9ba2e73f888abd0268c721b0795ec34dcb63b69410",
+    "rows": [
+      {
+        "heading": 178,
+        "duration": 0,
+        "a": [
+          0,
+          0
+        ],
+        "label": "self",
+        "minimum_distance": 0.5860917278670215,
+        "domain_valid": true,
+        "capture_s": 3.9000000000000004,
+        "first_domain_exit_s": null
+      },
+      {
+        "heading": 178,
+        "duration": 3.0,
+        "a": [
+          -0.5,
+          -0.8660254037844386
+        ],
+        "label": "evader_turn_prefix",
+        "minimum_distance": 1.7155315611998294,
+        "domain_valid": true,
+        "capture_s": null,
+        "first_domain_exit_s": null
+      },
+      {
+        "heading": 180,
+        "duration": 0,
+        "a": [
+          0,
+          0
+        ],
+        "label": "self",
+        "minimum_distance": 0.019194095668926603,
+        "domain_valid": false,
+        "capture_s": 3.8000000000000003,
+        "first_domain_exit_s": 13.200000000000001
+      },
+      {
+        "heading": 180,
+        "duration": 3.0,
+        "a": [
+          -0.5,
+          -0.8660254037844386
+        ],
+        "label": "evader_turn_prefix",
+        "minimum_distance": 1.658427639672978,
+        "domain_valid": true,
+        "capture_s": null,
+        "first_domain_exit_s": null
+      },
+      {
+        "heading": 182,
+        "duration": 0,
+        "a": [
+          0,
+          0
+        ],
+        "label": "self",
+        "minimum_distance": 0.5860917278670197,
+        "domain_valid": true,
+        "capture_s": 3.9000000000000004,
+        "first_domain_exit_s": null
+      },
+      {
+        "heading": 182,
+        "duration": 3.0,
+        "a": [
+          -0.5,
+          0.8660254037844386
+        ],
+        "label": "evader_turn_prefix",
+        "minimum_distance": 1.715531561199831,
+        "domain_valid": true,
+        "capture_s": null,
+        "first_domain_exit_s": null
+      }
+    ],
+    "initial_value": [
+      3.0306868345469864,
+      3.0308711887234105,
+      3.0306868345469855
+    ],
+    "initial_gradient": [
+      [
+        1.0107016901983095,
+        -0.00015305711568150892,
+        0.010441424654211063,
+        -0.7564512265580113,
+        -0.007546169904161973,
+        -0.7760184501630232,
+        0.005731352481078221,
+        -0.008843324591658515,
+        0.0010599970034208192
+      ],
+      [
+        1.0107626681081685,
+        -1.214306433183765e-17,
+        -3.0295461701170093e-18,
+        -0.757526573211907,
+        0.0,
+        -0.7757881854326589,
+        4.85722573273506e-17,
+        -4.7704895589362195e-18,
+        1.5612511283791264e-17
+      ],
+      [
+        1.0107016901983095,
+        0.00015305711568150502,
+        -0.010441424654211022,
+        -0.7564512265580114,
+        0.007546169904161931,
+        -0.7760184501630238,
+        -0.005731352481078325,
+        0.008843324591658383,
+        -0.0010599970034207637
+      ]
+    ],
+    "initial_p_control": [
+      [
+        30.468564271895524,
+        -0.004988350904879982
+      ],
+      [
+        30.46858660810784,
+        -7.861818430628526e-17
+      ],
+      [
+        30.468564271895524,
+        0.004988350904879658
+      ]
+    ],
+    "initial_e_control": [
+      [
+        5.2297420840642825,
+        -0.048588567410069713
+      ],
+      [
+        5.227620907188799,
+        -2.6773984751327835e-17
+      ],
+      [
+        5.229742084064284,
+        0.048588567410068964
+      ]
+    ]
+  },
+  {
+    "checkpoint": "/mnt/newvolume/HJB-PINN1/experiments/madr_lookahead_comparison_20261106/runs/madr_full_002/madr_full_seed2/stage3_step2000.pt",
+    "sha256": "1540f6542a0b2b2826d791f406682e83424ce0a628642cfcbd092831e0597a6c",
+    "rows": [
+      {
+        "heading": 178,
+        "duration": 0,
+        "a": [
+          0,
+          0
+        ],
+        "label": "self",
+        "minimum_distance": 0.49948620263476107,
+        "domain_valid": false,
+        "capture_s": 4.175,
+        "first_domain_exit_s": 14.875
+      },
+      {
+        "heading": 178,
+        "duration": 3.0,
+        "a": [
+          -0.5,
+          -0.8660254037844386
+        ],
+        "label": "evader_turn_prefix",
+        "minimum_distance": 1.7903363526052392,
+        "domain_valid": true,
+        "capture_s": null,
+        "first_domain_exit_s": null
+      },
+      {
+        "heading": 180,
+        "duration": 0,
+        "a": [
+          0,
+          0
+        ],
+        "label": "self",
+        "minimum_distance": 0.0024901790234688193,
+        "domain_valid": false,
+        "capture_s": 4.025,
+        "first_domain_exit_s": 12.925
+      },
+      {
+        "heading": 180,
+        "duration": 3.0,
+        "a": [
+          -0.5,
+          -0.8660254037844386
+        ],
+        "label": "evader_turn_prefix",
+        "minimum_distance": 1.7283834122501716,
+        "domain_valid": true,
+        "capture_s": null,
+        "first_domain_exit_s": null
+      },
+      {
+        "heading": 182,
+        "duration": 0,
+        "a": [
+          0,
+          0
+        ],
+        "label": "self",
+        "minimum_distance": 0.49948620263476484,
+        "domain_valid": false,
+        "capture_s": 4.175,
+        "first_domain_exit_s": 14.875
+      },
+      {
+        "heading": 182,
+        "duration": 3.0,
+        "a": [
+          -0.5,
+          0.8660254037844386
+        ],
+        "label": "evader_turn_prefix",
+        "minimum_distance": 1.7903363526052405,
+        "domain_valid": true,
+        "capture_s": null,
+        "first_domain_exit_s": null
+      }
+    ],
+    "initial_value": [
+      3.001139869896164,
+      3.0011196795160897,
+      3.0011398698961647
+    ],
+    "initial_gradient": [
+      [
+        1.0112716776169728,
+        0.0033770589925197526,
+        -0.0014737673760932017,
+        -0.9921761544740073,
+        -0.015460599219084686,
+        -0.8145030521039323,
+        -0.0186492599214114,
+        -0.013881429586620087,
+        -0.005999504364689663
+      ],
+      [
+        1.0116206057008665,
+        -2.2551405187698492e-17,
+        5.557042481363428e-16,
+        -0.995487128260474,
+        0.0,
+        -0.8163572901325679,
+        6.938893903907228e-17,
+        4.85722573273506e-17,
+        9.020562075079397e-17
+      ],
+      [
+        1.0112716776169728,
+        -0.003377058992519732,
+        0.001473767376092419,
+        -0.9921761544740075,
+        0.015460599219084187,
+        -0.8145030521039317,
+        0.018649259921411213,
+        0.01388142958661992,
+        0.005999504364689743
+      ]
+    ],
+    "initial_p_control": [
+      [
+        30.467845593617284,
+        0.028775518766160746
+      ],
+      [
+        30.468589617929943,
+        -4.603615711530076e-16
+      ],
+      [
+        30.467845593617284,
+        -0.028775518766161207
+      ]
+    ],
+    "initial_e_control": [
+      [
+        5.2306028957272055,
+        -0.057741396620056507
+      ],
+      [
+        5.2276071973241365,
+        2.07444079313386e-16
+      ],
+      [
+        5.230602895727204,
+        0.05774139662005585
+      ]
+    ]
+  }
+]

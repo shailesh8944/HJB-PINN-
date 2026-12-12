@@ -1,0 +1,42 @@
+{
+  "label": "online_135deg_d3_zero_velocity_repeat_DPMVU9",
+  "mode": "symmetrised",
+  "symmetrise": 1,
+  "controller_code": "DPMVU9",
+  "model": "./model_ens_r1b_s0.npz,./model_ens_r1b_s1.npz,./model_ens_r1b_s2.npz,./model_ens_r1d_s0.npz,./model_ens_r1d_s1.npz,./model_ens_r1d_s2.npz",
+  "source_log": "/mnt/newvolume/HJB-PINN1/mavsim_deepreach_controller/logs/controller_1793891924.csv",
+  "scenario_id": "d3.0_b+0_h+135",
+  "scenario": {
+    "separation_m": 3.0,
+    "bearing_deg": 0.0,
+    "relative_heading_deg": 135.0,
+    "pursuer": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "evader": [
+      3.0,
+      2.443618885252952e-30,
+      135.0
+    ]
+  },
+  "policy_samples": 21,
+  "effective_rate_hz": 1.479,
+  "initial_separation_m": 3.0,
+  "min_separation_m": 3.0,
+  "final_separation_m": 3.0,
+  "captured": false,
+  "initial_value": 0.9492460570328579,
+  "final_value": 1.9766850549814898,
+  "value_vs_actual_margin_error_m": -1.0508,
+  "toward_los_fraction": null,
+  "toward_los_samples": 0,
+  "yaw_sign_switches": 0,
+  "sum_raw_tau_r_Nm": -37.1176,
+  "mean_raw_tau_r_Nm": -1.7675,
+  "near_saturated_yaw_samples": 5,
+  "yaw_authority_Nm": 2.6503,
+  "domain_exit_samples": 0,
+  "plant": "NOT recorded in the controller log; confirm which .mavsim config was loaded"
+}

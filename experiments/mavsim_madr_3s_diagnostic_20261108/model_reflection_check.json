@@ -1,0 +1,9 @@
+{
+  "states": 64,
+  "max_value_reflection_error": 0.0,
+  "max_gradient_reflection_error": 0.0,
+  "max_p_surge_reflection_error_N": 0.0,
+  "max_p_yaw_antisym_error_Nm": 0.0,
+  "max_e_surge_reflection_error_N": 0.0,
+  "max_e_yaw_antisym_error_Nm": 0.0
+}

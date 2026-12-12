@@ -1,0 +1,72 @@
+{
+ "created": "2026-12-12",
+ "rung": 0,
+ "horizon_s": 0.5,
+ "n_starts": 768,
+ "seed_starts": 20261216,
+ "seed_search": 1,
+ "search": {
+  "n": 100,
+  "iters": 10,
+  "knot_s": 0.1,
+  "sigmas": [
+   0.7,
+   0.4,
+   0.2
+  ]
+ },
+ "opponents": {
+  "team": "SE (frozen rule)",
+  "evader": "stronger of GAP / ST per start (frozen rules)"
+ },
+ "sampler": "sampler_contained: 70% inside-triangle T + 30% SD1",
+ "rows": {
+  "E": 8982,
+  "P": 7426
+ },
+ "starts_decided_at_t0": 199,
+ "starts_left_box": {
+  "E": 51,
+  "P": 39
+ },
+ "checks": {
+  "G3_replay_drift": 0.0,
+  "G4": {
+   "E": {
+    "n": 8982,
+    "bad_lower": 0,
+    "bad_upper": 0,
+    "bad_time": 0,
+    "out_of_box": 0
+   },
+   "P": {
+    "n": 7426,
+    "bad_lower": 0,
+    "bad_upper": 0,
+    "bad_time": 0,
+    "out_of_box": 0
+   }
+  },
+  "G7": {
+   "crossing_share": 0.0,
+   "median_gap": 0.0017414473747141557,
+   "max_gap": 0.3045036630833282,
+   "n": 713
+  }
+ },
+ "evader_used_for_yP": {
+  "GAP": 601,
+  "ST": 167
+ },
+ "layout": "DR2 21D, P1 frame: [q_E, q_2, q_3, th_E, th_2, th_3, nu_1, nu_2, nu_3, nu_E]; tau = time to go (s), network time t = -tau; y = label (m, <= 0 team win); w = 1/rows per path",
+ "sources": {
+  "generator.py": "4fab0ce48d50566d4a80ff8e6879c4f89b11debfed829775753f00959cf656ed",
+  "sampler_contained.py": "100fe1dc054046e332b16a38916027aab550ade4a4a29c4e202960b3265876c3",
+  "generate_rung0.py": "592694b912950de08e87ba3171ad4096f3b164dc45c401cf37668f84d595db96",
+  "tournament.py": "f47f875cd3b28d16fdf4d7a9250ea59879582ac0c96778ccea6c6f0b41fa0bd6",
+  "sd1_sampler.py": "d2b845eee1a2ece952ca5eed43d667949e102ea34ca39a6ed87ed133d968aaf1",
+  "dr2_verify_derivation.py": "0ef0251318476cccad6fc2d5af7a38347877178a7bb6e58a00abd9115638f67d"
+ },
+ "seconds": 248.61341309547424,
+ "note": "Labels are best responses to frozen RULE opponents: valid y^P <= V <= y^E only up to search error. Not certified values. No training performed."
+}

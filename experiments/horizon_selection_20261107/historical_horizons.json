@@ -1,0 +1,45 @@
+{
+  "source": "/mnt/newvolume/HJB-PINN1/experiments/frozen_plant_ladder_20261105/reference_frozen_multi.json",
+  "sha256": "632d3349aaf1eb21a76ae5b8bb551ecee3ac5b970edf1c2d67a2763b7b05181a",
+  "method": "pursuer pure-pursuit at full surge; evader best fixed thrust-ellipse angle chosen per horizon",
+  "caveat": "restricted strategies on BOTH sides - a screen, not the game value",
+  "samples": 240,
+  "summary": {
+    "1": {
+      "mean_gap_to_15": 0.9220460629931687,
+      "max_gap": 5.152026478923615,
+      "fraction_gap_over_01": 0.7,
+      "capture_sign_disagreements": 6
+    },
+    "2": {
+      "mean_gap_to_15": 0.5693180506686892,
+      "max_gap": 4.079530612329165,
+      "fraction_gap_over_01": 0.6208333333333333,
+      "capture_sign_disagreements": 2
+    },
+    "3": {
+      "mean_gap_to_15": 0.38411755218244015,
+      "max_gap": 3.1181235498636606,
+      "fraction_gap_over_01": 0.55,
+      "capture_sign_disagreements": 0
+    },
+    "5": {
+      "mean_gap_to_15": 0.24429563458401432,
+      "max_gap": 2.2686470387089837,
+      "fraction_gap_over_01": 0.5,
+      "capture_sign_disagreements": 0
+    },
+    "10": {
+      "mean_gap_to_15": 0.10586612170144884,
+      "max_gap": 0.8413891149200672,
+      "fraction_gap_over_01": 0.32083333333333336,
+      "capture_sign_disagreements": 0
+    },
+    "15": {
+      "mean_gap_to_15": 0.0,
+      "max_gap": 0.0,
+      "fraction_gap_over_01": 0.0,
+      "capture_sign_disagreements": 0
+    }
+  }
+}

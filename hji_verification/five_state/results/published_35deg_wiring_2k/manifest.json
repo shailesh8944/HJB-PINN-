@@ -1,0 +1,55 @@
+{
+  "method": "DeepReach-paper-exact-5state-Nomoto",
+  "states": [
+    "x/R",
+    "y/R",
+    "psi",
+    "q_e",
+    "q_p"
+  ],
+  "nomoto": {
+    "T_s": 34.28485218169709,
+    "K_per_s": 0.07031852164041114,
+    "rudder_max_deg": 35.0,
+    "Tbar": 1.4727106415129103
+  },
+  "beta": 0.5,
+  "horizon": 2.5,
+  "state_lo": [
+    -1.5,
+    -2.5,
+    -3.141592653589793,
+    -1.0,
+    -1.0
+  ],
+  "state_hi": [
+    4.0,
+    2.5,
+    3.141592653589793,
+    1.0,
+    1.0
+  ],
+  "steps": 2000,
+  "points": 65000,
+  "source_points": 1000,
+  "lr": 2e-05,
+  "architecture": {
+    "inputs": 6,
+    "hidden": 512,
+    "sine_hidden_layers": 4,
+    "w0": 30,
+    "value_scale": 25
+  },
+  "analytical_or_grid_training_labels": false,
+  "checkpoint": "/mnt/newvolume/HJB-PINN1/hji_verification/five_state/results/published_35deg_wiring_2k/seed0_step002000.pt",
+  "elapsed_seconds": 242.07999893999659,
+  "dynamics_source": {
+    "doi": "10.1201/9781003795490-16",
+    "model": "Nomoto-I",
+    "published_rudder_range_deg": [
+      -35.0,
+      35.0
+    ],
+    "validation": "KCS SIMMAN 35-deg turning circle at 24 kn"
+  }
+}

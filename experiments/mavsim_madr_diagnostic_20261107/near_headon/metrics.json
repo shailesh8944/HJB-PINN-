@@ -1,0 +1,50 @@
+[
+  {
+    "file": "controller_1794046208.csv",
+    "heading_deg": 178.00000000000003,
+    "minimum_m": 0.14885236366795285,
+    "capture_s": 11.100000000000009,
+    "stationary": false,
+    "callback_hz": 2.050218406807445,
+    "p_torque_above_01Nm_s": 7.199999999999964,
+    "p_yaw_change_above_5deg_s": 11.100000000000009,
+    "e_torque_above_01Nm_s": 4.399999999999974,
+    "e_yaw_change_above_5deg_s": 8.199999999999967
+  },
+  {
+    "file": "controller_1794046341.csv",
+    "heading_deg": 180.0,
+    "minimum_m": 5.0,
+    "capture_s": null,
+    "stationary": true,
+    "callback_hz": 3.230698558077667,
+    "p_torque_above_01Nm_s": null,
+    "p_yaw_change_above_5deg_s": null,
+    "e_torque_above_01Nm_s": null,
+    "e_yaw_change_above_5deg_s": null
+  },
+  {
+    "file": "controller_1794046416.csv",
+    "heading_deg": 180.0,
+    "minimum_m": 5.0,
+    "capture_s": null,
+    "stationary": true,
+    "callback_hz": 2.9040510211816626,
+    "p_torque_above_01Nm_s": null,
+    "p_yaw_change_above_5deg_s": null,
+    "e_torque_above_01Nm_s": null,
+    "e_yaw_change_above_5deg_s": null
+  },
+  {
+    "file": "controller_1794046510.csv",
+    "heading_deg": 180.0,
+    "minimum_m": 0.03994063288659983,
+    "capture_s": 10.699999999999967,
+    "stationary": false,
+    "callback_hz": 3.1571587291885814,
+    "p_torque_above_01Nm_s": 11.999999999999963,
+    "p_yaw_change_above_5deg_s": 14.099999999999977,
+    "e_torque_above_01Nm_s": 10.699999999999967,
+    "e_yaw_change_above_5deg_s": 13.499999999999968
+  }
+]

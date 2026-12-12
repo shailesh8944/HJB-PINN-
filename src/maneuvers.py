@@ -5,7 +5,7 @@ thruster actuator mapping and the forces during a turn.
 
 Control analogue: with twin forward-only thrusters the "rudder" is the thrust
 DIFFERENTIAL dF (kgf). With a base throttle T0 on both:
-    F_port = clip(T0 - dF/2, 0, Fmax) ,  F_stbd = clip(T0 + dF/2, 0, Fmax)
+    F_port = clip(T0 + dF/2, 0, Fmax) ,  F_stbd = clip(T0 - dF/2, 0, Fmax)
 so dF > 0 turns the bow to starboard (positive yaw).
 
 MODEL: M v_dot = tau - C(v)v - D(v)v, with D = theta_anneal representing
@@ -40,7 +40,7 @@ def rk4(s, tau, dt):
 
 
 def cmd(T0, dF):
-    return np.clip(T0 - dF/2, 0, FMAXk), np.clip(T0 + dF/2, 0, FMAXk)
+    return np.clip(T0 + dF/2, 0, FMAXk), np.clip(T0 - dF/2, 0, FMAXk)
 
 
 # ---------------------------------------------------------------------------
@@ -151,7 +151,7 @@ def main():
     d=ARM
     verts=np.array([[0,0],[2*FMAXn,0],[FMAXn, d*FMAXn],[0,0]])  # not used directly
     Fp=np.array([0,FMAXn,FMAXn,0,0]); Fs=np.array([0,0,FMAXn,FMAXn,0])
-    tu=Fp+Fs; tr=d*(Fs-Fp)
+    tu=Fp+Fs; tr=d*(Fp-Fs)
     ax[0].plot(tu,tr,"k-",label="physical diamond")
     th=np.linspace(0,2*np.pi,200)
     au=FMAXn/np.sqrt(2); ar=d*FMAXn/np.sqrt(2)

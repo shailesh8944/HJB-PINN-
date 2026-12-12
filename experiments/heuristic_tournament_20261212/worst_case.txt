@@ -1,0 +1,7 @@
+Team win rate against the BEST of the 3 evader heuristics per start (worst case for the team)
+scenario GR:   6/30 =  20.0%   by side 3..8: 5/5 1/5 0/5 0/5 0/5 0/5
+scenario SE:  13/30 =  43.3%   by side 3..8: 5/5 3/5 3/5 2/5 0/5 0/5
+scenario SL:  24/30 =  80.0%   by side 3..8: 5/5 4/5 4/5 4/5 4/5 3/5
+random   GR:  93/400 =  23.2%
+random   SE: 114/400 =  28.5%
+random   SL: 106/400 =  26.5%

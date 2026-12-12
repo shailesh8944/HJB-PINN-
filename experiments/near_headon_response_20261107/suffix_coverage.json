@@ -1,0 +1,128 @@
+[
+  {
+    "dataset": "dataset_stage4_update1500.pt",
+    "player": "p",
+    "rows": 25692,
+    "near_geometry": 15,
+    "near_geometry_rest": 0
+  },
+  {
+    "dataset": "dataset_stage4_update1500.pt",
+    "player": "e",
+    "rows": 25366,
+    "near_geometry": 27,
+    "near_geometry_rest": 0
+  },
+  {
+    "dataset": "dataset_stage4_update2500.pt",
+    "player": "p",
+    "rows": 25871,
+    "near_geometry": 0,
+    "near_geometry_rest": 0
+  },
+  {
+    "dataset": "dataset_stage4_update2500.pt",
+    "player": "e",
+    "rows": 25016,
+    "near_geometry": 0,
+    "near_geometry_rest": 0
+  },
+  {
+    "dataset": "dataset_stage4_update3500.pt",
+    "player": "p",
+    "rows": 24967,
+    "near_geometry": 9,
+    "near_geometry_rest": 0
+  },
+  {
+    "dataset": "dataset_stage4_update3500.pt",
+    "player": "e",
+    "rows": 24600,
+    "near_geometry": 9,
+    "near_geometry_rest": 0
+  },
+  {
+    "dataset": "dataset_stage4_update4500.pt",
+    "player": "p",
+    "rows": 23874,
+    "near_geometry": 0,
+    "near_geometry_rest": 0
+  },
+  {
+    "dataset": "dataset_stage4_update4500.pt",
+    "player": "e",
+    "rows": 23312,
+    "near_geometry": 5,
+    "near_geometry_rest": 0
+  },
+  {
+    "dataset": "dataset_stage4_update500.pt",
+    "player": "p",
+    "rows": 23144,
+    "near_geometry": 2,
+    "near_geometry_rest": 0
+  },
+  {
+    "dataset": "dataset_stage4_update500.pt",
+    "player": "e",
+    "rows": 22417,
+    "near_geometry": 2,
+    "near_geometry_rest": 0
+  },
+  {
+    "dataset": "dataset_stage4_update5500.pt",
+    "player": "p",
+    "rows": 23822,
+    "near_geometry": 25,
+    "near_geometry_rest": 0
+  },
+  {
+    "dataset": "dataset_stage4_update5500.pt",
+    "player": "e",
+    "rows": 23486,
+    "near_geometry": 28,
+    "near_geometry_rest": 0
+  },
+  {
+    "dataset": "dataset_stage4_update6001.pt",
+    "player": "p",
+    "rows": 24073,
+    "near_geometry": 0,
+    "near_geometry_rest": 0
+  },
+  {
+    "dataset": "dataset_stage4_update6001.pt",
+    "player": "e",
+    "rows": 24073,
+    "near_geometry": 0,
+    "near_geometry_rest": 0
+  },
+  {
+    "dataset": "dataset_stage4_update6500.pt",
+    "player": "p",
+    "rows": 25453,
+    "near_geometry": 17,
+    "near_geometry_rest": 0
+  },
+  {
+    "dataset": "dataset_stage4_update6500.pt",
+    "player": "e",
+    "rows": 25453,
+    "near_geometry": 17,
+    "near_geometry_rest": 0
+  },
+  {
+    "dataset": "dataset_stage4_update7500.pt",
+    "player": "p",
+    "rows": 23365,
+    "near_geometry": 0,
+    "near_geometry_rest": 0
+  },
+  {
+    "dataset": "dataset_stage4_update7500.pt",
+    "player": "e",
+    "rows": 23365,
+    "near_geometry": 0,
+    "near_geometry_rest": 0
+  }
+]

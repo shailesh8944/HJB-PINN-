@@ -1,0 +1,53 @@
+{
+  "checks": {
+    "X1": {
+      "value": 0.0,
+      "passed": true,
+      "note": "sign disagreements 0 of 200000 (half within 1e-3 m of an edge); inside distance error 4.6e-15"
+    },
+    "X2": {
+      "value": 1.6253665080512292e-13,
+      "passed": true,
+      "note": "invariance under S, sigma, Pi 2.8e-14; P1 frame vs world 1.6e-13"
+    },
+    "X3": {
+      "value": 1.567894452492169e-06,
+      "passed": true,
+      "note": "largest g_esc change per 1e-6 m step while P3 crosses the P1-P2 line (2000 scenes, E within 3 m of the P1-P2 midpoint)"
+    },
+    "X4": {
+      "value": 0.0,
+      "passed": true,
+      "note": "recursion vs outcome mismatches; event cases failed: none"
+    },
+    "X5": {
+      "value": 3.552713678800501e-15,
+      "passed": true,
+      "note": "terminal exact (0.0e+00); bound violations 0; completeness 3.6e-15; negative N 0"
+    },
+    "X6": {
+      "value": 0.3213995229780173,
+      "passed": true,
+      "note": "max |grad g_esc| / (1 + 2D/R_PP) over 5000 clear scenes (<= 1 passes)"
+    },
+    "X7": {
+      "value": 1.7763568394002505e-15,
+      "passed": true,
+      "note": "30 scenarios: formula error 1.8e-15; 120-deg relabelling 8.9e-16; not fitting the box 0"
+    },
+    "X8": {
+      "value": 0.228885,
+      "passed": true,
+      "note": "information only",
+      "coverage": {
+        "inside": 0.192855,
+        "escape_band": 0.228885,
+        "inside_and_clear": 0.17238
+      }
+    }
+  },
+  "seed": 20261209,
+  "R_c": 1.0,
+  "R_PP": 1.5,
+  "all_passed": true
+}

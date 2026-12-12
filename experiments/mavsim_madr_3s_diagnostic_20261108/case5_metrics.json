@@ -1,0 +1,12 @@
+{
+  "geometry": "5m 180.099deg",
+  "active_rows": 59,
+  "last_policy_elapsed_s": 14.799999999999986,
+  "p_position_range_m": 0.0,
+  "e_position_range_m": 0.0,
+  "separation_range_m": 0.0,
+  "p_first_rpm": 1930.7932502139822,
+  "e_first_rpm": 810.4478804887622,
+  "commands_enabled_all": true,
+  "qualification": "invalid stationary run; no performance conclusion"
+}

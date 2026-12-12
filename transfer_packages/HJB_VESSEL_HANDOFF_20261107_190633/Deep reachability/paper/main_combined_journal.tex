@@ -1,0 +1,2391 @@
+\documentclass[journal,onecolumn,11pt]{IEEEtran}
+
+% ============================================================================
+% Combined journal manuscript: reduced 3D verification + full 9D ASV game.
+% Numerical results are included only where supported by the saved studies.
+% The physical-experiment section is intentionally a protocol until measured
+% data are available; it must not be presented as completed validation.
+% Confirmed full-dynamics source: ../../train_overnight.py
+% SHA256: 1974327de5f1c3b3b8a454d7d457cf3f39d0580c3a996130ab9328cc2dfea33c
+% ============================================================================
+
+\usepackage{amsmath,amssymb,amsfonts,amsthm}
+\usepackage{bm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{siunitx}
+\usepackage{xcolor}
+\usepackage{cite}
+\usepackage[hidelinks]{hyperref}
+\usepackage{algorithm}
+\usepackage{algorithmic}
+
+\newtheorem{proposition}{Proposition}
+\newtheorem{remark}{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\V}{V}
+\newcommand{\Vh}{\widehat V}
+\newcommand{\Nh}{\widehat N}
+\newcommand{\z}{\bm z}
+\newcommand{\p}{\bm p}
+\newcommand{\nuu}{\bm\nu}
+\newcommand{\etaB}{\bm\eta}
+\newcommand{\tauB}{\bm\tau}
+\newcommand{\fB}{\bm f}
+\newcommand{\mat}[1]{\bm{#1}}
+\newcommand{\trans}{^{\mathsf T}}
+\newcommand{\maybegraphic}[2][0.92\linewidth]{%
+  \IfFileExists{#2}{\includegraphics[width=#1]{#2}}%
+  {\fbox{\parbox[c][45mm][c]{0.88\linewidth}{\centering Missing figure: \texttt{#2}}}}}
+
+\title{Physics-Informed Hamilton--Jacobi--Isaacs Reachability for Collision
+Avoidance of Full-Dynamics Autonomous Surface Vessels}
+
+\author{Shailesh Yadav%
+\thanks{Affiliation will be inserted before submission.  Corresponding
+author e-mail: yadavshailesh0448@gmail.com.}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This paper develops a Hamilton--Jacobi--Isaacs (HJI) reachability framework for
+collision analysis between two autonomous surface vessels (ASVs).  A reduced
+three-state constant-speed game is first used as an analytical verification
+problem.  A physics-informed DeepReach implementation with periodic heading
+features and an exact terminal boundary reproduces the analytical Merz barrier
+with a boundary Chamfer error of \SI{2.05}{\centi\metre}.  We then derive a
+nine-state relative game from a full three-degree-of-freedom manoeuvring model.
+The model retains coupled added mass, nonlinear identified damping,
+effective-mass Coriolis/centripetal coupling, and bounded forward-only
+differential thrust.  The corresponding min--max Hamiltonian and saddle-point
+generalised thrust commands are obtained in closed form for an inscribed
+elliptical control set.  The value network imposes the collision signed-distance
+terminal condition exactly, so training is devoted to the HJI variational
+inequality rather than terminal fitting.  The numerical study shows that the
+three-state benchmark is well resolved, whereas the nine-state problem is much
+more sensitive to velocity-gradient learning, sampling and optimiser history.
+Independent rollouts, seed agreement and branch-resolved residuals are therefore
+used in addition to the mean PDE residual.  A physical two-ASV validation
+protocol is specified, while measured experimental results are reserved for a
+subsequent revision.
+\end{abstract}
+
+\begin{IEEEkeywords}
+autonomous surface vessel, backward reachable tube, DeepReach,
+Hamilton--Jacobi--Isaacs equation, physics-informed neural network,
+pursuit--evasion, safety verification.
+\end{IEEEkeywords}
+
+% ============================================================================
+\section{Introduction}
+\label{sec:introduction}
+
+Collision avoidance for an ASV is a differential-game problem: the safety of
+one vessel depends on the future control of both vessels.  Hamilton--Jacobi (HJ)
+reachability represents all states from which collision can be forced within a
+specified horizon, and it yields a feedback safety action from the gradient of
+the value function.  Grid-based HJ solvers are accurate in low dimensions but
+their storage and computational costs grow exponentially with dimension
+\cite{mitchell2005toolbox,bansal2017hj}.  DeepReach replaces the grid by an
+implicit neural value function and trains it from the governing HJ equation
+\cite{bansal2021deepreach}.
+
+Marine collision games are challenging because the control does not directly
+select speed and yaw rate.  Each vessel has coupled surge, sway and yaw dynamics;
+the two physical thrusters generate a surge force and yaw moment; and added mass,
+Coriolis terms and hydrodynamic damping determine the resulting acceleration.
+Two six-state vessels therefore produce a twelve-state system.  Translational
+and rotational invariance reduce this to nine relative states, still beyond the
+practical range of a dense grid.
+
+This article unifies two parts of the study.  The first is a three-state
+constant-speed model for which the Merz barrier provides analytical ground
+truth.  It verifies the HJI sign convention, periodic heading representation,
+terminal condition and extraction of the zero level set.  The second is the
+full nine-state ASV game used for the target application.
+
+The main contributions are:
+\begin{enumerate}
+  \item a verified three-state HJI benchmark with an analytical boundary;
+  \item a complete matrix derivation of the calibrated 3-DOF vessel and the
+        nine-dimensional relative dynamics;
+  \item an explicit derivation from port/starboard thrust to the closed-form
+        two-player Hamiltonian and optimal generalised thrust;
+  \item an exact-terminal DeepReach formulation with diagnostics that resolve
+        error by time interval, encounter class and active VI branch; and
+  \item a reproducible physical-validation protocol for the learned capture
+        set and feedback commands.
+\end{enumerate}
+
+The reported finite-horizon neural tests are numerical validation of the value
+approximation.  They are not yet a physical safety certificate.
+
+\section{Reachability Background, Conventions, and Scope}
+\label{sec:background}
+
+\subsection{Why a reachable set is different from a nominal trajectory}
+
+A conventional collision predictor propagates one assumed control sequence for
+each vessel.  Its answer changes if either vessel chooses a different command.
+Reachability instead asks a quantified question: whether the pursuer has a
+feedback strategy that causes capture for \emph{every} admissible evader
+strategy.  This distinction is essential in the present work.  A nominal
+closest-point-of-approach calculation can declare a state safe while an
+adversarial turn produces collision; conversely, one simulated collision does
+not prove that collision is unavoidable because the evader may have another
+admissible response.
+
+Let $\z(t)$ satisfy a controlled differential equation
+\begin{equation}
+\dot\z=f(\z,\bm w_i,\bm w_e),
+\qquad \bm w_i(t),\bm w_e(t)\in\mathcal U,
+\end{equation}
+where $i$ is the minimizing pursuer and $e$ is the maximizing evader.  For an
+initial condition $(\z_0,t_0)$ and a pair of measurable controls, let
+$\phi(s;\z_0,t_0,\bm w_i,\bm w_e)$ denote the resulting state.  A state belongs
+to the finite-horizon backward reachable tube when the pursuer can force the
+trajectory into the target at some time before the terminal time, regardless
+of the evader response.  The variational inequality in
+Section~\ref{sec:hji} is the dynamic-programming representation of this
+quantified statement.
+
+\subsection{Player convention and the meaning of the value sign}
+
+The terminal function is a signed distance: negative inside collision, zero on
+its boundary, and positive outside.  The pursuer tries to reduce this value and
+the evader tries to increase it.  Therefore the Hamiltonian is ordered as
+``minimize over pursuer, maximize over evader.''  Under this convention,
+\begin{equation}
+V(\z,t)\leq0 \quad\Longleftrightarrow\quad
+\text{capture can be forced within the remaining horizon}.
+\end{equation}
+Switching the player order or the sign of the terminal function switches the
+signs in the Hamiltonian.  The reduced analytical benchmark is included partly
+to verify this convention before solving the 9D problem.
+
+\subsection{Time convention}
+
+Two time variables are common in the reachability literature.  Physical
+rollouts use forward time $s\in[0,T]$.  The PDE implementation uses backward
+time $t=s-T\in[-T,0]$, for which the known terminal condition is located at
+$t=0$.  Time-to-go is $\tau=-t=T-s$.  Thus
+\begin{equation}
+V(\z,-\tau)=V(\z,s-T),\qquad \tau\in[0,T].
+\end{equation}
+All PDE derivatives in this paper use $t$, whereas experimental plots may use
+forward time $s$.  Stating this conversion avoids the common error of reversing
+the sign of $V_t$ or supplying the network with increasing time-to-go during a
+forward rollout.
+
+\subsection{Notation and units}
+
+Bold lower-case symbols denote vectors and bold upper-case symbols denote
+matrices.  Subscripts $i$ and $e$ denote pursuer/interceptor and evader.  The
+body frame has $x$ forward, $y$ starboard and positive yaw rate turning the bow
+to starboard.  Positions and velocities are in SI units.  All derivatives used
+inside the Hamiltonian are derivatives of the \emph{physical} value with
+respect to physical coordinates; any input normalization applied by the neural
+network must be differentiated through by automatic differentiation.
+
+\subsection{Hierarchy of models used in this study}
+
+The study uses three distinct models and does not treat them as interchangeable:
+\begin{enumerate}
+  \item the 3D normalized kinematic game, used only for analytical verification;
+  \item the 9D full hydrodynamic game, which is the target model; and
+  \item a 9D no-Coriolis ablation, used only to isolate training sensitivity.
+\end{enumerate}
+The third model may produce visually clean capture sets, but it is not evidence
+that Coriolis coupling is physically negligible.  Physical claims must use the
+same dynamics that generate the deployed feedback commands.
+
+\section{Related Work and Position of the Present Study}
+\label{sec:related}
+
+\subsection{Hamilton--Jacobi reachability}
+
+HJ reachability converts a continuous-time optimal-control or differential-game
+problem into a value-function PDE.  The zero sublevel set provides a geometric
+object rather than a single trajectory, and the value gradient supplies a
+feedback action.  Level-set discretizations offer mature numerical machinery
+and clear convergence behavior, but a tensor grid grows exponentially with the
+number of states.  The reduced three-state problem can be treated in this way;
+the 9D problem cannot be resolved at comparable density with ordinary storage.
+
+The obstacle form of the HJI equation is central to collision analysis.  A
+terminal-only PDE asks whether a target is reached at one specified final time.
+The variational inequality stores the minimum value attained at any time during
+the horizon, producing a backward reachable \emph{tube}.  This distinction is
+important for vessels because a collision at five seconds remains a collision
+even if a mathematical trajectory later separates before ten seconds.
+
+\subsection{Neural implicit value functions}
+
+DeepReach and related approaches replace the grid by a neural implicit
+representation and enforce the HJ equation at sampled points.  Memory then
+scales mainly with network size and batch size rather than an exponentially
+large mesh.  The price is that the finite sampled residual is not itself an
+error bound on the zero level set.  A network can have a small domain-averaged
+residual while making a local classification error near the safety boundary.
+This paper responds by reporting analytical contour error in 3D and combining
+residual, branch, seed, derivative and rollout diagnostics in 9D.
+
+Sinusoidal implicit networks are attractive because HJI solutions can develop
+sharp directional structure and because their derivatives are used directly in
+the Hamiltonian.  Periodic heading embedding addresses a separate topological
+problem: heading is a point on the circle, whereas a raw scalar representation
+places physically adjacent headings at opposite ends of an interval.  The 3D
+ablation demonstrates that concentrating training points at head-on headings
+without first correcting this representation can worsen the result.
+
+Exact imposition of boundary data has been studied broadly in physics-informed
+learning.  In the present problem, the factor of backward time makes the known
+terminal distance an identity of the model output.  The softplus sign constraint
+additionally enforces the tube obstacle direction.  These hard properties
+reduce the number of competing training objectives, which is especially useful
+when the PDE already contains a nonsmooth minimum.
+
+\subsection{Marine maneuvering and collision games}
+
+Marine collision-avoidance studies often employ kinematic unicycle or Dubins
+models.  Such models are valuable for geometry and can be analytically
+tractable, but they assume direct speed or yaw-rate authority.  A twin-thruster
+ASV instead commands two forces; inertia, added mass, damping and cross coupling
+determine how quickly the requested maneuver appears.  The reduced model in
+this article is therefore a verification bridge rather than the final plant.
+
+The 3-DOF Fossen form provides a standard organization of planar maneuvering
+dynamics.  Our contribution is not a new hydrodynamic identification method;
+we use the identified coefficients and derive the exact relative differential
+game that follows from them.  Retaining the coupled sway--yaw inertia changes
+both the drift and the control costate direction.  The latter point is easily
+missed if thruster allocation and HJI derivation are developed independently.
+
+\subsection{What is and is not claimed}
+
+The 3D analytical agreement validates the numerical conventions of the reduced
+problem.  The 9D numerical evidence evaluates approximation quality for a
+specified calibrated model.  Neither constitutes physical certification until
+the plant and two-vessel experiments in Section~\ref{sec:experiment} are
+completed.  Likewise, the no-Coriolis study is a controlled optimization
+ablation.  This explicit separation of model verification, PDE verification
+and physical validation is a defining feature of the present work.
+
+% ============================================================================
+\section{Reduced Three-State Verification Problem}
+\label{sec:three_state}
+
+\subsection{Relative kinematics}
+
+The reduced benchmark models identical vessels with constant normalized speed
+and directly commanded normalized yaw rates
+$\omega_i,\omega_e\in[-1,1]$.  In the pursuer-fixed frame let
+$\bm x=[x_1,x_2,x_3]\trans$, where $(x_1,x_2)$ is the evader position and
+$x_3$ is its relative heading.  The verified benchmark uses
+\begin{align}
+\dot x_1 &= -1+\cos x_3+\omega_e x_2,\label{eq:3d_x}\\
+\dot x_2 &= \sin x_3-\omega_e x_1,\label{eq:3d_y}\\
+\dot x_3 &= \omega_i-\omega_e.\label{eq:3d_psi}
+\end{align}
+Capture is the disk
+$\mathcal C_3=\{\bm x:x_1^2+x_2^2\leq\beta^2\}$ with signed-distance
+function
+\begin{equation}
+\ell_3(\bm x)=\sqrt{x_1^2+x_2^2}-\beta.
+\end{equation}
+
+To obtain~\eqref{eq:3d_x}--\eqref{eq:3d_psi}, begin with two inertial
+constant-speed kinematic models.  Translate the evader position by the pursuer
+position and rotate it into the reference frame used by the analytical
+benchmark.  Differentiating the rotated displacement produces two classes of
+terms: relative translational velocity and the apparent velocity generated by
+rotation of the reference frame.  The latter is proportional to
+$[x_2,-x_1]\trans$ and explains why yaw rate multiplies relative position.
+Subtracting the two inertial heading rates gives the relative-heading equation.
+Finally, speed and time are normalized by the selected cruise speed and maximum
+yaw rate, which makes both speeds and both yaw-rate bounds unity.  This sequence
+is useful because it mirrors the more general 9D reduction derived in
+Section~\ref{sec:9d}.
+
+The signed distance is chosen rather than the squared distance because, away
+from the origin, its position gradient has unit norm.  Consequently an error in
+the value has a direct interpretation as a boundary displacement in the
+reduced benchmark.  This is also why the Merz comparison is reported as a
+distance between contours rather than only as a PDE residual.
+
+\subsection{Closed-form reduced Hamiltonian}
+
+For $\bm q=\nabla_{\bm x}V_3=[q_1,q_2,q_3]\trans$, the pursuer minimizes
+and the evader maximizes.  Expanding $\bm q\trans\dot{\bm x}$ gives
+\begin{align}
+H_3^*(\bm x,\bm q)
+ &=q_1(-1+\cos x_3)+q_2\sin x_3 \\
+ &\quad+\left|q_1x_2-q_2x_1-q_3\right|-|q_3|,\label{eq:H3}
+\end{align}
+with bang--bang strategies
+\begin{equation}
+\omega_i^*=-\operatorname{sign}(q_3),\qquad
+\omega_e^*=\operatorname{sign}(q_1x_2-q_2x_1-q_3).
+\end{equation}
+
+For completeness, the control optimization follows directly by collecting the
+two scalar control coefficients.  The pursuer-dependent term is
+$q_3\omega_i$; its minimum over $[-1,1]$ is $-|q_3|$.  The evader-dependent term
+is
+\begin{equation}
+\gamma_e\omega_e,qquad
+\gamma_e=q_1x_2-q_2x_1-q_3,
+\end{equation}
+whose maximum is $|\gamma_e|$.  Adding the uncontrolled translational part
+produces~\eqref{eq:H3}.  When a coefficient is exactly zero, every admissible
+control is optimal at that instant; in software, the zero case is assigned a
+deterministic command to prevent numerical switching.
+
+The nondifferentiability of the absolute value at zero is a property of the
+bang--bang game rather than a neural-network defect.  In the full model this
+corner is softened by the elliptical support function and a small
+$\varepsilon_H$ under the square root.
+This model is retained only as an independently checkable benchmark.  It is
+not used in place of the full vessel dynamics in Section~\ref{sec:full_vessel}.
+
+\subsection{Analytical validation}
+
+The periodic feature map $x_3\mapsto(\cos x_3,\sin x_3)$ eliminates the
+coordinate discontinuity at $\pm\pi$.  Combined with structured heading
+sampling and reflection fine-tuning, the learned zero level set obtained a
+Chamfer boundary error of \SI{2.05}{\centi\metre} against the analytical Merz
+solution, compared with \SI{3.46}{\centi\metre} for the raw-heading uniform
+baseline.  Figure~\ref{fig:merz} shows the analytical and learned barriers.
+
+\begin{figure}[t]
+  \centering
+  \maybegraphic{figures/merz_3state.png}
+  \caption{Reduced three-state verification.  The analytical Merz barrier and
+  the learned HJI boundary are compared over relative heading.}
+  \label{fig:merz}
+\end{figure}
+
+The symmetric Chamfer distance used in this comparison is
+\begin{equation}
+d_{\mathrm{Ch}}(A,B)=\frac{1}{2|A|}\sum_{a\in A}\min_{b\in B}\|a-b\|_2
++\frac{1}{2|B|}\sum_{b\in B}\min_{a\in A}\|b-a\|_2,
+\end{equation}
+where $A$ and $B$ are densely sampled analytical and learned zero contours at
+the same relative heading.  A heading-averaged error is used so that accuracy
+near $\pm\pi$ is not hidden by better performance at easier orientations.
+
+% ============================================================================
+\section{Full Three-Degree-of-Freedom ASV Model}
+\label{sec:full_vessel}
+
+\subsection{Frames, state and kinematics}
+
+For vessel $k\in\{i,e\}$, where $i$ denotes the pursuing/intercepting vessel
+and $e$ the evader, define
+\begin{equation}
+\etaB_k=[x_k,y_k,\psi_k]\trans,\qquad
+\nuu_k=[u_k,v_k,r_k]\trans.
+\end{equation}
+The inertial position uses the body-to-inertial rotation
+\begin{equation}
+\dot\etaB_k=\mat J(\psi_k)\nuu_k,\qquad
+\mat J(\psi)=
+\begin{bmatrix}
+\cos\psi&-\sin\psi&0\\
+\sin\psi& \cos\psi&0\\
+0&0&1
+\end{bmatrix}.
+\label{eq:kinematic_matrix}
+\end{equation}
+
+Equation~\eqref{eq:kinematic_matrix} is purely geometric.  The body-fixed surge
+and sway components must be rotated into the inertial frame before integration;
+integrating $u$ directly as an inertial $x$ velocity would be incorrect once
+the vessel turns.  The heading rate is already a scalar about the vertical
+axis, so its transformation is the identity.  Roll, pitch and heave are omitted
+because the maneuvering model assumes a horizontal water surface and planar
+motion.  Environmental current is also omitted from the present game.  A known
+uniform current can be added to both inertial position equations, whereas an
+unknown or spatially varying current requires an explicit disturbance or
+additional states.
+
+The model is control affine.  Hydrodynamic forces depend on the current body
+velocity, while the two thrusters enter through a constant allocation matrix.
+This separation permits a closed-form Hamiltonian even though the drift is
+nonlinear.
+
+\subsection{Coupled inertia matrix}
+
+The kinetics follow
+\begin{equation}
+\mat M\dot\nuu_k+\mat C(\nuu_k)\nuu_k+
+\bm d(\nuu_k)=\tauB_k,\label{eq:fossen}
+\end{equation}
+where $\bm d=[X_D,Y_D,N_D]\trans$ is the identified damping vector.  With the
+body origin at the centre of gravity,
+\begin{align}
+\mat M &=\mat M_{\mathrm{RB}}+\mat M_A,\\
+\mat M_{\mathrm{RB}}&=\operatorname{diag}(m,m,I_{zz}),\\
+\mat M_A&=
+\begin{bmatrix}
+-X_{\dot u}&0&0\\
+0&-Y_{\dot v}&-Y_{\dot r}\\
+0&-N_{\dot v}&-N_{\dot r}
+\end{bmatrix}.
+\end{align}
+
+The added-mass entries originate from nondimensional derivatives using the
+prime system.  For reference length $L=\SI{1}{\metre}$ and water density
+$\rho=\SI{1000}{\kilogram\per\metre\cubed}$, the scale factors are
+$\tfrac12\rho L^3$ for surge/sway mass, $\tfrac12\rho L^4$ for sway--yaw
+cross terms and $\tfrac12\rho L^5$ for yaw inertia.  Table~\ref{tab:massbuild}
+shows the complete construction.
+
+\begin{table}[t]
+\centering
+\caption{Construction of the effective inertia matrix.}
+\label{tab:massbuild}
+\begin{tabular}{lccc}
+\toprule
+Entry & Formula & Added derivative & Effective value\\
+\midrule
+$M_{11}$ & $m-X_{\dot u}$ & $X_{\dot u}=-1.7200$ & $21.7200$\\
+$M_{22}$ & $m-Y_{\dot v}$ & $Y_{\dot v}=-9.2140$ & $29.2140$\\
+$M_{23}$ & $-Y_{\dot r}$ & $Y_{\dot r}=-0.7626$ & $0.7626$\\
+$M_{32}$ & $-N_{\dot v}$ & $N_{\dot v}=-0.7614$ & $0.7614$\\
+$M_{33}$ & $I_{zz}-N_{\dot r}$ & $N_{\dot r}=-0.4232$ & $2.8632$\\
+\bottomrule
+\end{tabular}
+\end{table}
+For the calibrated ASV,
+\begin{equation}
+\mat M=
+\begin{bmatrix}
+21.7200&0&0\\
+0&29.2140&0.7626\\
+0&0.7614&2.8632
+\end{bmatrix},\qquad
+\Delta=M_{22}M_{33}-M_{23}M_{32}=83.0649.
+\label{eq:mass_numeric}
+\end{equation}
+The small difference between $M_{23}$ and $M_{32}$ is retained from the two
+independently identified cross derivatives used by the implementation.
+
+The determinant $\Delta$ is positive, so the sway--yaw block is invertible.
+Writing that inverse explicitly,
+\begin{equation}
+\begin{bmatrix}M_{22}&M_{23}\\M_{32}&M_{33}\end{bmatrix}^{-1}
+=\frac{1}{\Delta}
+\begin{bmatrix}M_{33}&-M_{23}\\-M_{32}&M_{22}\end{bmatrix}.
+\label{eq:swayyaw_inverse}
+\end{equation}
+Equation~\eqref{eq:swayyaw_inverse} explains both the drift acceleration in
+\eqref{eq:drift_acceleration} and the yaw-command-to-sway coupling in
+\eqref{eq:Gnu}.
+
+\subsection{Effective-mass Coriolis and nonlinear damping}
+
+The confirmed full-dynamics training model constructs the planar Coriolis
+matrix from the coupled effective mass matrix.  Defining
+$q=M_{22}v+M_{23}r$,
+\begin{equation}
+\mat C(\nuu)=
+\begin{bmatrix}
+0&0&-q\\
+0&0&M_{11}u\\
+q&-M_{11}u&0
+\end{bmatrix}.
+\label{eq:Cmatrix}
+\end{equation}
+
+The matrix in~\eqref{eq:Cmatrix} is skew symmetric.  Hence
+$\nuu\trans\mat C(\nuu)\nuu=0$: Coriolis and centripetal terms redistribute
+energy among surge, sway and yaw but do not create or dissipate kinetic energy.
+Multiplying the matrix by $\nuu$ gives
+\begin{equation}
+\mat C(\nuu)\nuu=
+\begin{bmatrix}
+-qr\\M_{11}ur\\qu-M_{11}uv
+\end{bmatrix}.
+\end{equation}
+Because~\eqref{eq:fossen} places this vector on the left-hand side, its
+negative appears in the acceleration right-hand side.  Writing this
+multiplication explicitly prevents a sign error that would reverse the
+direction of the sway force during a turn.
+Consequently, with zero applied thrust,
+\begin{equation}
+\mat M\dot\nuu_0=
+\begin{bmatrix}
+-X_D+qr\\
+-Y_D-M_{11}ur\\
+-N_D-qu+M_{11}uv
+\end{bmatrix}
+\triangleq
+\begin{bmatrix}b_u\\b_v\\b_r\end{bmatrix}.
+\label{eq:body_rhs}
+\end{equation}
+
+The damping vector is subtracted in~\eqref{eq:body_rhs}.  Each component is an
+identified polynomial rather than a diagonal linear drag law.  Terms such as
+$uv$, $ur$ and $vr$ describe cross-axis dependence; cubic and absolute-value
+terms reproduce nonlinear drag over the identification range.  The coefficients
+are not re-estimated during HJI training.  They define the plant, whereas the
+neural network approximates the value function for that plant.
+
+It is useful to separate physics evaluation into three operations at every
+collocation point:
+\begin{enumerate}
+  \item evaluate $\bm d(\nuu)$ from the current body velocity;
+  \item evaluate the three Coriolis contributions using $q$; and
+  \item solve one surge scalar equation and the coupled $2\times2$ sway--yaw
+        system using~\eqref{eq:swayyaw_inverse}.
+\end{enumerate}
+This is exactly the order represented by~\eqref{eq:body_rhs} and
+\eqref{eq:drift_acceleration}; no numerical matrix inversion is required during
+training.
+Inverting the coupled matrix yields the explicit drift acceleration
+\begin{equation}
+\bm a_\nu(u,v,r)=
+\begin{bmatrix}
+b_u/M_{11}\\[1mm]
+(M_{33}b_v-M_{23}b_r)/\Delta\\[1mm]
+(-M_{32}b_v+M_{22}b_r)/\Delta
+\end{bmatrix}.
+\label{eq:drift_acceleration}
+\end{equation}
+
+As a dimensional check, $b_u$ and $b_v$ are forces in newtons and $b_r$ is a
+yaw moment in newton-metres.  Dividing through the appropriate entries of
+$\mat M^{-1}$ produces $(\dot u,\dot v,\dot r)$ in
+$\si{\metre\per\second\squared}$,
+$\si{\metre\per\second\squared}$ and
+$\si{\radian\per\second\squared}$, respectively.  This check is important
+because treating $\tau_r$ as a force instead of a moment would incorrectly
+scale the yaw control by the thruster arm.
+The full polynomial expressions for $X_D,Y_D,N_D$, including the calibrated
+coefficients, are given in Appendix~\ref{app:damping}.  Keeping these terms
+explicit is important: replacing them by direct speed or yaw-rate commands
+would change both the state dimension and the differential game.
+
+% ============================================================================
+\section{Thruster Allocation and Admissible Controls}
+\label{sec:thruster}
+
+Each ASV has port and starboard forward thrusts
+$\fB_k=[F_{p,k},F_{s,k}]\trans$ with
+$0\leq F_{p,k},F_{s,k}\leq F_{\max}$,
+$F_{\max}=1.82g=\SI{17.848}{\newton}$.  The lateral arm is
+$d=\SI{0.21}{\metre}$.  The allocation matrix is
+\begin{equation}
+\begin{bmatrix}\tau_{u,k}\\\tau_{r,k}\end{bmatrix}
+=\underbrace{\begin{bmatrix}1&1\\d&-d\end{bmatrix}}_{\mat B_T}
+\begin{bmatrix}F_{p,k}\\F_{s,k}\end{bmatrix}.
+\label{eq:allocation}
+\end{equation}
+
+The first row of~\eqref{eq:allocation} adds the two forward forces.  The second
+row forms their moment difference about the centre of gravity.  A larger port
+force produces a positive yaw moment under the stated body-axis convention;
+swapping the two forces reverses yaw while preserving surge.  Equal forces give
+$\tau_r=0$, and one stopped thruster gives the edge of the physical allocation
+diamond.
+The inverse allocation, used to issue physical commands, is
+\begin{equation}
+F_{p,k}=\frac{\tau_{u,k}}{2}+\frac{\tau_{r,k}}{2d},\qquad
+F_{s,k}=\frac{\tau_{u,k}}{2}-\frac{\tau_{r,k}}{2d}.
+\label{eq:inverse_allocation}
+\end{equation}
+
+Equation~\eqref{eq:inverse_allocation} is also the final step from the HJI
+policy to the actuators.  In a physical experiment, $F_p$ and $F_s$ are first
+clamped only as a safety check, converted from newtons to kilogram-force, and
+then mapped through the measured thrust--PWM calibration curve.  Saturation in
+this step indicates a mismatch between the mathematical admissible set and the
+hardware and must be logged; silently clipping commands would invalidate the
+closed-loop comparison.
+The generalized body force is
+$\tauB_k=[\tau_{u,k},0,\tau_{r,k}]\trans$.  Therefore
+\begin{equation}
+\dot\nuu_k=\bm a_\nu(\nuu_k)+\mat G_\nu\bm w_k,quad
+\bm w_k=\begin{bmatrix}\tau_{u,k}\\\tau_{r,k}\end{bmatrix},\quad
+\mat G_\nu=
+\begin{bmatrix}
+1/M_{11}&0\\
+0&-M_{23}/\Delta\\
+0&M_{22}/\Delta
+\end{bmatrix}.
+\label{eq:Gnu}
+\end{equation}
+
+The first column of $\mat G_\nu$ shows that net surge force directly changes
+only $u$.  The second column shows that a yaw moment changes both $v$ and $r$
+because $M_{23}\neq0$.  Omitting the $-M_{23}/\Delta$ term gives a different
+plant and a different Hamiltonian, even if the resulting trajectory looks
+qualitatively similar.
+
+The exact box in $(F_p,F_s)$ becomes a diamond in
+$(\tau_u,\tau_r)$.  The differentiable game uses its inscribed ellipse
+\begin{equation}
+\mathcal U=\left\{(\tau_u,\tau_r):
+\frac{(\tau_u-F_{\max})^2}{\alpha_u^2}+
+\frac{\tau_r^2}{\alpha_r^2}\leq1\right\},
+\quad
+\alpha_u=\frac{F_{\max}}{\sqrt2},\quad
+\alpha_r=\frac{dF_{\max}}{\sqrt2}.
+\label{eq:ellipse}
+\end{equation}
+
+To see why~\eqref{eq:ellipse} is conservative, parameterize its boundary by
+\begin{equation}
+\tau_u=F_{\max}+\alpha_u\cos\theta,qquad
+\tau_r=\alpha_r\sin\theta.
+\end{equation}
+Substitution into~\eqref{eq:inverse_allocation} yields
+\begin{align}
+F_p&=\frac{F_{\max}}{2}
+\left[1+\frac{\cos\theta+\sin\theta}{\sqrt2}\right],\\
+F_s&=\frac{F_{\max}}{2}
+\left[1+\frac{\cos\theta-\sin\theta}{\sqrt2}\right].
+\end{align}
+Because $|\cos\theta\pm\sin\theta|\leq\sqrt2$, both forces remain in
+$[0,F_{\max}]$.  The ellipse touches each side of the physical diamond and
+never requests reverse thrust.
+
+The ellipse is used for two reasons.  First, its support function has a smooth
+closed form, which avoids enumerating thrust vertices at every neural sample.
+Second, it excludes extreme corner combinations that would require one
+thruster to switch abruptly between zero and maximum.  The trade-off is slight
+conservatism in the available generalized force relative to the full diamond;
+this modeling choice is kept identical in training, validation and deployment.
+This set lies inside the physical forward-thrust limits, so every analytical
+saddle command can be mapped by~\eqref{eq:inverse_allocation} without clipping.
+
+% ============================================================================
+\section{Nine-Dimensional Relative Dynamics}
+\label{sec:9d}
+
+\subsection{Relative coordinates}
+
+Two independent vessel states contain twelve components:
+\begin{equation}
+\bm s_{12}=[x_i,y_i,\psi_i,u_i,v_i,r_i,
+x_e,y_e,\psi_e,u_e,v_e,r_e]\trans.
+\end{equation}
+The game is invariant to a common planar translation and rotation.  Removing
+two absolute position coordinates and one absolute heading coordinate reduces
+the state from twelve to nine without discarding relative information.  The
+body velocities are retained because identical inertial poses can evolve
+differently when the vessels have different surge, sway or yaw rates.
+
+Let $\bm p_k=[x_k,y_k]\trans$ and define
+\begin{equation}
+\begin{bmatrix}X\\Y\end{bmatrix}
+=\mat R(\psi_i)\trans(\bm p_e-\bm p_i),\qquad
+\psi=\operatorname{wrap}(\psi_e-\psi_i),
+\end{equation}
+where $\mat R$ is the planar rotation.  The nine-state vector is
+\begin{equation}
+\z=[X,Y,\psi,u_e,v_e,u_i,v_i,r_e,r_i]\trans\in\R^9.
+\label{eq:state9}
+\end{equation}
+
+The derivative can be obtained without memorizing the final expression.  Let
+$\bm r=\bm p_e-\bm p_i$ and $\bm q=\mat R_i\trans\bm r$.  Using
+\begin{equation}
+\frac{d}{dt}\mat R_i\trans=-r_i\mat S\mat R_i\trans,qquad
+\mat S=\begin{bmatrix}0&-1\\1&0\end{bmatrix},
+\end{equation}
+we obtain
+\begin{align}
+\dot{\bm q}
+&=-r_i\mat S\bm q+mat R_i\trans(\dot{\bm p}_e-\dot{\bm p}_i)\\
+&=-r_i\mat S\bm q+mat R(\psi_e-\psi_i)
+\begin{bmatrix}u_e\\v_e\end{bmatrix}
+-\begin{bmatrix}u_i\\v_i\end{bmatrix}.
+\label{eq:relative_vector_derivation}
+\end{align}
+Expanding the two components of~\eqref{eq:relative_vector_derivation} gives
+the relative kinematics
+Differentiation gives the relative kinematics
+\begin{align}
+\dot X&=u_e\cos\psi-v_e\sin\psi-u_i+r_iY,\label{eq:relX}\\
+\dot Y&=u_e\sin\psi+v_e\cos\psi-v_i-r_iX,\label{eq:relY}\\
+\dot\psi&=r_e-r_i.\label{eq:relpsi}
+\end{align}
+
+The $r_iY$ and $-r_iX$ terms are not hydrodynamic forces.  They are transport
+terms caused by observing the evader from the rotating pursuer frame.  They
+must remain even in a no-Coriolis diagnostic because they are part of the
+coordinate transformation, not the vessel kinetics.
+
+\subsection{Control-affine matrix form}
+
+Let $\bm a_\nu(\nuu_e)=[a_{ue},a_{ve},a_{re}]\trans$ and
+$\bm a_\nu(\nuu_i)=[a_{ui},a_{vi},a_{ri}]\trans$ be given by
+\eqref{eq:drift_acceleration}.  Then
+\begin{equation}
+\dot\z=\bm a_0(\z)+\mat G_i\bm w_i+\mat G_e\bm w_e,
+\label{eq:9d_affine}
+\end{equation}
+with
+\begin{equation}
+\bm a_0(\z)=
+\begin{bmatrix}
+u_e\cos\psi-v_e\sin\psi-u_i+r_iY\\
+u_e\sin\psi+v_e\cos\psi-v_i-r_iX\\
+r_e-r_i\\
+a_{ue}\\a_{ve}\\a_{ui}\\a_{vi}\\a_{re}\\a_{ri}
+\end{bmatrix},
+\label{eq:a0vector}
+\end{equation}
+and the two $9\times2$ input matrices are
+\begin{equation}
+\mat G_e=
+\begin{bmatrix}
+0&0\\0&0\\0&0\\
+1/M_{11}&0\\
+0&-M_{23}/\Delta\\
+0&0\\0&0\\
+0&M_{22}/\Delta\\
+0&0
+\end{bmatrix},\qquad
+\mat G_i=
+\begin{bmatrix}
+0&0\\0&0\\0&0\\
+0&0\\0&0\\
+1/M_{11}&0\\
+0&-M_{23}/\Delta\\
+0&0\\
+0&M_{22}/\Delta
+\end{bmatrix}.
+\label{eq:G9}
+\end{equation}
+Equations~\eqref{eq:a0vector}--\eqref{eq:G9} are the complete 9D dynamics
+presented to the neural HJI solver.
+
+An equivalent combined matrix form is useful for implementation checks.  With
+$\bm w=[\tau_{u,i},\tau_{r,i},\tau_{u,e},\tau_{r,e}]\trans$,
+\begin{equation}
+\dot\z=\bm a_0(\z)+\mat G\bm w,qquad
+\mat G=[\mat G_i\ \mat G_e].
+\end{equation}
+Only six entries of $\mat G$ are nonzero.  A unit test can therefore compare
+finite differences of the full vessel simulator against these six analytical
+input derivatives.  This detects state-ordering errors, particularly the
+nonconsecutive placement of $(r_e,r_i)$ in~\eqref{eq:state9}.
+
+\subsection{State-domain selection}
+
+The spatial box must contain every relative position reachable during the
+chosen horizon, while the velocity box must contain the operating envelope of
+both vessels.  A box that is too small clips relevant characteristics at its
+boundary; one that is unnecessarily large reduces the probability of sampling
+the collision-relevant region.  The selected bounds are reported in the
+appendix and are treated as part of the numerical problem definition rather
+than as tunable display limits.
+
+% ============================================================================
+\section{Differential Game and HJI Variational Inequality}
+\label{sec:hji}
+
+\subsection{Capture set and value function}
+
+Let $\mathbb U_i$ and $\mathbb U_e$ denote measurable control signals taking
+values in~\eqref{eq:ellipse}.  The evader is allowed a nonanticipative strategy
+$\Gamma_e$: its response at time $s$ may depend on the pursuer control history
+up to $s$, but not on future commands.  One finite-horizon lower value can be
+written schematically as
+\begin{equation}
+V(\z_0,t_0)=
+\inf_{\bm w_i\in\mathbb U_i}
+\sup_{\Gamma_e}
+\min_{s\in[t_0,0]}
+\ell\!\left(\phi(s;\z_0,t_0,\bm w_i,\Gamma_e[\bm w_i])\right).
+\label{eq:game_value_definition}
+\end{equation}
+The inner minimum over time turns a terminal reachable set into a tube: once
+the trajectory enters collision, later escape does not erase the event.  Under
+the Isaacs condition, the local min--max and max--min Hamiltonians coincide.
+For the present control-affine dynamics with independent compact convex control
+sets, the two optimizations separate into support functions, which is also
+verified numerically against dense angular control enumeration.
+
+For collision radius $R_c=\SI{1}{\metre}$, define
+\begin{equation}
+\ell(\z)=\sqrt{X^2+Y^2+\varepsilon_\ell}-R_c,qquad
+\mathcal C=\{\z:\ell(\z)\leq0\},
+\label{eq:terminal}
+\end{equation}
+where $\varepsilon_\ell$ only regularizes the derivative at the origin.  Let
+$t\in[-T,0]$ be backward time.  The pursuer minimizes separation while the
+evader maximizes it, giving
+\begin{equation}
+H(\z,\p)=\min_{\bm w_i\in\mathcal U}
+\max_{\bm w_e\in\mathcal U}
+\p\trans\big(\bm a_0+\mat G_i\bm w_i+\mat G_e\bm w_e\big).
+\label{eq:gameH}
+\end{equation}
+
+The physical interpretation of $\p=\nabla_{\z} V$ is local sensitivity.  For
+example, $p_X$ is the first-order change in safety value per metre of relative
+$X$ displacement, while $p_{r_i}$ measures sensitivity to pursuer yaw rate.
+The control policy does not use the value alone; it uses those velocity
+sensitivities through $\mat G_i\trans\p$ and $\mat G_e\trans\p$.  Accurate
+classification with inaccurate gradients may therefore generate poor physical
+commands.
+
+\subsection{Closed-form full-state Hamiltonian}
+
+For $\p=[p_X,p_Y,p_\psi,p_{u_e},p_{v_e},p_{u_i},p_{v_i},p_{r_e},p_{r_i}]\trans$,
+define the control costate directions
+\begin{align}
+c_{i0}&=p_{u_i}/M_{11},&
+c_{i1}&=(M_{22}p_{r_i}-M_{23}p_{v_i})/\Delta,\\
+c_{e0}&=p_{u_e}/M_{11},&
+c_{e1}&=(M_{22}p_{r_e}-M_{23}p_{v_e})/\Delta.
+\end{align}
+
+These expressions follow by multiplying the costate by the input matrices:
+\begin{equation}
+\mat G_i\trans\p=[c_{i0},c_{i1}]\trans,qquad
+\mat G_e\trans\p=[c_{e0},c_{e1}]\trans.
+\end{equation}
+The second component contains both $p_r$ and $p_v$ because a yaw moment changes
+both yaw rate and sway velocity.  This is the point at which coupled added mass
+enters the optimal control law.
+The elliptical support radii are
+\begin{equation}
+\rho_k=\sqrt{\alpha_u^2c_{k0}^2+\alpha_r^2c_{k1}^2+\varepsilon_H},
+\qquad k\in\{i,e\}.
+\end{equation}
+
+To derive the support function, parameterize an admissible command as
+\begin{equation}
+\bm w=\begin{bmatrix}F_{\max}\\0\end{bmatrix}
++\begin{bmatrix}\alpha_u&0\\0&\alpha_r\end{bmatrix}\bm y,qquad
+\|\bm y\|_2\leq1.
+\end{equation}
+For a control coefficient $\bm c=[c_0,c_1]\trans$,
+\begin{align}
+\bm c\trans\bm w
+&=F_{\max}c_0+
+[\alpha_uc_0,\alpha_rc_1]\bm y,\\
+\max_{\|\bm y\|\leq1}\bm c\trans\bm w
+&=F_{\max}c_0+sqrt{\alpha_u^2c_0^2+\alpha_r^2c_1^2},\\
+\min_{\|\bm y\|\leq1}\bm c\trans\bm w
+&=F_{\max}c_0-sqrt{\alpha_u^2c_0^2+\alpha_r^2c_1^2}.
+\end{align}
+The last two lines follow from Cauchy--Schwarz, with equality when $\bm y$ is
+parallel or antiparallel to the scaled coefficient vector.  Adding a small
+$\varepsilon_H$ regularizes only the undefined direction at zero coefficient.
+The min--max can then be evaluated analytically:
+\begin{equation}
+\boxed{
+H(\z,\p)=\p\trans\bm a_0(\z)
++\left(F_{\max}c_{i0}-\rho_i\right)
++\left(F_{\max}c_{e0}+\rho_e\right).}
+\label{eq:H9closed}
+\end{equation}
+The corresponding saddle commands are
+\begin{align}
+\bm w_i^*&=
+\begin{bmatrix}
+F_{\max}-\alpha_u^2c_{i0}/\rho_i\\
+-\alpha_r^2c_{i1}/\rho_i
+\end{bmatrix},\label{eq:wiopt}\\
+\bm w_e^*&=
+\begin{bmatrix}
+F_{\max}+\alpha_u^2c_{e0}/\rho_e\\
+\alpha_r^2c_{e1}/\rho_e
+\end{bmatrix}.
+\label{eq:weopt}
+\end{align}
+
+Equations~\eqref{eq:wiopt} and~\eqref{eq:weopt} are the equality cases of the
+support-function derivation.  The pursuer moves opposite its scaled coefficient
+because it minimizes; the evader moves along its coefficient because it
+maximizes.  Their signs therefore provide a compact implementation audit.  If
+both players are assigned the same sign, the learned PDE and rollout game no
+longer represent pursuit--evasion.
+These generalized commands are converted into port and starboard thrust by
+\eqref{eq:inverse_allocation}.
+
+\subsection{Variational inequality and exact terminal condition}
+
+The backward reachable tube value is the viscosity solution of
+\begin{equation}
+\boxed{
+\min\left\{
+\partial_tV(\z,t)+H\big(\z,\nabla_{\z} V(\z,t)\big),\;
+\ell(\z)-V(\z,t)
+\right\}=0,}
+\label{eq:HJI_VI}
+\end{equation}
+subject to
+\begin{equation}
+\boxed{V(\z,0)=\ell(\z).}
+\label{eq:terminal_bc}
+\end{equation}
+
+The minimum in~\eqref{eq:HJI_VI} enforces two inequalities and one
+complementarity condition:
+\begin{align}
+\partial_tV+H&\geq0,\\
+\ell-V&\geq0,\\
+(\partial_tV+H)(\ell-V)&=0
+\quad\text{in the classical smooth case}.
+\label{eq:complementarity}
+\end{align}
+Where $V<\ell$, the obstacle is inactive and the PDE branch must be zero.
+Where $V=\ell$, the value is attached to the collision obstacle and only the
+appropriate inequality is required of the PDE branch.  This branch structure
+is why an average of $|\min(r_{\mathrm{PDE}},r_{\mathrm{obs}})|$ is not fully
+diagnostic: one must also know which branch is active and whether each
+inequality is individually respected.
+
+At $t=0$, no future motion remains and the value must equal the signed distance.
+For $t<0$, the obstacle inequality gives $V\leq\ell$, so the danger set may
+expand beyond the terminal collision disk.  A solution that displays only the
+circle at a long horizon has satisfied the boundary geometry but has failed to
+learn the time evolution.
+The capture BRT at horizon $\tau=-t$ is
+\begin{equation}
+\mathcal B(\tau)=\{\z:V(\z,-\tau)\leq0\}.
+\end{equation}
+
+Instead of learning~\eqref{eq:terminal_bc} with a penalty, the implementation
+uses
+\begin{equation}
+\boxed{
+\Vh_\theta(\z,t)=\ell(\z)+t\,
+\operatorname{softplus}\!\left(\Nh_\theta(\z,t)\right),\qquad t\leq0.}
+\label{eq:exactBC}
+\end{equation}
+Therefore $\Vh_\theta(\z,0)=\ell(\z)$ for every network parameter vector, and
+$\Vh_\theta\leq\ell$ is consistent with the tube property.  This is the exact
+boundary condition used by the confirmed 9D trainer.
+
+The two properties can be checked algebraically.  Setting $t=0$ annihilates
+the network correction exactly.  For $t\leq0$, softplus is nonnegative, so
+$t\,\operatorname{softplus}(\Nh)\leq0$ and hence $\Vh\leq\ell$.  The network
+cannot violate either fact, even before training.  It still must learn the
+correct magnitude and state dependence of the negative correction.  ExactBC
+therefore removes one source of error; it does not solve the HJI equation by
+itself.
+
+Differentiating~\eqref{eq:exactBC} illustrates what is learned:
+\begin{align}
+\partial_t\Vh&=\operatorname{softplus}(\Nh)
++t\,\sigma(\Nh)\partial_t\Nh,\\
+\nabla_{\z}\Vh&=\nabla_{\z}\ell
++t\,\sigma(\Nh)\nabla_{\z}\Nh,
+\end{align}
+where $\sigma$ is the logistic function.  Near $t=0$, the spatial gradient is
+anchored to the known terminal geometry, while the learned time derivative
+controls the initial expansion of the tube.
+
+% ============================================================================
+\section{Physics-Informed Neural Approximation}
+\label{sec:method}
+
+\subsection{Representation}
+
+$\Nh_\theta$ is a three-hidden-layer SIREN with width 512.  All nonangular
+states and time are affinely mapped to $[-1,1]$, while the relative heading is
+represented by $(\cos\psi,\sin\psi)$.  The physical value is reconstructed by
+\eqref{eq:exactBC}; no arbitrary multiplier changes the physical HJI equation.
+
+For a nonangular coordinate $z_j\in[l_j,h_j]$, the input feature is
+\begin{equation}
+\bar z_j=2\frac{z_j-l_j}{h_j-l_j}-1.
+\end{equation}
+The feature vector contains $X,Y$, the sine and cosine of relative heading, the
+six body-velocity states and time.  Periodic embedding has two benefits: values
+at $-\pi$ and $+\pi$ become identical, and the derivative with respect to
+heading remains continuous across the coordinate seam.  Automatic
+differentiation through both the affine scaling and trigonometric embedding
+returns gradients with respect to the original physical inputs.
+
+A SIREN layer has the form
+\begin{equation}
+\bm h_{l+1}=\sin(\omega_l(\mat W_l\bm h_l+\bm b_l)).
+\end{equation}
+Sinusoidal activations preserve high-frequency derivatives better than
+saturating activations when a value field contains sharp directional changes.
+The first-layer frequency and initialization follow the SIREN prescription;
+the output layer is initialized so that the initial correction is small.  The
+network predicts one scalar, while all state and time derivatives are obtained
+from that same scalar computational graph.
+
+\subsection{Coordinate derivatives and physical scaling}
+
+Correct derivative scaling is essential because the Hamiltonian combines
+position, speed and yaw-rate costates with different physical units.  If a
+network internally uses $\bar z_j$, the chain rule is
+\begin{equation}
+\frac{\partial V}{\partial z_j}
+=\frac{2}{h_j-l_j}\frac{\partial V}{\partial\bar z_j}.
+\end{equation}
+For the angular embedding,
+\begin{equation}
+\frac{\partial V}{\partial\psi}
+=-\sin\psi\frac{\partial V}{\partial(\cos\psi)}
++\cos\psi\frac{\partial V}{\partial(\sin\psi)}.
+\end{equation}
+Using normalized derivatives directly in~\eqref{eq:H9closed} would rescale
+different physical effects unequally.  The implementation avoids this error by
+differentiating the complete physical-value function with respect to the
+unscaled input tensor.
+
+An output reparameterization $V=b+s\widetilde V$ is mathematically permissible
+only when every loss and derivative is converted consistently.  A factor such
+as 25 is an optimization convention, not an ASV physical constant.  The
+combined manuscript therefore states the physical value equation and reports
+any output scaling separately as a numerical implementation detail.
+
+\subsection{Residual and active branches}
+
+For each collocation sample, automatic differentiation provides
+$\partial_t\Vh$ and $\nabla_{\z}\Vh$.  Define
+\begin{equation}
+r_{\mathrm{PDE}}=\partial_t\Vh+H(\z,\nabla\Vh),\quad
+r_{\mathrm{obs}}=\ell-\Vh,\quad
+r_{\mathrm{VI}}=\min(r_{\mathrm{PDE}},r_{\mathrm{obs}}).
+\end{equation}
+Training minimizes a time-balanced mean absolute VI residual with secondary
+structure terms.  Validation preserves the original unweighted physical
+residual.  In addition to the global average, diagnostics record residuals by
+time interval, encounter type, and active branch.  This distinction matters:
+a low mean can conceal error concentrated near the zero level set or in a
+rare head-on encounter.
+
+The branch-resolved statistics use masks
+\begin{equation}
+\mathcal I_{\mathrm{PDE}}=\{r_{\mathrm{PDE}}\leq r_{\mathrm{obs}}\},\qquad
+\mathcal I_{\mathrm{obs}}=\{r_{\mathrm{obs}}<r_{\mathrm{PDE}}\}.
+\end{equation}
+For each mask, the analysis reports sample fraction, mean absolute residual,
+upper quantiles and signed bias.  The same quantities are stratified by time
+bin and encounter class.  This prevents a large number of easy obstacle points
+from hiding a poor PDE solution in the narrow region that determines the BRT.
+
+Secondary terms are used only to improve numerical structure; they do not
+replace the HJI residual.  Examples include penalties for violating
+$V\leq\ell$, excessive nonmonotonicity with horizon, and inconsistent values
+under equivalent periodic headings.  Training weights may be adjusted in a
+controlled ablation, but validation thresholds remain in physical units and are
+not weakened to make a checkpoint pass.
+
+\subsection{Curriculum and sampling}
+
+The horizon is expanded gradually and each accepted stage warm-starts the next.
+Uniform state/time draws remain the baseline distribution.  Separate diagnostic
+runs use replay mixtures to ensure that the thin collision-neighbourhood and
+operational head-on/crossing/overtaking regimes are observed.  Any reweighted
+objective is reported as such and is not called the unchanged uniform-mean
+baseline.
+
+Horizon marching addresses two coupled difficulties.  First, short-horizon
+values remain close to the known terminal distance and are easier to learn.
+Second, a long-horizon uniform time distribution allocates relatively few
+samples near $t=0$, even though that region determines the initial boundary
+slope.  Each stage therefore contains a curriculum phase in which the active
+horizon grows and a hold phase in which the complete interval is sampled at a
+fixed horizon.  A stage is saved before and after the hold so that regressions
+can be localized.
+
+For the 9D state box, naive uniform sampling also allocates little probability
+to simultaneous conditions such as near-collision distance, operational surge
+speed and head-on relative heading.  Structured mixtures deliberately expose
+these regimes, but their use changes the training objective.  The paper
+therefore distinguishes three notions:
+\begin{enumerate}
+  \item uniform draws, which estimate the uniform-domain residual;
+  \item reweighted uniform draws, which preserve support but alter the
+        objective mass assigned to regimes; and
+  \item targeted or trajectory samples, which add a different data source.
+\end{enumerate}
+Results from one category are not labeled as another.
+
+\subsection{Optimization state and actual Adam updates}
+
+The raw gradient does not fully describe an Adam step.  For parameter
+$\theta_j$, Adam maintains first and second moments
+\begin{align}
+m_{k,j}&=\beta_1m_{k-1,j}+(1-\beta_1)g_{k,j},\\
+v_{k,j}&=\beta_2v_{k-1,j}+(1-\beta_2)g_{k,j}^2,
+\end{align}
+and applies
+\begin{equation}
+\Delta\theta_{k,j}=-\alpha
+\frac{\widehat m_{k,j}}{\sqrt{\widehat v_{k,j}}+\epsilon}.
+\label{eq:adam_update}
+\end{equation}
+Consequently, resuming only network weights with a fresh optimizer creates a
+different experiment from resuming weights, moments, step count and random
+number state.  The diagnostic records layer-wise norms of $g_k$ and
+$\Delta\theta_k$, their cosine similarity, the update-to-parameter ratio and
+the contribution from each loss component.  This is particularly important at
+a fixed horizon, where momentum accumulated during curriculum expansion may
+continue to move the model after the data distribution has stopped changing.
+
+\subsection{Checkpoint contents and reproducibility}
+
+Every reproducible checkpoint stores network weights, optimizer state, global
+step, active horizon, random-number-generator states, architecture, physical
+constants, state ordering and training arguments.  The full-dynamics source
+used for the derivation has SHA256
+\begin{center}
+\scriptsize\texttt{1974327de5f1c3b3b8a454d7d457cf3f39d0580c3a996130ab9328cc2dfea33c}
+\end{center}
+This identifier prevents accidental comparison with a no-Coriolis or
+rigid-body-Coriolis source snapshot that uses the same state dimension.
+
+\begin{algorithm}[t]
+\caption{Exact-terminal neural HJI training and verification}
+\label{alg:train}
+\begin{algorithmic}[1]
+\REQUIRE horizon schedule $0<T_1<\cdots<T_K$, network $\Nh_\theta$
+\FOR{$k=1$ to $K$}
+  \STATE Draw state/time samples over $[-T_k,0]$.
+  \STATE Evaluate $\Vh$ using the exact ansatz~\eqref{eq:exactBC}.
+  \STATE Differentiate with respect to physical state and time.
+  \STATE Evaluate~\eqref{eq:H9closed} and residual~\eqref{eq:HJI_VI}.
+  \STATE Update $\theta$; preserve optimizer and random-number states.
+  \STATE Validate uniform, head-on, oblique, periodic, obstacle and monotonic tests.
+  \STATE Save arrival and fixed-horizon hold checkpoints.
+\ENDFOR
+\STATE Evaluate independent seeds and closed-loop physical-state rollouts.
+\end{algorithmic}
+\end{algorithm}
+
+\section{Step-by-Step Computational Workflow}
+\label{sec:workflow}
+
+\subsection{Step 1: freeze and identify the physical problem}
+
+Before constructing a neural network, the physical constants, state ordering,
+control convention, capture radius and time convention are frozen.  A source
+snapshot and hash are stored with the experiment.  This prevents an apparently
+minor dynamics edit from changing the PDE while a run is in progress.  The
+forward vessel model is exercised on straight, turning and mirrored commands,
+and every state derivative is checked for units and sign.
+
+The capture radius is part of the game definition rather than a display
+parameter.  Changing $R_c$ changes $\ell$, the exact terminal value, the BRT and
+the physical outcome criterion.  Likewise, changing from the elliptical
+control set to the full thruster diamond changes the support function and
+requires retraining; it is not a postprocessing option.
+
+\subsection{Step 2: verify the differential-game algebra}
+
+The relative drift is compared with finite differences of two independently
+propagated world-frame vessels.  The input matrices are checked one column at a
+time.  The analytical Hamiltonian is compared with dense enumeration of both
+control angles, and the saddle commands are mapped back to individual thrusts.
+These tests require no neural network.  A failure at this stage is an equation
+or implementation error and cannot be repaired by longer training.
+
+\subsection{Step 3: reproduce the reduced benchmark}
+
+The 3D problem is trained from multiple seeds with the same time sign, player
+order and terminal-set convention intended for 9D.  Its zero contour is
+compared against the analytical barrier for every reported heading.  The raw
+heading, periodic heading, structured-sampling and reflection configurations
+are evaluated as matched ablations.  This step checks the neural PDE pipeline
+without hydrodynamic or high-dimensional sampling ambiguity.
+
+\subsection{Step 4: initialize the 9D exact-boundary model}
+
+At initialization, the learned correction is small and
+$V(\z,t)\approx\ell(\z)$.  Tests at $t=0$ confirm exact terminal equality;
+tests at negative time confirm $V\leq\ell$.  Periodic copies of the same state
+are evaluated at $\psi=-\pi$ and $+\pi$.  The initial spatial derivative of
+$\ell$ is also checked against the analytic expression
+\begin{equation}
+\nabla_{\z}\ell=
+\left[\frac{X}{\sqrt{X^2+Y^2+\varepsilon_\ell}},
+\frac{Y}{\sqrt{X^2+Y^2+\varepsilon_\ell}},0,\ldots,0\right]\trans.
+\end{equation}
+This ensures that input normalization and state ordering have not altered the
+known boundary derivative.
+
+\subsection{Step 5: expand the horizon}
+
+At a curriculum stage with active horizon $T_k$, time samples occupy
+$[-T_k,0]$.  The optimizer first encounters states close to the terminal
+geometry and then progressively longer characteristics.  At the requested
+horizon, the time interval is held fixed and optimization continues without
+changing the sampling support.  Arrival and hold checkpoints preserve the
+optimizer and random-number state so that curriculum effects can be separated
+from fixed-horizon convergence.
+
+Every validation event uses samples generated independently from the update
+batch.  A checkpoint advances only under the predetermined policy of the
+experiment.  In an exploratory continuation, failed checks may be recorded and
+the horizon advanced, but such a checkpoint is labeled ``completed'' rather
+than ``accepted.''  This distinction prevents an exploratory long-horizon model
+from being mistaken for a verified gate.
+
+\subsection{Step 6: inspect learning rather than only loss}
+
+For each validation checkpoint, the analysis stores the mean and tail of the
+VI residual, branch fractions, boundary geometry, physical-coordinate
+derivatives and actual Adam updates.  The results are compared with the
+preceding checkpoint using identical validation samples.  Three different
+patterns have different interpretations:
+\begin{enumerate}
+  \item residual and boundary both improve: ordinary learning progress;
+  \item residual improves while the boundary degrades: the average objective
+        is moving effort away from the decision surface; and
+  \item residual and boundary stagnate with tiny updates: the optimization is
+        step-limited or the representation supplies insufficient gradient.
+\end{enumerate}
+Changing sampling, a loss weight or learning rate is then tested from a common
+checkpoint in a bounded matched comparison.  Several simultaneous changes
+would make the cause of improvement unidentifiable.
+
+\subsection{Step 7: verify policy and fresh-seed behavior}
+
+Once equation checks pass, the value gradient is used in closed-loop rollouts.
+The rollout integrator uses the same full dynamics but does not use the HJI
+residual.  A separate adversarial optimizer can provide a stronger test by
+searching over control sequences without following the neural policy.  Finally,
+untouched random validation seeds determine whether a favorable original seed
+was statistical variation.  A single favorable contour or rollout is never
+sufficient for promotion.
+
+\subsection{Failure-diagnosis decision sequence}
+
+The following order minimizes unnecessary retraining:
+\begin{enumerate}
+  \item If terminal or periodic tests fail, inspect model loading, time sign and
+        feature construction.
+  \item If thrust or Hamiltonian checks fail, inspect state indices, player
+        signs, coupled input directions and allocation.
+  \item If only one encounter fails, inspect its time--branch residual and
+        sampling probability.
+  \item If seeds disagree despite similar residuals, inspect derivative scales,
+        actual optimizer updates and boundary conditioning.
+  \item If simulation passes but physical tests fail, inspect plant mismatch,
+        state estimation, latency and thrust realization before changing the
+        neural objective.
+\end{enumerate}
+This sequence separates algebra, approximation and physical-model errors.
+
+\subsection{Computational cost and numerical precision}
+
+HJI training requires first derivatives of the value with respect to ten
+inputs and backpropagation through those derivatives to the parameters.  Memory
+is therefore dominated by the derivative computational graph rather than the
+forward network alone.  Batch size and network width must be selected together;
+an out-of-memory restart at a different batch size changes gradient noise and
+must be recorded.  Float32 is used for large GPU batches, while selected
+Hamiltonian, allocation and finite-difference checks are repeated in float64.
+Checkpoint evaluation runs with fixed model mode and explicitly enabled input
+gradients even though parameter gradients are not needed.
+
+\subsection{Dimensional interpretation of the HJI terms}
+
+The value has units of metres.  Thus $V_t$ has units of metres per second and
+each term in $\nabla V\trans\dot\z$ must have the same units.  Position
+costates are dimensionless, surge and sway costates have units of seconds, and
+yaw-rate costates have units of metre-seconds per radian.  Multiplying by their
+respective state derivatives produces a closing-rate contribution.  This
+dimensional check is useful when interpreting gradient magnitudes: a larger raw
+costate in one coordinate does not necessarily mean a larger contribution to
+the Hamiltonian.
+
+For reporting, the Hamiltonian is decomposed into
+\begin{equation}
+H=H_{XY\psi}+H_{\nu,e}+H_{\nu,i}+H_{u,i}+H_{u,e},
+\end{equation}
+where the first term contains relative kinematics, the next two contain
+uncontrolled vessel accelerations, and the last two are optimized control
+support terms.  Signed quantiles of this decomposition reveal cancellations
+that can make the total residual small even when individual learned
+sensitivities are large.
+
+% ============================================================================
+\section{Numerical Verification and Current Results}
+\label{sec:results}
+
+\subsection{Verification hierarchy}
+
+The following checks are deliberately separated:
+\begin{enumerate}
+  \item \emph{analytical verification}: comparison with the Merz barrier in 3D;
+  \item \emph{equation checks}: terminal equality, periodicity, HJI-VI residual,
+        obstacle consistency and horizon monotonicity;
+  \item \emph{reproducibility checks}: independent seeds and boundary IoU;
+  \item \emph{policy checks}: closed-loop rollouts under the gradient-derived
+        saddle controls; and
+  \item \emph{physical validation}: two real ASVs, which remains pending.
+\end{enumerate}
+
+These levels answer different questions.  An analytical comparison tests the
+entire computed boundary but is available only for the reduced model.  Equation
+checks test whether a network is self-consistent with the posed PDE.  Seed
+agreement tests numerical reproducibility.  Policy rollouts test whether the
+learned gradient produces behavior consistent with the value sign.  Physical
+experiments test the combined model, estimator, network and actuators.  Passing
+an earlier level does not imply passing a later one.
+
+\subsection{Detailed 9D validation metrics}
+
+Uniform VI error is estimated on independent samples not reused for gradient
+updates.  Dedicated encounter sets fix operational relative geometry while
+randomizing remaining states within stated bounds.  The validation vector
+contains at least
+\begin{align}
+E_{\mathrm{unif}}&=\mathbb E_{\mathrm{uniform}}|r_{\mathrm{VI}}|,\\
+E_{\mathrm{head}}&=\mathbb E_{\mathrm{head-on}}|r_{\mathrm{VI}}|,\\
+E_{\mathrm{obl}}&=\mathbb E_{\mathrm{oblique}}|r_{\mathrm{VI}}|,\\
+E_{\mathrm{per}}&=\max|V(\psi=-\pi)-V(\psi=\pi)|.
+\end{align}
+Obstacle violation is measured using the positive part $[V-\ell]_+$, and
+monotonicity violation compares values at nested horizons.  Terminal equality
+is evaluated directly at $t=0$ even though it holds by construction; this
+catches loader or time-convention errors.
+
+Boundary quality is evaluated separately from residual quality.  On a chosen
+velocity and heading slice, the zero contour is extracted by interpolation on
+a dense planar grid.  Connected components, enclosed area, radial extent and
+pairwise intersection-over-union are recorded.  A low PDE error accompanied by
+large boundary motion is treated as a failure because the BRT, rather than the
+residual, is the desired object.
+
+\subsection{Localization by time, encounter and VI branch}
+
+To identify where learning fails, time is divided into intervals
+$[0,0.5]$, $(0.5,1]$, and subsequent equal-width bins up to the active horizon.
+Encounter classes include head-on, crossing, overtaking, separating and
+uniform background.  Within every cell of this time--encounter table, samples
+are split by active VI branch.  The resulting tensor of errors answers whether
+error appears when a new time interval is introduced, whether it concentrates
+in a physically important encounter, and whether the model fails on the PDE or
+collision-obstacle branch.
+
+Physical-coordinate derivative summaries accompany the residual table.  For
+each coordinate, the median, 90th and 99th percentiles of
+$|\partial V/\partial z_j|$ are reported, together with layer-wise activation,
+gradient and Adam-update norms.  This separates a genuinely insensitive value
+from a network whose early layer or velocity features receive negligible
+updates.
+
+\subsection{Reduced benchmark}
+
+Table~\ref{tab:3d_ablation} summarizes the completed 3D ablation.  It verifies
+that periodic representation is required before concentrating samples near
+$\pm\pi$.
+\begin{table}[t]
+\centering
+\caption{Reduced-model boundary Chamfer error against the analytical solution.}
+\label{tab:3d_ablation}
+\begin{tabular}{lcc}
+\toprule
+Configuration & Key components & Error (cm)\\
+\midrule
+Baseline & raw heading, uniform sampling & 3.46\\
+Periodic & $(\cos\psi,\sin\psi)$, uniform sampling & 2.60\\
+Hard heading only & raw heading, concentrated sampling & 4.39\\
+Full reduced model & periodic, structured, reflection & \textbf{2.05}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Nine-state sensitivity and controlled ablations}
+
+The full-dynamics experiments show that the value boundary is substantially
+more sensitive than in 3D.  The terminal loss depends directly only on $(X,Y)$,
+whereas six velocity states enter through the Hamiltonian.  Consequently, two
+models can have similar averaged residuals while learning different velocity
+gradients and therefore different zero level sets.  Optimizer-state audits also
+show that saved Adam momentum can make the actual parameter update differ from
+the direction suggested by the instantaneous raw gradient.
+
+This observation does not mean that the mathematical HJI problem has no
+solution.  It means that the finite neural representation and sampled residual
+can admit materially different approximate zero level sets.  We therefore use
+``training nonuniqueness'' or ``approximation sensitivity'' for the observed
+phenomenon and reserve ``ill posed'' for a mathematical claim that would require
+a separate analytical proof.
+
+The completed study therefore treats seed disagreement and independent rollout
+error as failures even when the mean residual is small.  A no-Coriolis run
+produced smoother, elongated capture sets (Fig.~\ref{fig:nocoriolis}), but it is
+an ablation and not the physically confirmed dynamics.  It must not be used as
+evidence that Coriolis may be removed from the final plant model.
+
+The diagnostic is informative because it changes one mechanism while keeping
+the state dimension, terminal geometry and neural architecture fixed.  A
+smoother no-Coriolis result indicates that the coupled drift makes optimization
+harder; it does not establish that the omitted term is small in the operational
+regime.  In a representative turn, Coriolis forces can be comparable to or
+larger than individual damping terms, so deletion changes the physical capture
+boundary.
+
+\begin{figure}[t]
+  \centering
+  \maybegraphic{figures/nocoriolis_capture_heading_step34.png}
+  \caption{Nine-state no-Coriolis diagnostic over eight relative headings.
+  The black curves are learned 10-s zero level sets and the green dashed circle
+  is the terminal collision disk.  The result isolates an optimization effect
+  while retaining all nine states; it is not the final physical model.}
+  \label{fig:nocoriolis}
+\end{figure}
+
+Figure~\ref{fig:seed} illustrates the need for multi-seed boundary comparison,
+and Fig.~\ref{fig:viscosity} records the smoothing effect of the tested
+velocity-subspace regularization.  These experiments diagnose approximation
+sensitivity; they do not change the HJI definition or the physical model.
+
+Velocity-subspace viscosity and gradient regularization were tested as
+controlled numerical remedies.  A viscosity term penalizes rapid curvature and
+encourages nearby samples to select a similar solution, while a nuisance
+gradient penalty discourages large velocity sensitivities unsupported by the
+terminal function.  These terms can improve smoothness and seed agreement, but
+they introduce bias and cannot be accepted solely because a plot looks cleaner.
+The unchanged HJI residual and independent rollout checks determine whether the
+result is actually safer or more accurate.
+
+\begin{figure}[t]
+  \centering
+  \maybegraphic{figures/seed_disagreement.png}
+  \caption{Representative seed-to-seed disagreement in a nine-state slice.}
+  \label{fig:seed}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \maybegraphic{figures/viscosity_shapes.png}
+  \caption{Controlled regularization study in the velocity subspace.}
+  \label{fig:viscosity}
+\end{figure}
+
+\subsection{Closed-loop rollout verification}
+
+At rollout step $n$, the measured or simulated state is transformed to
+~\eqref{eq:state9}, the remaining time is $\tau_n=T-s_n$, and the network is
+evaluated at $t_n=-\tau_n$.  Automatic differentiation gives $\nabla V$;
+equations~\eqref{eq:wiopt} and~\eqref{eq:weopt} give both players' generalized
+commands; and~\eqref{eq:inverse_allocation} gives four individual thrusts.  The
+full twelve-state world-frame vessels are then integrated forward.  The
+relative state is reconstructed from the two absolute states at the next step
+instead of independently integrating both representations, avoiding accumulated
+frame inconsistency.
+
+For every rollout the logger stores $V(t)$, separation, $(u,v,r)$, headings,
+generalized commands, individual thrusts and saturation flags.  Capture occurs
+when separation first becomes less than or equal to $R_c$.  The three existing
+head-on numerical cases are summarized in Table~\ref{tab:rollout_cases}; they
+are inputs to the physical protocol, not measured results.
+
+\begin{table}[t]
+\centering
+\caption{Existing numerical head-on rollout cases for experimental replay.}
+\label{tab:rollout_cases}
+\begin{tabular}{lcccc}
+\toprule
+Case & Initial separation (m) & Initial $V$ & Minimum separation (m) & Result\\
+\midrule
+Inside realized set & 2.90 & $-0.27$ & 0.98 & captured\\
+Conservative gap & 3.85 & $-0.08$ & 1.11 & escaped\\
+Clear outside & 5.50 & $+0.90$ & 1.93 & escaped\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Sensitivity, Error Propagation, and Interpretation of the Boundary}
+\label{sec:sensitivity}
+
+\subsection{From value error to boundary displacement}
+
+The principal object of interest is the zero level set, not the numerical value
+far from zero.  Let $\z_b$ lie on a smooth portion of the true boundary and let
+$\widehat V=V+\delta V$.  A first-order perturbation in a unit normal direction
+$\bm n$ gives
+\begin{equation}
+0=\widehat V(\z_b+\delta r\bm n)
+\approx \delta V(\z_b)+\delta r\,\nabla V(\z_b)\trans\bm n.
+\end{equation}
+Thus
+\begin{equation}
+\delta r\approx-\frac{\delta V}{\nabla V\trans\bm n}.
+\label{eq:boundary_conditioning}
+\end{equation}
+A low-contrast boundary with small normal gradient can move substantially under
+a modest value error.  This explains why two checkpoints with similar residuals
+may have visibly different contours.  Validation therefore reports both value
+error surrogates and boundary-normal gradient magnitude.
+
+On a fixed $(u,v,r,\psi)$ slice, the spatial normal is obtained from
+$(V_X,V_Y)$.  The conditioning indicator
+\begin{equation}
+\kappa_b=\frac{1}{\sqrt{V_X^2+V_Y^2}+\epsilon}
+\end{equation}
+is mapped along the contour.  Regions of large $\kappa_b$ require denser
+validation and are expected to show larger seed-to-seed radial variation.
+Because the complete 9D boundary also has velocity-state normals, this planar
+quantity is explicitly a slice diagnostic rather than a global condition
+number.
+
+\subsection{Gradient error and control error}
+
+The policy depends on normalized costate directions.  For one player, let
+$\bm d_c=[\alpha_uc_0,\alpha_rc_1]\trans$ and ignore $\varepsilon_H$ away from
+the origin.  The variable part of the optimal command is proportional to
+$\bm d_c/\|\bm d_c\|$.  A costate error parallel to $\bm d_c$ mainly changes
+the support magnitude, whereas an orthogonal error rotates the commanded point
+around the control ellipse.  Near $\|\bm d_c\|=0$, direction becomes poorly
+conditioned and the regularizer $\varepsilon_H$ prevents division by zero but
+cannot create a physically meaningful preferred direction.
+
+For this reason the audit records the angle between commands produced by
+independent seeds at identical states, not only the difference between their
+values.  A checkpoint can classify a state consistently yet prescribe a
+different turn because its velocity gradients differ.  Physical rollout
+validation must exercise the feedback command, not merely evaluate $V_0$.
+
+\subsection{Time discretization and inference rate}
+
+The HJI policy is continuous-time, but simulation and hardware update commands
+at finite intervals.  With zero-order-held thrust, the applied command over
+$[s_n,s_{n+1})$ was computed from the state at $s_n$.  If the update period is
+$h$, local state error contains integration error and feedback delay.  Numerical
+convergence is checked by repeating rollouts with $h$, $h/2$ and $h/4$ while
+keeping the same checkpoint.  Minimum separation and capture classification
+should stabilize as $h$ decreases.
+
+The physical controller uses the measured end-to-end rate, which may be lower
+than the simulation step.  A simulation result obtained only at an unrealistically
+high inference rate is not a valid predictor of hardware performance.  Logged
+latency distributions are replayed offline by delaying state samples and
+holding commands.  If the classification changes under observed delays, latency
+must be modeled as a disturbance or included in the safety margin.
+
+\subsection{State-estimation uncertainty}
+
+Let the estimated state be $\widehat\z=\z+\bm e_z$ with covariance
+$\mat\Sigma_z$.  A first-order value uncertainty is
+\begin{equation}
+\sigma_V^2\approx\nabla V\trans\mat\Sigma_z\nabla V.
+\end{equation}
+Near the boundary, reporting only the sign of $V(\widehat\z)$ ignores this
+uncertainty.  A simple operational confidence score is
+\begin{equation}
+m_V=\frac{V(\widehat\z)}{\sigma_V+\epsilon}.
+\end{equation}
+Small $|m_V|$ identifies states whose classification is sensitive to navigation
+noise.  This quantity does not replace robust reachability, since linear
+propagation and Gaussian covariance may be inaccurate, but it makes experimental
+boundary uncertainty explicit.
+
+Heading uncertainty deserves particular attention.  It changes the relative
+position through the rotating frame and changes the periodic heading features.
+The covariance transformation therefore includes the Jacobian of both
+$\mat R(\psi_i)\trans(\bm p_e-\bm p_i)$ and
+$\operatorname{wrap}(\psi_e-\psi_i)$.  Computing $X,Y$ from independently
+filtered, unsynchronized headings can create a fictitious lateral velocity and
+corrupt precisely the costates that choose yaw thrust.
+
+\subsection{Parameter and model sensitivity}
+
+The full value depends parametrically on inertia, damping, arm length, maximum
+thrust and capture radius.  Re-training for every uncertainty sample is
+expensive, so sensitivity is first screened in forward rollouts.  Parameters
+are perturbed within identification confidence ranges while holding the neural
+policy fixed.  A capture outcome that changes under small plausible
+perturbations indicates that the nominal boundary is not robust enough for a
+physical claim.
+
+Arm length and maximum thrust affect both the plant and the control set.
+Changing $d$ alters the allocation map, yaw acceleration and ellipse semi-axis
+$\alpha_r$; changing $F_{\max}$ alters the centre and both semi-axes.  These
+parameters must therefore be changed consistently in dynamics, Hamiltonian and
+command conversion.  Perturbing only the forward simulator would test policy
+robustness, whereas perturbing the PDE definition describes a different game.
+
+\subsection{Toward robust reachability}
+
+A future robust formulation may introduce a bounded disturbance $\bm w_d$ for
+current, unmodeled force and estimation error:
+\begin{equation}
+\dot\z=\bm a_0+\mat G_i\bm w_i+\mat G_e\bm w_e+\mat G_d\bm w_d.
+\end{equation}
+If disturbance is adversarial, the Hamiltonian gains an additional support term
+$\max_{\bm w_d\in\mathcal D}\p\trans\mat G_d\bm w_d$.  This generally expands
+the danger set.  Such a robust result should be trained and labeled separately;
+adding an empirical distance margin to a nominal contour is not equivalent
+unless a supporting error bound is proved.
+
+\subsection{Statistical interpretation of physical trials}
+
+Repeated physical outcomes are Bernoulli observations conditional on an initial
+state distribution, environmental conditions and safety interventions.  A
+three-run pilot can detect gross disagreement but cannot precisely estimate a
+rare false-safe probability.  The journal revision will therefore report the
+number of valid trials and confidence intervals, not only percentages.  Near
+the transition radius, a logistic mixed-effects model can relate capture
+probability to initial radial offset while accounting for run-day or vessel
+effects.
+
+The experimental unit is one independently initialized encounter.  Multiple
+high-rate samples from the same trajectory are not independent trials.  If both
+vessels are reused across all runs, conclusions apply to those platforms and
+calibrations; generalization to other hulls requires additional vessels or
+identification evidence.  These statistical limits are stated alongside the
+physical results rather than hidden by dense time-series plots.
+
+% ============================================================================
+\section{Planned Physical Validation}
+\label{sec:experiment}
+
+\subsection{Purpose and separation of validation tasks}
+
+The physical program contains two distinct experiments.  First, single-vessel
+system identification checks whether measured accelerations agree with the
+3-DOF plant under known thrust.  Second, the two-vessel experiment checks the
+learned capture classification and feedback policy.  Combining them into one
+trial would make a mismatch impossible to localize: an incorrect BRT and an
+incorrect thrust model can produce similar separation errors.
+
+The experiment validates a checkpoint only under the same model slice that
+generated its prediction.  A no-Coriolis checkpoint can be tested as a
+diagnostic, but its result cannot validate the confirmed full-dynamics model.
+Before every campaign the checkpoint path, source hash, state order, horizon,
+capture radius and thruster calibration version are recorded.
+
+\subsection{Single-vessel plant verification}
+
+Each ASV is first tested independently in calm water.  The required maneuvers
+are symmetric acceleration, constant differential-thrust turns in both
+directions, a thrust swap, and a zero-moment straight run.  Measured pose is
+differentiated with a documented filter to obtain $(u,v,r)$ and accelerations.
+For each sample, the model predicts
+\begin{equation}
+\dot\nuu_{\mathrm{pred}}=\mat M^{-1}
+[\tauB-\mat C(\nuu)\nuu-\bm d(\nuu)].
+\end{equation}
+The comparison reports axis-wise RMSE, bias, peak error and one-step prediction
+error.  Port/starboard swapped trials test the sign of $\tau_r$ and the parity
+of the sway/yaw response.  Straight runs test whether unmodeled asymmetry
+causes a persistent turn at equal thrust.  If these checks fail materially, the
+hydrodynamic model must be corrected before interpreting the HJI experiment.
+
+\subsection{State estimation and synchronization}
+
+The online policy requires all nine relative states.  World-frame positions and
+headings are obtained from the navigation systems, while surge, sway and yaw
+rate are estimated in each vessel body frame.  At timestamp $s_n$, the estimator
+forms
+\begin{align}
+\begin{bmatrix}X\\Y\end{bmatrix}_n
+&=\mat R(\psi_{i,n})\trans
+(\bm p_{e,n}-\bm p_{i,n}),\\
+\psi_n&=\operatorname{wrap}(\psi_{e,n}-\psi_{i,n}),
+\end{align}
+and concatenates velocities in exactly the order in~\eqref{eq:state9}.
+Measurements must be time aligned before this transformation.  A latency
+$\delta$ rotates and translates the apparent encounter state; therefore sensor,
+network-inference and actuator timestamps are logged separately.  Offline
+analysis replays the recorded state through the checkpoint to verify that the
+command issued in real time is reproducible.
+
+\subsection{Online feedback and thrust command generation}
+
+At each control update:
+\begin{enumerate}
+  \item compute remaining time $\tau_n=\max(T-s_n,0)$ and network time
+        $t_n=-\tau_n$;
+  \item evaluate $V(\z_n,t_n)$ and its physical-coordinate gradient;
+  \item compute $c_{i0},c_{i1},c_{e0},c_{e1}$ and the two support radii;
+  \item evaluate~\eqref{eq:wiopt}--\eqref{eq:weopt};
+  \item convert generalized commands by~\eqref{eq:inverse_allocation};
+  \item convert force to PWM using the measured static curve; and
+  \item transmit both commands with a common validity timestamp.
+\end{enumerate}
+The supervisor checks stale state, nonfinite network output, thrust bounds,
+communication loss and geofence proximity.  A safety abort overrides the HJI
+command but is logged as an intervention rather than counted as an autonomous
+escape.
+
+\subsection{Initial-condition protocol}
+
+For the initial head-on tests, the pursuer begins at the origin facing $+X$,
+the evader is directly ahead facing $-X$, both begin at
+$u=\SI{0.8}{\metre\per\second}$ with $v=r=0$, the horizon is
+\SI{10}{\second}, and capture is separation below \SI{1}{\metre}.  The boats
+must enter a tolerance window for position, heading and velocity before the
+autonomous trial clock begins.  The actual state at release, rather than the
+nominal placement, is used when evaluating $V_0$.
+
+The minimum validation set contains three outcome classes: predicted capture,
+near-boundary/conservative, and predicted clear escape.  Each condition is
+repeated at least three times.  The clear case is run first, followed by the
+near-boundary case and finally the predicted-capture case under the independent
+safety supervisor.  Further trials at relative headings $0^\circ$, $90^\circ$
+and $180^\circ$ test whether the predicted capture set is genuinely
+heading-dependent rather than merely a collision disk.
+
+\begin{table}[t]
+\centering
+\caption{Physical-validation fields to be completed from measured runs.}
+\label{tab:physical}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lcccccc}
+\toprule
+Case & $X_0$ (m) & $\psi_0$ & $V_0$ & $d_{\min}$ (m) & Outcome & Repeats\\
+\midrule
+Predicted capture & 2.90 & $180^\circ$ & \textit{pending} & \textit{pending} & \textit{pending} & $\geq3$\\
+Near boundary & 3.85 & $180^\circ$ & \textit{pending} & \textit{pending} & \textit{pending} & $\geq3$\\
+Predicted clear & 5.50 & $180^\circ$ & \textit{pending} & \textit{pending} & \textit{pending} & $\geq3$\\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+\subsection{Outcome definitions}
+
+A trial is physically captured if measured separation crosses $R_c$ before
+the horizon.  If physical contact is prohibited, the supervisor may use a
+larger abort radius $R_a>R_c$; such a run is reported as ``aborted inside the
+validation corridor'' and is not silently relabeled as capture.  Escape means
+the horizon completes without capture or safety intervention.  A run with
+communication loss, estimator reset, geofence intervention or command
+saturation beyond the modeled set is invalid and repeated.
+
+The classification categories are
+\begin{align}
+\text{true danger: }& V_0\leq0\ \text{and capture occurs},\\
+\text{false safe: }& V_0>0\ \text{and capture occurs},\\
+\text{conservative: }& V_0\leq0\ \text{and escape occurs},\\
+\text{true safe: }& V_0>0\ \text{and escape occurs}.
+\end{align}
+False-safe outcomes are the critical safety error.  Conservative outcomes may
+be acceptable operationally but indicate lost navigable space.
+
+\subsection{Boundary estimation and uncertainty}
+
+The principal quantitative result will be the radial boundary error
+\begin{equation}
+e_r(\psi)=r_{\mathrm{physical}}(\psi)-r_{\mathrm{network}}(\psi),
+\end{equation}
+together with false-safe rate, conservative rate, minimum separation, time to
+minimum separation, state-estimation delay and commanded-versus-realized
+thrust.  Until these measurements are inserted, the manuscript reports
+numerical reachability rather than experimentally certified collision safety.
+
+At a fixed relative heading, a bracketed sequence of initial radii is used to
+locate the physical transition.  The next radius is chosen between the largest
+captured and smallest escaped radii, subject to safety and repeat requirements.
+Because outcomes near the boundary may be stochastic, the empirical capture
+probability is fitted as a function of radius and the 50\% transition is
+reported with a confidence interval.  Position uncertainty is propagated into
+separation and radial-boundary uncertainty.  Trial order is randomized within
+safe blocks to reduce bias from battery state, wind and current drift.
+
+\subsection{Data products and reporting}
+
+Every trial produces synchronized raw and processed logs containing navigation
+measurements, the 9D state, $V$, $\nabla V$, active horizon, generalized thrust,
+individual force and PWM commands, measured actuator feedback, supervisor
+flags and environmental measurements.  The journal revision will include:
+\begin{enumerate}
+  \item trajectory maps with predicted moving capture contours;
+  \item separation and value traces with capture/abort thresholds;
+  \item commanded and realized thrust for both vessels;
+  \item a confusion matrix and boundary-error-versus-heading plot; and
+  \item a table of plant-model and end-to-end latency errors.
+\end{enumerate}
+
+% ============================================================================
+\section{Extension to Multiple Vessels}
+
+\subsection{Why the two-vessel checkpoint cannot be used as a centralized
+four-vessel value}
+
+Four six-state vessels have 24 physical states before exploiting invariance.
+More importantly, the game has multiple interacting controls and six unordered
+collision pairs.  A two-vessel value receives only one relative pose and two
+velocity triplets; it has no representation of a second simultaneous threat.
+Concatenating additional states to its input or evaluating one arbitrary pair
+therefore does not solve the centralized four-player HJI problem.
+
+\subsection{Pairwise decomposition}
+
+A practical first extension evaluates the trained two-vessel value for every
+ordered pair.  For vessel $a$ relative to vessel $b$, form the same 9D state
+$\z_{ab}$ and compute
+\begin{equation}
+V_{ab}=V(\z_{ab},t),\qquad
+\bm c_{a|b}=\mat G_a\trans\nabla V_{ab}.
+\end{equation}
+With four vessels there are six unordered geometric encounters and up to twelve
+ordered control responsibilities.  The scalar values rank threats, but ranking
+alone is insufficient when two values are simultaneously near zero.
+
+One simple policy selects the most dangerous neighbor
+\begin{equation}
+b_a^*=\arg\min_{b\neq a}V_{ab}
+\end{equation}
+and applies the associated pairwise command.  This avoids averaging, but it may
+switch rapidly between nearly equal threats and can ignore a second constraint.
+A hysteresis margin and dwell time reduce chattering but still do not guarantee
+simultaneous feasibility.
+
+\subsection{Control arbitration as a constrained optimization}
+
+A stronger construction treats each active pair as a local safety inequality.
+At one control instant, choose the generalized command $\bm w_a$ closest to a
+nominal navigation command while satisfying all active pairwise descent
+conditions and the ellipse:
+\begin{align}
+\min_{\bm w_a,\xi_b}\quad
+&\|\bm w_a-\bm w_{a,\mathrm{nom}}\|_{\mat W}^2
++\lambda\sum_{b\in\mathcal N_a}\xi_b^2,\\
+\text{s.t.}\quad
+&\mathcal G_{ab}(\bm w_a)\geq-\xi_b,
+\quad \xi_b\geq0,\quad b\in\mathcal N_a,\\
+&\bm w_a\in\mathcal U.
+\end{align}
+Here $\mathcal G_{ab}$ is constructed from the pairwise value derivative under
+the candidate own-vessel control and a stated assumption about the other
+vessel.  Slack variables expose conflicts rather than hiding them.  If no
+command satisfies all constraints without slack, the configuration is a
+multi-agent conflict that the pairwise certificate alone cannot resolve.
+
+\subsection{Four-vessel validation sequence}
+
+Simulation should progress from one active pair with two distant bystanders,
+to two independent conflicts, to three vessels converging on one vessel, and
+finally to a symmetric four-way crossing.  Metrics include every pairwise
+minimum separation, number and duration of active constraints, switching rate,
+command saturation, accumulated slack and deadlock.  Physical four-vessel tests
+should begin only after the two-vessel plant and boundary experiments are
+complete.  The pairwise construction is scalable engineering, but it is not a
+centralized four-vessel reachability proof and is therefore stated as future
+work.
+
+% ============================================================================
+\section{Discussion}
+
+\subsection{What the 3D verification establishes}
+
+The reduced benchmark verifies the numerical pipeline in a setting with an
+analytical boundary, but it cannot validate the 9D hydrodynamic model.  The
+full problem adds six dynamic states whose gradients directly influence the
+Hamiltonian, nonlinear drift terms, actuator coupling and a much smaller
+fraction of safety-critical samples in the training domain.  These mechanisms
+explain why increasing network size or collocation count alone does not ensure
+a correct boundary.
+
+More precisely, the reduced result establishes the sign and player order of
+the Hamiltonian, the backward-time convention, periodic heading treatment,
+exact terminal construction and contour-comparison software.  It also shows
+that the chosen neural family can represent a nontrivial reachability boundary.
+It does not establish that the 9D collocation distribution sufficiently covers
+all velocity states or that the identified hydrodynamic equations match the
+physical ASV.
+
+\subsection{Why the velocity states are difficult}
+
+The terminal function has zero derivative with respect to all six velocity
+states.  Near $t=0$, velocity sensitivities must emerge through the PDE rather
+than from direct boundary supervision.  These sensitivities then affect the
+Hamiltonian twice: through the nonlinear acceleration drift and through the
+control coefficients $c_{k0},c_{k1}$.  Small derivative errors can consequently
+change both the predicted value evolution and the policy used to verify it.
+
+The state scales also differ.  Position spans tens of metres, surge roughly one
+metre per second, sway a smaller interval, and yaw rate radians per second.
+Input normalization equalizes numerical ranges at the first layer, but it does
+not make the physical derivative contributions equal.  The chain-rule factors
+and drift magnitudes determine which costates dominate $H$.  This motivates
+reporting physical-coordinate derivative distributions rather than only neural
+feature gradients.
+
+\subsection{Why more samples alone may not solve the problem}
+
+Increasing a uniform batch reduces Monte Carlo variance but preserves the same
+probability distribution.  If the set that controls boundary propagation
+occupies a tiny fraction of the 9D volume, doubling the batch may still provide
+few relevant points per update.  Reweighting increases exposure but changes the
+objective and can overfit selected regimes.  The appropriate response is to
+state the sampling measure, compare against an independent uniform validator,
+and test whether improvements transfer across encounter classes and seeds.
+
+Likewise, a lower learning rate can stabilize a fixed-horizon hold but cannot
+add missing information.  Saved Adam momentum means that learning-rate and
+optimizer-resume choices must be interpreted together.  The actual-update audit
+in~\eqref{eq:adam_update} distinguishes an overly large step from a conflict
+between loss components or a representation that supplies weak gradients to
+the needed coordinates.
+
+\subsection{Interpretation of exact boundary conditioning}
+
+ExactBC is necessary but not sufficient.  It guarantees the collision disk at
+zero horizon and the correct obstacle direction, yet the long-horizon boundary
+can remain close to the disk if the network learns an inadequate time
+correction.  Therefore terminal error cannot be used as the principal success
+metric.  Time-slope, PDE-branch and operational rollout tests directly examine
+whether danger propagates outward.
+
+\subsection{Model discrepancy and physical interpretation}
+
+The 9D BRT is conditional on the calibrated dynamics and admissible control
+set.  Unmodeled current, wind, thrust lag, reverse flow, battery dependence or
+asymmetric hull behavior changes the true game.  Some discrepancies can be
+treated as bounded disturbances in a future robust Hamiltonian; others require
+re-identification.  The planned single-vessel tests determine which category is
+appropriate before the two-vessel result is interpreted.
+
+The inscribed thrust ellipse is conservative with respect to the static box but
+does not include actuator dynamics.  If thrust response has significant lag,
+the physically correct reachability model requires actuator states or a
+validated conservative bound.  Applying an instantaneous policy to a delayed
+actuator without accounting for the lag can create false-safe behavior even if
+the neural PDE solution is exact for its assumed model.
+
+\subsection{Evidence required for acceptance}
+
+The strongest evidence for a 9D checkpoint is therefore cumulative: exact
+terminal satisfaction, low branch-resolved residuals, periodic consistency,
+agreement across independent seeds, independent adversarial rollouts and,
+finally, measured two-vessel experiments.  Relaxing a validation limit may
+make training appear successful without adding any information to the learned
+solution, so failed checks are retained and reported.
+
+For publication, the final results table should list every predetermined check,
+its threshold, the original validation seed and untouched fresh seeds.  The
+capture-set figures should show the terminal disk, learned zero contour and
+independent physical or rollout outcomes on the same axes.  Reporting only a
+favorable seed or only the domain-average loss would not support the claimed
+boundary accuracy.
+
+\subsection{Limitations}
+
+The present value assumes two identical vessels, calm-water planar dynamics,
+perfect observation within the estimator model and the stated forward-only
+thrust set.  The 3D Merz solution validates only the reduced geometry.  The 9D
+results remain neural approximations rather than formally verified viscosity
+solutions.  No-Coriolis results are ablations.  Pairwise extension does not
+prove four-vessel centralized safety.  Finally, physical testing is pending;
+the manuscript deliberately leaves its result fields incomplete.
+
+% ============================================================================
+\section{Conclusion}
+
+This paper connects an analytically verifiable three-state ASV collision game
+to a full nine-state hydrodynamic pursuit--evasion problem.  The complete
+derivation retains coupled inertia, nonlinear damping, effective-mass Coriolis
+terms and the physical differential-thrust geometry.  The resulting HJI
+Hamiltonian and saddle controls are available in closed form, while an exact
+terminal parameterization enforces the collision boundary for every neural
+network parameter vector.  The three-state study validates the HJI pipeline to
+centimetre-scale boundary error.  The nine-state study demonstrates why
+velocity-gradient, branch and rollout diagnostics are required beyond mean
+training loss.  Physical two-ASV trials will provide the remaining evidence and
+will be added without changing the mathematical formulation.
+
+% ============================================================================
+\appendices
+\section{Identified Damping Polynomial}
+\label{app:damping}
+
+The implementation uses $\bm d(\nuu)=[X_D,Y_D,N_D]\trans$ with
+\begin{align}
+X_D={}&d_{xu}u+d_{xu2}u^2+d_{xv2}v^2+d_{xr2}r^2+d_{xvr}vr
++d_{xu3}u^3+d_{xuv2}uv^2+d_{xur2}ur^2\\
+&+d_{xuvr}uvr+d_{x|u|u}|u|u,\\
+Y_D={}&d_{yv}v+d_{yr}r+d_{yuv}uv+d_{yur}ur+d_{yv3}v^3+d_{yr3}r^3
++d_{yu2v}u^2v+d_{yu2r}u^2r\\
+&+d_{yv2r}v^2r+d_{yvr2}vr^2+d_{y|v|v}|v|v+d_{yu|v|}u|v|,\\
+N_D={}&d_{nv}v+d_{nr}r+d_{nuv}uv+d_{nur}ur+d_{nv3}v^3+d_{nr3}r^3
++d_{nu2v}u^2v+d_{nu2r}u^2r\\
+&+d_{nv2r}v^2r+d_{nvr2}vr^2+d_{n|r|r}|r|r+d_{nu|r|}u|r|.
+\end{align}
+
+\begin{table}[h]
+\centering
+\caption{Identified damping coefficients used by the confirmed 9D model.}
+\scriptsize
+\begin{tabular}{lrlrlr}
+\toprule
+Coefficient&Value&Coefficient&Value&Coefficient&Value\\
+\midrule
+$d_{xu}$&28.5721&$d_{xu2}$&-15.982&$d_{xv2}$&73.3826\\
+$d_{xr2}$&20.4587&$d_{xvr}$&16.4984&$d_{xu3}$&55.7021\\
+$d_{xuv2}$&-36.2765&$d_{xur2}$&-44.7408&$d_{xuvr}$&-82.1422\\
+$d_{x|u|u}$&-44.2545&$d_{yv}$&32.837&$d_{yr}$&-6.80627\\
+$d_{yuv}$&-28.4202&$d_{yur}$&-16.6802&$d_{yv3}$&66.2334\\
+$d_{yr3}$&8.26366&$d_{yu2v}$&2.75094&$d_{yu2r}$&-1.0423\\
+$d_{yv2r}$&148.983&$d_{yvr2}$&-4.43673&$d_{y|v|v}$&-8.63508\\
+$d_{yu|v|}$&5.81447&$d_{nv}$&6.74496&$d_{nr}$&0.974895\\
+$d_{nuv}$&-11.1648&$d_{nur}$&-9.47937&$d_{nv3}$&43.9947\\
+$d_{nr3}$&16.8805&$d_{nu2v}$&13.2957&$d_{nu2r}$&9.21704\\
+$d_{nv2r}$&62.4145&$d_{nvr2}$&-8.60609&$d_{n|r|r}$&-6.27807\\
+$d_{nu|r|}$&-0.209728&&&&\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Physical and Training Domain Constants}
+
+The rigid-body values are $m=\SI{20}{\kilogram}$ and
+$I_{zz}=\SI{2.44}{\kilogram\metre\squared}$.  Added-mass derivatives are
+$X_{\dot u}=-1.7200$, $Y_{\dot v}=-9.2140$,
+$Y_{\dot r}=-0.7626$, $N_{\dot v}=-0.7614$ and
+$N_{\dot r}=-0.4232$ in consistent SI units.  The 9D training domain is
+\begin{align}
+X,Y&\in[-15,15]\ \si{\metre},& \psi&\in[-\pi,\pi],\\
+u_e,u_i&\in[-0.2,1.2]\ \si{\metre\per\second},&
+v_e,v_i&\in[-0.6,0.6]\ \si{\metre\per\second},\\
+r_e,r_i&\in[-1.5,1.5]\ \si{\radian\per\second}.&&
+\end{align}
+
+\section{Component Form of the Full Controlled Dynamics}
+\label{app:components}
+
+For readers implementing the model without block matrices, define for each
+vessel $k\in\{i,e\}$
+\begin{align}
+q_k&=M_{22}v_k+M_{23}r_k,\\
+b_{u,k}&=-X_D(u_k,v_k,r_k)+q_kr_k,\\
+b_{v,k}&=-Y_D(u_k,v_k,r_k)-M_{11}u_kr_k,\\
+b_{r,k}&=-N_D(u_k,v_k,r_k)-q_ku_k+M_{11}u_kv_k.
+\end{align}
+The nine controlled equations are then
+\begin{align}
+\dot X={}&u_e\cos\psi-v_e\sin\psi-u_i+r_iY,\\
+\dot Y={}&u_e\sin\psi+v_e\cos\psi-v_i-r_iX,\\
+\dot\psi={}&r_e-r_i,\\
+\dot u_e={}&b_{u,e}/M_{11}+\tau_{u,e}/M_{11},\\
+\dot v_e={}&(M_{33}b_{v,e}-M_{23}b_{r,e})/\Delta
+-M_{23}\tau_{r,e}/\Delta,\\
+\dot u_i={}&b_{u,i}/M_{11}+\tau_{u,i}/M_{11},\\
+\dot v_i={}&(M_{33}b_{v,i}-M_{23}b_{r,i})/\Delta
+-M_{23}\tau_{r,i}/\Delta,\\
+\dot r_e={}&(-M_{32}b_{v,e}+M_{22}b_{r,e})/\Delta
++M_{22}\tau_{r,e}/\Delta,\\
+\dot r_i={}&(-M_{32}b_{v,i}+M_{22}b_{r,i})/\Delta
++M_{22}\tau_{r,i}/\Delta.
+\end{align}
+This ordering exactly matches~\eqref{eq:state9}.  In particular, the two yaw
+rates occupy the last two state entries even though their dynamics are coupled
+with the sway states.  An implementation that assumes each vessel's
+$(u,v,r)$ values are contiguous will silently differentiate or control the
+wrong coordinate.
+
+\section{Analytical and Numerical Consistency Checks}
+\label{app:checks}
+
+\subsection{Mass-matrix check}
+
+The first check recomputes every entry of~\eqref{eq:mass_numeric} from rigid
+and added mass and verifies $\Delta>0$.  The explicit inverse in
+~\eqref{eq:swayyaw_inverse} is multiplied by the original block and compared
+with the identity.  This check detects sign errors in $Y_{\dot r}$ and
+$N_{\dot v}$.
+
+\subsection{Coriolis power check}
+
+For randomly generated velocities within the training box, evaluate
+$P_C=\nuu\trans\mat C(\nuu)\nuu$.  Skew symmetry requires $P_C$ to be zero to
+floating-point precision.  A nonzero result means the implemented matrix is
+not the one stated in~\eqref{eq:Cmatrix}.  This check concerns internal energy
+consistency; it does not prove that the chosen identified mass model is exact.
+
+\subsection{Control-allocation check}
+
+Draw $\theta$ densely over $[0,2\pi]$, generate $(\tau_u,\tau_r)$ on the
+ellipse and apply~\eqref{eq:inverse_allocation}.  Both forces must remain in
+$[0,F_{\max}]$.  Reapplying~\eqref{eq:allocation} must recover the original
+generalized command.  Separate port-high and starboard-high trials confirm the
+yaw sign in the physical simulator.
+
+\subsection{Hamiltonian check}
+
+For a random state and costate, densely enumerate both control angles.  Compute
+the numerical min--max of
+\begin{equation}
+\p\trans[\bm a_0+\mat G_i\bm w_i(\theta_i)
++\mat G_e\bm w_e(\theta_e)]
+\end{equation}
+and compare it with~\eqref{eq:H9closed}.  Repeat with max--min to screen the
+Isaacs condition numerically.  Finally check that~\eqref{eq:wiopt} and
+~\eqref{eq:weopt} lie on or inside the ellipse and reproduce the extremal
+values.  These tests isolate game algebra from neural training.
+
+\subsection{Exact-terminal check}
+
+Evaluate the network at randomly sampled states with $t=0$ and verify bitwise
+or near-machine-precision equality with~\eqref{eq:terminal}.  Then evaluate
+negative times and confirm $V\leq\ell$.  This test is repeated after loading
+every checkpoint because an incorrect wrapper can defeat an otherwise correct
+saved SIREN.
+
+\subsection{Frame-reconstruction check}
+
+Generate two absolute vessel states, form~\eqref{eq:state9}, and compare the
+analytical relative derivative with a finite difference obtained by advancing
+both world-frame vessels for a very short step.  This verifies the signs of
+$r_iY$, $-r_iX$, the relative heading and the evader rotation.  The error should
+decrease linearly with an Euler difference or at the expected order of the
+chosen integrator.
+
+\section{Worked Construction of One 9D HJI Training Sample}
+
+This appendix follows one sample from physical variables to the scalar loss
+seen by Adam.  Its purpose is to remove ambiguity between the continuous game,
+the normalized network coordinates, and the implementation.  The same sequence
+is used in training and validation; validation changes only the point set and
+does not update the parameters.
+
+\subsection{Step 1: draw and interpret the physical state}
+
+Draw a time-to-go $t\in[0,T]$ and a normalized input vector from the prescribed
+uniform distribution.  After de-normalization, the physical state is
+\begin{equation}
+ \z=(X,Y,\psi,u_p,v_p,r_p,u_e,v_e,r_e).
+\end{equation}
+The first three entries describe the evader pose in the pursuer-fixed frame.
+The remaining six entries are body-frame velocities.  Thus $X$ and $Y$ are not
+independent world positions, $\psi$ is not either vessel's absolute heading,
+and $u_i,v_i$ cannot be inserted directly into the relative-position equations
+without their rotations.  Each angular variable is represented periodically by
+its sine and cosine before it is supplied to the network.  This avoids an
+artificial discontinuity between $-\pi$ and $\pi$ while preserving the same
+physical state.
+
+Let $a_j,b_j$ be the lower and upper bounds of a non-angular coordinate $z_j$.
+The affine network coordinate and its scale are
+\begin{equation}
+ \bar z_j=2\frac{z_j-a_j}{b_j-a_j}-1,
+ \qquad s_j=\frac{\partial\bar z_j}{\partial z_j}
+       =\frac{2}{b_j-a_j}.
+ \label{eq:worked_norm}
+\end{equation}
+For time, $\bar t=t/T_{\rm norm}$, where $T_{\rm norm}=20\,\mathrm{s}$ in the
+reported runs.  These factors are retained because automatic differentiation
+returns derivatives with respect to normalized inputs.
+
+\subsection{Step 2: evaluate the exactly conditioned value}
+
+The collision target is evaluated in physical units,
+\begin{equation}
+ \ell(\z)=\sqrt{X^2+Y^2}-R_c.
+\end{equation}
+The SIREN produces a dimensionless correction $N_\theta$.  With output scale
+$s_V$ and exact time factor $\rho(t)$, the physical value is
+\begin{equation}
+ V_\theta(t,\z)=\ell(\z)+\rho(t)s_VN_\theta(\bar t,\bar\z),
+ \qquad \rho(0)=0.
+ \label{eq:worked_value}
+\end{equation}
+Substitution of $t=0$ immediately gives $V_\theta(0,\z)=\ell(\z)$ for every
+parameter vector.  The terminal condition therefore cannot be traded against
+the PDE loss.  The frequently discussed factor 25 is only a representation
+scale: with a physical value-variation scale of $0.5$ and a normalized output
+scale of $0.02$, their ratio is $0.5/0.02=25$.  It changes the magnitude of the
+raw network output and the derivatives flowing through it; it does not alter
+the target radius, the physical Hamiltonian, or the zero level set when all
+chain-rule factors are applied consistently.
+
+\subsection{Step 3: recover physical derivatives}
+
+Automatic differentiation yields $V_{\bar t}$ and $V_{\bar z_j}$.  For every
+affinely normalized coordinate, the physical derivatives are
+\begin{equation}
+ V_t=\frac{1}{T_{\rm norm}}V_{\bar t},\qquad
+ V_{z_j}=s_jV_{\bar z_j}.
+ \label{eq:worked_chain}
+\end{equation}
+For a periodic heading represented by $(c,s)=(\cos\psi,\sin\psi)$, the tangent
+derivative is
+\begin{equation}
+ V_\psi=-\sin\psi\,V_c+\cos\psi\,V_s.
+ \label{eq:worked_angle}
+\end{equation}
+Equation~\eqref{eq:worked_angle} is essential: treating $V_c$ or $V_s$ alone as
+$V_\psi$ changes the Hamiltonian.  The resulting physical costate is
+\begin{equation}
+ p=\nabla_{\z}V_\theta=
+ (V_X,V_Y,V_\psi,V_{u_p},V_{v_p},V_{r_p},
+  V_{u_e},V_{v_e},V_{r_e})\trans.
+\end{equation}
+
+\subsection{Step 4: assemble drift, control directions, and Hamiltonian}
+
+Evaluate the full confirmed dynamics at the sampled state.  For each vessel,
+form $M\dot\nu=\tau-C(\nu)\nu-D(\nu)$ using the coupled mass matrix, the
+effective-mass Coriolis terms, and the identified damping polynomial.  Rotate
+the translational velocities into the pursuer frame to obtain $\dot X$ and
+$\dot Y$, and set $\dot\psi=r_e-r_p$.  This produces the autonomous drift
+$f_0(\z)$ and the four physical thruster direction fields collected in
+$G_p(\z)$ and $G_e(\z)$:
+\begin{equation}
+ \dot\z=f_0(\z)+G_p(\z)w_p+G_e(\z)w_e.
+\end{equation}
+Here $w_i$ is the surge-force/yaw-moment pair after allocation, constrained by
+the exact ellipse induced by the port and starboard bounds.  Contracting the
+costate with these directions gives
+\begin{equation}
+ q_p=G_p(\z)\trans p,\qquad q_e=G_e(\z)\trans p.
+\end{equation}
+For the stated min--max convention, the optimized Hamiltonian is evaluated in
+closed form as
+\begin{equation}
+ H(\z,p)=p\trans f_0(\z)
+ -\left\|Q^{1/2}q_p\right\|_2
+ +\left\|Q^{1/2}q_e\right\|_2,
+ \label{eq:worked_hamiltonian}
+\end{equation}
+with the signs reversed only if the game convention itself is reversed.  A
+direct numerical optimization over both thrust pairs is used as an independent
+unit test of~\eqref{eq:worked_hamiltonian}.
+
+\subsection{Step 5: select the active VI branch}
+
+Define the PDE residual and obstacle gap
+\begin{equation}
+ R_{\rm PDE}=V_t+H(\z,\nabla V),
+ \qquad R_{\rm obs}=\ell(\z)-V(t,\z).
+\end{equation}
+The reachability variational inequality combines them through
+\begin{equation}
+ R_{\rm VI}=\min\{R_{\rm PDE},R_{\rm obs}\}
+ \label{eq:worked_vi}
+\end{equation}
+for the convention used in this manuscript.  If $R_{\rm PDE}<R_{\rm obs}$, the
+dynamics branch is active and the update primarily enforces propagation.  If
+$R_{\rm obs}<R_{\rm PDE}$, the obstacle branch is active and prevents the value
+from crossing the target envelope.  Samples close to equality form the branch
+switching region, where a small value or gradient error may change which branch
+receives the gradient.  Reporting only the global mean hides this mechanism;
+the implementation therefore records errors separately by time bin, encounter
+class, and active branch.
+
+\subsection{Step 6: form the batch objective and actual Adam update}
+
+The per-sample VI term is aggregated with the documented slow-yaw regime
+weighting.  Exact-terminal construction removes the need for a competing soft
+terminal penalty.  Smooth obstacle, monotonicity, and slope terms are added with
+their declared coefficients, giving a batch objective of the form
+\begin{equation}
+ \mathcal L=\mathcal L_{\rm VI}
+ +\lambda_{\rm str}\mathcal L_{\rm str}
+ +\lambda_{\rm slope}\mathcal L_{\rm slope}.
+\end{equation}
+Backpropagation produces the raw gradient $g_k$.  The parameter displacement is
+not $-\alpha g_k$ because the saved Adam moments remain active.  Componentwise,
+\begin{align}
+ m_k&=\beta_1m_{k-1}+(1-\beta_1)g_k,\\
+ v_k&=\beta_2v_{k-1}+(1-\beta_2)g_k^2,\\
+ \Delta\theta_k&=-\alpha
+ \frac{m_k/(1-\beta_1^k)}{\sqrt{v_k/(1-\beta_2^k)}+\epsilon}.
+ \label{eq:worked_adam}
+\end{align}
+Consequently, diagnosis records both $g_k$ and $\Delta\theta_k$ by layer.  This
+distinguishes weak derivatives from an optimizer state that continues to push
+parameters in a direction established by earlier horizons.
+
+\subsection{Step 7: interpret the resulting zero level set}
+
+At evaluation time, fix the velocity slice, heading, and time-to-go before
+varying $X,Y$ on a grid.  Contour $V=0$ in physical metres.  A nearly circular
+contour is a property of that particular slice; it is not the projection or
+union over velocity states.  To compare the 9D model with the reduced analytical
+solution, the velocity assumptions, frame, target radius, heading convention,
+time direction, and control bounds must be identical.  Otherwise the plotted
+curves are different mathematical sections of the game even when both are
+computed correctly.
+
+\section{Reproducibility Ledger for Every Reported Figure}
+
+Every contour, table, and physical comparison is accompanied by a machine-
+readable ledger.  The minimum record contains:
+\begin{enumerate}
+ \item the source commit or immutable source snapshot and dynamics SHA256;
+ \item the full mass, damping, Coriolis, thrust, target, and domain constants;
+ \item checkpoint path, global update, optimizer state, random-number state,
+       architecture, normalization, and output scale;
+ \item the exact 9D slice, time-to-go, grid limits and resolution used in a
+       figure;
+ \item the Hamiltonian convention and whether the curve is a slice, projection,
+       union, or intersection over hidden states;
+ \item validation seeds, sample counts, threshold definitions, and all failed
+       checks as well as passed checks; and
+ \item plotting-code hash and numerical contour extraction settings.
+\end{enumerate}
+This ledger is required because a visually plausible boundary can be produced
+with a stale checkpoint, a different dynamics variant, or an inconsistent
+velocity slice.  A result is considered reproducible only when a clean process
+can reconstruct the same metrics and contour from the recorded artifacts.
+Physical experiments add estimator calibration, clock synchronization, command
+rate, saturation events, battery state, raw thruster commands, and trial video.
+The ledger therefore connects the derivation, neural approximation, numerical
+validation, and eventual tank experiment without treating any one of them as a
+substitute for the others.
+
+\section{Recommended Final Results Tables}
+
+To keep the later experimental revision consistent with the current numerical
+paper, the following tables should be populated without changing definitions:
+\begin{enumerate}
+  \item 3D contour error by heading, horizon and seed;
+  \item 9D residual by time bin, encounter and active branch;
+  \item 9D physical-coordinate derivative percentiles;
+  \item layer-wise raw-gradient and actual-Adam-update norms;
+  \item seed-to-seed capture area, connected components and IoU;
+  \item independent rollout confusion matrix; and
+  \item physical boundary error, plant error and latency summary.
+\end{enumerate}
+Every row should identify the dynamics hash and checkpoint.  This prevents a
+result produced by the no-Coriolis diagnostic from being inadvertently grouped
+with the confirmed full-dynamics model.
+
+% ============================================================================
+\begin{thebibliography}{99}
+
+\bibitem{mitchell2005toolbox}
+I.~M.~Mitchell, A.~M.~Bayen, and C.~J.~Tomlin,
+``A time-dependent Hamilton--Jacobi formulation of reachable sets for
+continuous dynamic games,'' \emph{IEEE Trans. Autom. Control}, vol.~50,
+no.~7, pp.~947--957, 2005.
+
+\bibitem{bansal2017hj}
+S.~Bansal, M.~Chen, S.~Herbert, and C.~J.~Tomlin,
+``Hamilton--Jacobi reachability: A brief overview and recent advances,''
+in \emph{Proc. IEEE Conf. Decision and Control}, 2017.
+
+\bibitem{bansal2021deepreach}
+S.~Bansal, M.~Chen, S.~Herbert, and C.~J.~Tomlin,
+``DeepReach: Learning reachable sets for high-dimensional systems,''
+in \emph{Proc. IEEE Int. Conf. Robotics and Automation}, 2021,
+pp.~4187--4194.
+
+\bibitem{fossen2011handbook}
+T.~I.~Fossen, \emph{Handbook of Marine Craft Hydrodynamics and Motion
+Control}. Hoboken, NJ, USA: Wiley, 2011.
+
+\bibitem{sitzmann2020siren}
+V.~Sitzmann, J.~N.~P.~Martel, A.~W.~Bergman, D.~B.~Lindell, and
+G.~Wetzstein, ``Implicit neural representations with periodic activation
+functions,'' in \emph{Advances in Neural Information Processing Systems}, 2020.
+
+\bibitem{sukumar2022exactbc}
+N.~Sukumar and A.~Srivastava, ``Exact imposition of boundary conditions with
+distance functions in physics-informed deep neural networks,''
+\emph{Comput. Methods Appl. Mech. Eng.}, vol.~389, 2022.
+
+\bibitem{merz1971}
+A.~W.~Merz, ``The homicidal chauffeur: A differential game,'' Ph.D.
+dissertation, Stanford University, Stanford, CA, USA, 1971.
+
+\end{thebibliography}
+
+\end{document}

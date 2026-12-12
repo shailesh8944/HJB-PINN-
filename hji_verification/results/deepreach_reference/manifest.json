@@ -1,0 +1,36 @@
+{
+  "method": "DeepReach-paper-Air3D-exact",
+  "analytical_or_grid_training_labels": false,
+  "seed": 0,
+  "steps": 100000,
+  "points": 65000,
+  "source_points": 1000,
+  "lr": 2e-05,
+  "horizon": 2.5,
+  "state_lo": [
+    -1.5,
+    -2.5,
+    -3.141592653589793
+  ],
+  "state_hi": [
+    4.0,
+    2.5,
+    3.141592653589793
+  ],
+  "architecture": {
+    "raw_inputs": [
+      "tau",
+      "x_normalized",
+      "y_normalized",
+      "theta_normalized"
+    ],
+    "hidden": 512,
+    "sine_hidden_layers": 4,
+    "w0": 30,
+    "value_scale": 25.0
+  },
+  "loss": "sum(abs(max(V_tau-H, V-ell)))",
+  "sampling": "uniform",
+  "checkpoint": "/mnt/newvolume/HJB-PINN1/hji_verification/results/deepreach_reference/seed0_step100000.pt",
+  "elapsed_seconds": 11826.684786118
+}

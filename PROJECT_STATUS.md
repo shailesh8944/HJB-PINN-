@@ -40,7 +40,7 @@ avoidance), by solving the backward reachable tube of the collision set.
 ### Thrusters (control)
 - Two forward-only thrusters, arm d = 0.21 m, F_max = 1.82 kgf = 17.85 N
   (from the T200 16 V bollard curve). Allocation τ_u = F_p + F_s,
-  τ_r = d(F_s − F_p).
+  τ_r = d(F_p − F_s).
 - Actuator set modelled as the largest inscribed **ellipse** of the thrust
   diamond, centre (F_max, 0), semi-axes α_u = F_max/√2, α_r = d·F_max/√2. Held
   **constant** (speed-independent) for this first training.

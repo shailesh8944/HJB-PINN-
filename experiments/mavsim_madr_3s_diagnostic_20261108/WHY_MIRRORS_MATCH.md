@@ -1,0 +1,15 @@
+# Why the mirrored MAVSIM cases agree
+
+Diagnostic explanation, not safety or optimality certification.
+
+The network represents a9D relative state z=(X,Y,psi,u_e,v_e,u_p,v_p,r_e,r_p). The port/starboard reflection is Rz=(X,-Y,-psi,u_e,-v_e,u_p,-v_p,-r_e,-r_p). `pilot_core.Value.forward` evaluates the learned correction at z and Rz and averages them. Terminal distance sqrt(X²+Y²)-1 is also reflection invariant. Therefore V(Rz,T)=V(z,T) exactly by construction, independent of how well the HJI equation was learned. Differentiating gives grad V(Rz,T)=R grad V(z,T). The closed-form Isaacs controls use the even surge costates for forward thrust and odd sway/yaw costates for yaw torque; consequently pursuer and evader forward thrust are unchanged while yaw torque changes sign.
+
+The exported NumPy runtime forces intrinsic reflection because metadata reflection_required=true. Direct test on64 random states at3s query yielded zero printed float64 error for value, all9 costate components, both surge commands, and antisymmetry of both yaw commands. See model_reflection_check.json. The signs of the first measured yaw commands are exact mirrors:178/182 P±.3974,E∓.5124Nm;161/199 P±2.3802,E∓2.4880Nm.
+
+The frozen vessel equations also have matching left/right structure: X and surge are even, Y/relative heading/sway/yaw rates odd; the thrust ellipse is symmetric in yaw. Thus mirrored initial conditions and mirrored controls produce mirrored trajectories in the ideal model. This explains why the learned policy's turning signs are consistent. It does not establish that the chosen policy is optimal.
+
+Observed live trajectories are close rather than identical. Interpolating active CSVs to common.5s policy times gives mean absolute separation difference.0564m for178/182 and.0234m for161/199; maxima.1231m/.0655m. Mean absolute X differences.0557m/.0225m and mirrored Y differences.0138m/.0160m. Details mirror_quantification.json. Callback rates differ:3.21/3.26Hz and3.33/2.72Hz. Discrete command timing, numerical/plant asymmetry, or measurement differences can account for residual gaps, but this audit did not isolate their contributions. One run per side is insufficient to estimate repeatability.
+
+At exact head-on z=Rz modulo heading wrapping. For a smooth reflection-invariant value, every odd coordinate's derivative must vanish at a fixed point. The control formula therefore produces zero yaw from a perfectly symmetric state. Slightly off180deg, an odd yaw signal appears and flips sign across180deg. At±2deg the3s model starts with appreciable yaw and the observed pair avoided capture over15s; exactly180deg it captured. Reflection consistency is structural and must not be confused with successful game solving, certified safety, or hardware readiness. The checkpoint still fails numerical/response screens.
+
+Source: experiments/madr_3s_20261108/source/pilot_core.py; experiments/madr_3s_20261108/source/vessel_dynamics.py; mavsim_deepreach_controller/deepreach_policy.py. Runs/metrics in this experiment directory.

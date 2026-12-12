@@ -74,10 +74,10 @@ class APFEvader:
         """Invert (tau_u, tau_r) -> thruster forces, clamp to [Fmin, Fmax] (N),
         recompute the generalised force actually applied."""
         d = self.d
-        Fs_N = tau_u / 2.0 + tau_r / (2.0 * d)
-        Fp_N = tau_u / 2.0 - tau_r / (2.0 * d)
+        Fp_N = tau_u / 2.0 + tau_r / (2.0 * d)
+        Fs_N = tau_u / 2.0 - tau_r / (2.0 * d)
         Fs_N = np.clip(Fs_N, self.Fmin_N, self.Fmax_N)
         Fp_N = np.clip(Fp_N, self.Fmin_N, self.Fmax_N)
         tau_u_a = Fp_N + Fs_N
-        tau_r_a = d * (Fs_N - Fp_N)
+        tau_r_a = d * (Fp_N - Fs_N)
         return np.array([tau_u_a, 0.0, tau_r_a])

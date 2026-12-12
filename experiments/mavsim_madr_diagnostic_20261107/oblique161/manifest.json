@@ -1,0 +1,11 @@
+{
+  "initial_X_m": 4,
+  "initial_Y_m": 0,
+  "initial_relative_heading_deg": 161,
+  "clock": "rolling",
+  "query_s": 1.3,
+  "duration_s": 15,
+  "model": "../manifest.json: same seed1 checkpoint",
+  "assistance": false,
+  "backend": "https://mavsim.mavlab.in"
+}

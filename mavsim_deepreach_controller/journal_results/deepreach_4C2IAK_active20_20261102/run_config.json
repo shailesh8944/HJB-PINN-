@@ -1,0 +1,12 @@
+{
+  "controller_code": "4C2IAK",
+  "source_log": "/mnt/newvolume/HJB-PINN1/mavsim_deepreach_controller/logs/controller_1793598038.csv",
+  "model_path": "/mnt/newvolume/HJB-PINN1/mavsim_deepreach_controller/model_symmetric_action_diagnostic_unaccepted.npz",
+  "model_sha256": "a51a7c54db66331d4639a34574979062d100e460b22c69d2806a8943d92b31ba",
+  "model_acceptance": "diagnostic_unaccepted",
+  "commands_enabled": true,
+  "pursuit_guard": false,
+  "run_s": 20.0,
+  "rate_hz_requested": 10.0,
+  "operation": "two consecutive 10-second policy cycles; time coordinate reset for cycle 2"
+}

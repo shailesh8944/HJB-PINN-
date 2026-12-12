@@ -1,0 +1,88 @@
+{
+  "label": "headon_sbc",
+  "mode": "sbc",
+  "symmetrise": 0,
+  "controller_code": "MB9WXY",
+  "model": "model_madr_3s_seed1_20261108.npz",
+  "source_log": "/mnt/newvolume/HJB-PINN1/mavsim_deepreach_controller/logs/controller_1795590306.csv",
+  "scenario_id": "d4.0_b+0_h+160",
+  "scenario": {
+    "separation_m": 4.0,
+    "bearing_deg": 0.0,
+    "relative_heading_deg": 160.0,
+    "pursuer": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "evader": [
+      4.0,
+      5.344692231475959e-30,
+      160.0
+    ]
+  },
+  "policy_samples": 45,
+  "effective_rate_hz": 3.103,
+  "initial_separation_m": 4.0,
+  "min_separation_m": 1.099881760485771,
+  "final_separation_m": 1.1778597331782168,
+  "captured": false,
+  "initial_value": 0.6203550049914115,
+  "final_value": 0.15644766859102155,
+  "value_vs_actual_margin_error_m": 0.5205,
+  "toward_los_fraction": 0.4615,
+  "toward_los_samples": 26,
+  "yaw_sign_switches": 1,
+  "sum_raw_tau_r_Nm": 48.4387,
+  "mean_raw_tau_r_Nm": 1.0764,
+  "near_saturated_yaw_samples": 3,
+  "yaw_authority_Nm": 2.6503,
+  "domain_exit_samples": 0,
+  "symmetry_branch_commit": 1,
+  "policy_class": "HYBRID: raw HJI + SB1 symmetry branch commit (not raw HJI)",
+  "sbc_active_samples": 0,
+  "sbc_choices": [],
+  "pursuer_displacement_m": 4.17,
+  "evader_displacement_m": 3.357,
+  "plant": "NOT recorded in the controller log; confirm which .mavsim config was loaded",
+  "http_exchange": {
+    "source": "/mnt/newvolume/HJB-PINN1/mavsim_deepreach_controller/logs/http_1795590306.csv",
+    "mavsim_config": "sookshma_multi_2_DeepReach.json",
+    "session_create_to_handshake_s": 12.3,
+    "requests": 154,
+    "control_posts": 132,
+    "nonzero_command_posts": 90,
+    "status_counts": {
+      "200": 132
+    },
+    "errors": 0,
+    "mean_control_ms": 63.7,
+    "nonzero_command_replies": [
+      {
+        "status": "200",
+        "response": "{\"success\":true,\"timestamp\":\"2026-11-25T07:05:17.401715Z\"}",
+        "count": 1
+      },
+      {
+        "status": "200",
+        "response": "{\"success\":true,\"timestamp\":\"2026-11-25T07:05:17.465377Z\"}",
+        "count": 1
+      },
+      {
+        "status": "200",
+        "response": "{\"success\":true,\"timestamp\":\"2026-11-25T07:05:17.716336Z\"}",
+        "count": 1
+      },
+      {
+        "status": "200",
+        "response": "{\"success\":true,\"timestamp\":\"2026-11-25T07:05:17.779234Z\"}",
+        "count": 1
+      },
+      {
+        "status": "200",
+        "response": "{\"success\":true,\"timestamp\":\"2026-11-25T07:05:18.002176Z\"}",
+        "count": 1
+      }
+    ]
+  }
+}

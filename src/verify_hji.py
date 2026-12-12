@@ -65,7 +65,7 @@ def rollout(net, phys, zeta0, dt=0.05, realizable_report=True):
         ti, te = phys.optimal_controls(gz)
         if realizable_report:
             for tau in (ti, te):
-                Fs = tau[0, 0] / 2 + tau[0, 1] / (2 * d); Fp = tau[0, 0] / 2 - tau[0, 1] / (2 * d)
+                Fp = tau[0, 0] / 2 + tau[0, 1] / (2 * d); Fs = tau[0, 0] / 2 - tau[0, 1] / (2 * d)
                 worst = max(worst, float(max(-min(Fs, Fp, 0.0), max(Fs - Fmax, Fp - Fmax, 0.0))))
         # rk4 with controls held constant over the step
         k1 = step_dyn(zeta, ti, te)

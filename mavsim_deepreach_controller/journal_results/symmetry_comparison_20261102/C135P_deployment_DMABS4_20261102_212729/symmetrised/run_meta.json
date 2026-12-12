@@ -1,0 +1,26 @@
+{
+  "model": "model_retrain_seed1.npz",
+  "checkpoint_sha256": "39c05568c641ad4ee089f45245cae8666e5b24f1434b19dda878cd6ca3f3c07d",
+  "checkpoint_status": "completed_not_accepted (uniform HJI-VI L1 0.06384 vs 0.05; rollout IoU 0.281)",
+  "symmetrise": 0,
+  "pursuit_guard": 0,
+  "controller_code": "DMABS4",
+  "scenario_detected_from_log": {
+    "pursuer": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "evader": [
+      4.0,
+      0.0,
+      135.0
+    ],
+    "separation_m": 4.0,
+    "id": "C135P (bearing 0 deg, relative heading +135 deg, 4 m)"
+  },
+  "plant": "not recorded in the controller log; session's own sookshma_multi lineage, presumably asymmetric deployment (parity live + Coriolis). Unverified.",
+  "effective_control_rate_hz": 2.1,
+  "NOT_COMPARABLE_TO": "C45P_deployment_L4BDA3 plain run -- different relative heading (135 vs 45 deg). This is NOT an A/B test of symmetrisation.",
+  "MISLABELLED": "Recorded as symmetrise=1 but was PLAIN policy. start_deepreach.sh did not forward DEEPREACH_SYMMETRISE into the Docker container; the -e flag was missing from its list. Bug introduced by Claude when adding the flag to deepreach_policy.py and run_scenario.sh; found and fixed by Codex 2026-11-03 (start_deepreach.sh:25). Every MAVSIM run labelled symmetrised before that fix was in fact plain policy, including this one and Codex's WUGX68, 4EVZE4, 3KFBMT, L5D9TX."
+}

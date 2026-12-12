@@ -1,0 +1,32 @@
+{
+  "passed": true,
+  "non_deployment_only": true,
+  "device": "cuda",
+  "torch": "2.15.0+cu132",
+  "tests": {
+    "frozen_source_hashes": true,
+    "empty_nan_out_of_domain_future_targets_rejected": true,
+    "missing_nan_failed_metrics_block_stage": true,
+    "value_gradient_control_roundtrip_max": 0.0,
+    "terminal_and_reflection": true,
+    "independent_global_relative_state_error": 1.326645460153486e-10,
+    "independent_global_relative_payoff_error": 1.3021228539855656e-10,
+    "both_player_mpc_replay_and_actuator_bounds": true,
+    "full_heldout_evaluation_executes": true,
+    "restricted_anchor_dt_refinement": true
+  },
+  "source_sha256": {
+    "anchor_audit.py": "8daf282fea40ea9e15223a176a887c8e763f10ca80a0dbded1ffa614324fb156",
+    "config.py": "7ec0ce250d8d9853f808018cfeb43e71d7c6e502c007fdd493231989c854ffa9",
+    "evaluate_pilot.py": "870f2c1e8033d11e6366650c5e2975c8d706e26c3f94a5bb2b47273fe841bf35",
+    "hydrodynamics.py": "3d04f3b84bf1e43fd4abcdae6de76257f8cd607707b4fc2fae3c95ce0ffc4165",
+    "mpc_dataset.py": "1a4a88e11304c443c6229b843d8b8b4e86c31d090530e28f6d6af0f12ae27381",
+    "pilot_core.py": "761ca7557aa03aa3daab162b3d9c62ee34fe8db5fc72228140485be3cc00d511",
+    "preflight.py": "56fbe9a25315ead17b99fe4e8c5f5dca5da30a8b476ca8cf7a6e61b317b7a5a3",
+    "test_section3.py": "41b5200c2da3156e1b32d963c879024784ce6fc4ed1862d5c8fff689a5a00110",
+    "train_section3.py": "cfc1b8219b5f1faaa9ff7927062c9c757a0c87456c1e79062841202deb1c7944",
+    "value_network.py": "eeb5b26a58f791b904752d5cc2a6080523ef708144ee31b9292fd931f91a59c3",
+    "vessel_dynamics.py": "54c67c63a0b9f3549a6f52f9e2362fe960f56d0fb989bc8c5872e3a98f5ba032"
+  },
+  "config_sha256": "273ab4e13ff13901aff0dc1844199306c0969a26a616b3bbf521253af879ee32"
+}

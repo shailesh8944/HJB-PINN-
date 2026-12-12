@@ -1,0 +1,9 @@
+{
+  "physical_horizon_s": 10.0,
+  "normalized_horizon": 3.623069898970168,
+  "turn_radius_m": 2.1473783738182504,
+  "mean_symmetric_contour_error_R": 0.22547251671407473,
+  "mean_symmetric_contour_error_m": 0.48417480628217807,
+  "worst_slice_mean_error_R": 0.3068677821804863,
+  "mean_p95_error_R": 0.46098922759353334
+}

@@ -1,0 +1,50 @@
+{
+  "label": "headon_sbc",
+  "mode": "sbc",
+  "symmetrise": 0,
+  "controller_code": "O4DD9W",
+  "model": "model_madr_3s_seed1_20261108.npz",
+  "source_log": "/mnt/newvolume/HJB-PINN1/mavsim_deepreach_controller/logs/controller_1795345096.csv",
+  "scenario_id": "d4.0_b+0_h+180",
+  "scenario": {
+    "separation_m": 4.0,
+    "bearing_deg": 0.0,
+    "relative_heading_deg": 180.0,
+    "pursuer": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "evader": [
+      4.0,
+      2.527171569952667e-29,
+      180.0
+    ]
+  },
+  "policy_samples": 44,
+  "effective_rate_hz": 2.953,
+  "initial_separation_m": 4.0,
+  "min_separation_m": 0.8309833619849556,
+  "final_separation_m": 0.9930631681109966,
+  "captured": true,
+  "initial_value": 0.33375337486590384,
+  "final_value": -0.02730308274547055,
+  "value_vs_actual_margin_error_m": 0.5028,
+  "toward_los_fraction": 0.5862,
+  "toward_los_samples": 29,
+  "yaw_sign_switches": 1,
+  "sum_raw_tau_r_Nm": -17.6884,
+  "mean_raw_tau_r_Nm": -0.402,
+  "near_saturated_yaw_samples": 2,
+  "yaw_authority_Nm": 2.6503,
+  "domain_exit_samples": 0,
+  "symmetry_branch_commit": 1,
+  "policy_class": "HYBRID: raw HJI + SB1 symmetry branch commit (not raw HJI)",
+  "sbc_active_samples": 6,
+  "sbc_choices": [
+    "th120+"
+  ],
+  "pursuer_displacement_m": 4.34,
+  "evader_displacement_m": 3.075,
+  "plant": "NOT recorded in the controller log; confirm which .mavsim config was loaded"
+}

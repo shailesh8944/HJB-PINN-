@@ -1,0 +1,69 @@
+{
+  "status": "model-derived symmetry-corrected calibration; not an independent sea-trial validation",
+  "base_config": "/mnt/newvolume/HJB-PINN1/config/vessel_config.yaml",
+  "override": "/mnt/newvolume/HJB-PINN1/asv_3state_verification/symmetry_override.yaml",
+  "active_coefficient_set": "theta_anneal",
+  "coefficient_changes": {
+    "Dy_u_absv": {
+      "original": 5.81447,
+      "corrected": 0.0
+    },
+    "Dn_u_absr": {
+      "original": -0.209728,
+      "corrected": 0.0
+    }
+  },
+  "straight_equilibrium_speed_m_s": 0.7780101947880378,
+  "cases": {
+    "positive_yaw": {
+      "port_force_N": 8.941995,
+      "starboard_force_N": 3.058005,
+      "tau_u_N": 12.0,
+      "tau_r_Nm": 1.2356379000000002,
+      "u_m_s": 0.9338867474514277,
+      "v_m_s": 0.09460862831332598,
+      "r_rad_s": 0.45509970874331135,
+      "resultant_speed_m_s": 0.9386667404445178,
+      "turn_radius_m": 2.0625518373468164,
+      "tail_peak_to_peak_u_v_r": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "negative_yaw": {
+      "port_force_N": 3.058005,
+      "starboard_force_N": 8.941995,
+      "tau_u_N": 12.0,
+      "tau_r_Nm": -1.2356379000000002,
+      "u_m_s": 0.9338867474514277,
+      "v_m_s": -0.09460862831332598,
+      "r_rad_s": -0.45509970874331135,
+      "resultant_speed_m_s": 0.9386667404445178,
+      "turn_radius_m": 2.0625518373468164,
+      "tail_peak_to_peak_u_v_r": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "symmetry_errors": {
+    "u_m_s": 0.0,
+    "v_m_s": 0.0,
+    "r_rad_s": 0.0,
+    "speed_m_s": 0.0,
+    "radius_m": 0.0
+  },
+  "reflection_tolerance": 1e-10,
+  "reduced_three_state_constants": {
+    "speed_m_s": 0.9386667404445178,
+    "yaw_rate_limit_rad_s": 0.45509970874331135,
+    "turn_radius_m": 2.0625518373468164,
+    "collision_radius_m": 1.0,
+    "beta": 0.4848362993321708,
+    "physical_horizon_s": 10.0,
+    "normalized_horizon": 4.550997087433114
+  },
+  "reduction_note": "The constant-speed Dubins reduction uses steady turning resultant speed so U/omega reproduces the corrected turning radius."
+}

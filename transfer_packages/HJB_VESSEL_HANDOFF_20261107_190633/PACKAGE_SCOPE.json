@@ -1,0 +1,12 @@
+{
+  "purpose": "portable research context and offline inference, hardware integration pending",
+  "redacted_files": [],
+  "source_root": "/mnt/newvolume/HJB-PINN1",
+  "omitted": [
+    "runtime virtualenv",
+    "full training datasets",
+    "raw console logs and session credentials",
+    "Docker image",
+    "full verbatim chat transcript"
+  ]
+}

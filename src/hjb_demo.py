@@ -98,8 +98,8 @@ def self_checks(B):
     for _ in range(500):
         pp = rng.normal(size=9)
         tau_u, tau_r = hjb.optimal_control(pp)
-        Fs = tau_u / 2.0 + tau_r / (2.0 * d)
-        Fp = tau_u / 2.0 - tau_r / (2.0 * d)
+        Fp = tau_u / 2.0 + tau_r / (2.0 * d)
+        Fs = tau_u / 2.0 - tau_r / (2.0 * d)
         # distance outside the forward band [0, Fmax], should be ~0 (ellipse subset diamond)
         worst = max(worst, -min(Fs, Fp, 0.0), max(Fs - Fmax, Fp - Fmax, 0.0))
     results.append(("optimal control realisable (ellipse subset diamond)", worst, worst < 1e-9))

@@ -1,0 +1,7 @@
+{
+  "status": "implementation_failure_not_scientific_result",
+  "reason": "181 degree evaluation anchor was not wrapped into the declared [-pi,pi] domain",
+  "updates_completed": 1000,
+  "training_seconds_before_evaluation": 5.86,
+  "fix": "Normalize evaluation headings and exercise full evaluation in preflight; preserve pending checkpoint before evaluation."
+}

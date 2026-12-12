@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "fixture_seed": 80912,
+  "max_horizon": 3,
+  "rows": {
+    "p": 212,
+    "e": 190
+  },
+  "qualification": "small long-horizon generation smoke; not performance acceptance"
+}

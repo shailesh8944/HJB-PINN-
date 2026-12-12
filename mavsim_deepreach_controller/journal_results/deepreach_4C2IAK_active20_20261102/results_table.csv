@@ -1,0 +1,14 @@
+metric,value,unit_or_basis
+Initial separation,4.000,m
+Separation after cycle 1,1.465,m
+First capture crossing,17.9,s active control
+Separation at first crossing,0.984,m
+Minimum separation,0.909,m
+Time of minimum separation,18.4,s active control
+Final active separation,1.015,m
+Mean range rate,-0.151,m/s
+Closing intervals,78.3,%
+Pursuer-toward-evader intervals,100.0,%
+Domain exits,0,samples
+RPM saturation,0,events
+Pursuit-guard interventions,0,samples

@@ -231,7 +231,7 @@ def isaacs_checks(device, n=200, seed=0):
         e_is = max(e_is, abs((base+mn+mx) - (base+mx+mn)))
     ti, te = optimal_controls(Pt)
     def outside(tau):
-        Fs = tau[:,0]/2 + tau[:,1]/(2*ARM); Fp = tau[:,0]/2 - tau[:,1]/(2*ARM)
+        Fp = tau[:,0]/2 + tau[:,1]/(2*ARM); Fs = tau[:,0]/2 - tau[:,1]/(2*ARM)
         return float(torch.maximum(torch.clamp(-torch.minimum(Fs,Fp),min=0),
                                    torch.clamp(torch.maximum(Fs,Fp)-FMAX,min=0)).max())
     worst = max(outside(ti), outside(te))

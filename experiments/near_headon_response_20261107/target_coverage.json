@@ -1,0 +1,92 @@
+[
+  {
+    "dataset": "dataset_stage4_update1500.pt",
+    "starts": 768,
+    "near_headon_geometry": 0,
+    "near_headon_and_near_rest": 0,
+    "rows": {
+      "p": 25692,
+      "e": 25366
+    }
+  },
+  {
+    "dataset": "dataset_stage4_update2500.pt",
+    "starts": 768,
+    "near_headon_geometry": 0,
+    "near_headon_and_near_rest": 0,
+    "rows": {
+      "p": 25871,
+      "e": 25016
+    }
+  },
+  {
+    "dataset": "dataset_stage4_update3500.pt",
+    "starts": 768,
+    "near_headon_geometry": 0,
+    "near_headon_and_near_rest": 0,
+    "rows": {
+      "p": 24967,
+      "e": 24600
+    }
+  },
+  {
+    "dataset": "dataset_stage4_update4500.pt",
+    "starts": 768,
+    "near_headon_geometry": 0,
+    "near_headon_and_near_rest": 0,
+    "rows": {
+      "p": 23874,
+      "e": 23312
+    }
+  },
+  {
+    "dataset": "dataset_stage4_update500.pt",
+    "starts": 768,
+    "near_headon_geometry": 0,
+    "near_headon_and_near_rest": 0,
+    "rows": {
+      "p": 23144,
+      "e": 22417
+    }
+  },
+  {
+    "dataset": "dataset_stage4_update5500.pt",
+    "starts": 768,
+    "near_headon_geometry": 0,
+    "near_headon_and_near_rest": 0,
+    "rows": {
+      "p": 23822,
+      "e": 23486
+    }
+  },
+  {
+    "dataset": "dataset_stage4_update6001.pt",
+    "starts": 768,
+    "near_headon_geometry": 0,
+    "near_headon_and_near_rest": 0,
+    "rows": {
+      "p": 24073,
+      "e": 24073
+    }
+  },
+  {
+    "dataset": "dataset_stage4_update6500.pt",
+    "starts": 768,
+    "near_headon_geometry": 0,
+    "near_headon_and_near_rest": 0,
+    "rows": {
+      "p": 25453,
+      "e": 25453
+    }
+  },
+  {
+    "dataset": "dataset_stage4_update7500.pt",
+    "starts": 768,
+    "near_headon_geometry": 0,
+    "near_headon_and_near_rest": 0,
+    "rows": {
+      "p": 23365,
+      "e": 23365
+    }
+  }
+]

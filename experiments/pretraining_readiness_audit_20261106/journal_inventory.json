@@ -1,0 +1,1749 @@
+[
+  {
+    "path": "mavsim_deepreach_controller/journal_results/deepreach_4C2IAK_active20_20261102/raw_controller_log.csv",
+    "rows": 89,
+    "active_rows": 47,
+    "label": null,
+    "scenario": null,
+    "plant": null,
+    "model": null,
+    "assistance_activated": {
+      "pursuit_guard_active": 0
+    },
+    "assistance_status": "no_activation_logged_configuration_must_be_checked",
+    "initial_state": {
+      "X": 4.0,
+      "Y": 0.0,
+      "psi_rel": 3.141592653589793,
+      "ue": 0.0,
+      "ve": 0.0,
+      "up": 0.0,
+      "vp": 0.0,
+      "re": 0.0,
+      "rp": 0.0
+    },
+    "initial_value": 2.9146833715597573,
+    "min_sep": 0.9089360837172814,
+    "domain_exit_rows": 0,
+    "sim_time_s_median_dt": 0.4000000000000057,
+    "sim_time_s_max_dt": 0.6000000000000085,
+    "p_yaw": {
+      "mean_abs": 1.0159160570118133,
+      "weak_fraction": 0.06382978723404255,
+      "sign_switches": 10
+    }
+  },
+  {
+    "path": "mavsim_deepreach_controller/journal_results/deepreach_FS33JC_crossing90_active20_20261102/raw_controller_log.csv",
+    "rows": 92,
+    "active_rows": 48,
+    "label": null,
+    "scenario": null,
+    "plant": null,
+    "model": null,
+    "assistance_activated": {
+      "pursuit_guard_active": 0
+    },
+    "assistance_status": "no_activation_logged_configuration_must_be_checked",
+    "initial_state": {
+      "X": 4.0,
+      "Y": 0.0,
+      "psi_rel": 1.5707963267948966,
+      "ue": 0.0,
+      "ve": 0.0,
+      "up": 0.0,
+      "vp": 0.0,
+      "re": 0.0,
+      "rp": 0.0
+    },
+    "initial_value": 2.932521823784999,
+    "min_sep": 2.2678135828146533,
+    "domain_exit_rows": 0,
+    "sim_time_s_median_dt": 0.4000000000000057,
+    "sim_time_s_max_dt": 0.6999999999999975,
+    "p_yaw": {
+      "mean_abs": 0.82501966333367,
+      "weak_fraction": 0.22916666666666666,
+      "sign_switches": 14
+    }
+  },
+  {
+    "path": "mavsim_deepreach_controller/journal_results/scenarios_20261102/20261103_184807_symmetrised/raw_controller_log.csv",
+    "rows": 39,
+    "active_rows": 23,
+    "label": "frozen_costate_seed0_C45P",
+    "scenario": "d4.0_b+0_h+0",
+    "plant": "NOT recorded in the controller log; confirm which .mavsim config was loaded",
+    "model": "model_frozen_costate_seed0_60000.npz",
+    "assistance_activated": {
+      "pursuit_guard_active": 0
+    },
+    "assistance_status": "no_activation_logged_configuration_must_be_checked",
+    "initial_state": {
+      "X": 4.0,
+      "Y": 6.779417959487766e-30,
+      "psi_rel": 1.5553186154606523e-29,
+      "ue": 7.24199939823148e-35,
+      "ve": 1.3222014593124252e-30,
+      "up": 0.0,
+      "vp": 0.0,
+      "re": 3.545809794671169e-30,
+      "rp": 0.0
+    },
+    "initial_value": 3.005575269502773,
+    "min_sep": 3.9076963157255076,
+    "domain_exit_rows": 0,
+    "sim_time_s_median_dt": 0.3999999999999986,
+    "sim_time_s_max_dt": 0.5000000000000071,
+    "p_yaw": {
+      "mean_abs": 0.37085007764893185,
+      "weak_fraction": 0.0,
+      "sign_switches": 1
+    }
+  },
+  {
+    "path": "mavsim_deepreach_controller/journal_results/scenarios_20261102/20261103_185009_symmetrised/raw_controller_log.csv",
+    "rows": 38,
+    "active_rows": 23,
+    "label": "frozen_costate_seed0_135deg",
+    "scenario": "d4.0_b+0_h+135",
+    "plant": "NOT recorded in the controller log; confirm which .mavsim config was loaded",
+    "model": "model_frozen_costate_seed0_60000.npz",
+    "assistance_activated": {
+      "pursuit_guard_active": 0
+    },
+    "assistance_status": "no_activation_logged_configuration_must_be_checked",
+    "initial_state": {
+      "X": 4.0,
+      "Y": 1.509307206088566e-30,
+      "psi_rel": 2.356194490192345,
+      "ue": -3.059495885046934e-35,
+      "ve": -5.912254307288711e-31,
+      "up": 0.0,
+      "vp": 0.0,
+      "re": -1.4437498694244163e-30,
+      "rp": 0.0
+    },
+    "initial_value": 2.7117420789365436,
+    "min_sep": 1.3891793792575018,
+    "domain_exit_rows": 0,
+    "sim_time_s_median_dt": 0.3999999999999986,
+    "sim_time_s_max_dt": 0.6999999999999975,
+    "p_yaw": {
+      "mean_abs": 0.7427479836119254,
+      "weak_fraction": 0.0,
+      "sign_switches": 0
+    }
+  },
+  {
+    "path": "mavsim_deepreach_controller/journal_results/scenarios_20261102/20261103_185252_symmetrised/raw_controller_log.csv",
+    "rows": 40,
+    "active_rows": 24,
+    "label": "frozen_costate_seed0_headon_180deg_5m",
+    "scenario": "d5.0_b+0_h+180",
+    "plant": "NOT recorded in the controller log; confirm which .mavsim config was loaded",
+    "model": "model_frozen_costate_seed0_60000.npz",
+    "assistance_activated": {
+      "pursuit_guard_active": 0
+    },
+    "assistance_status": "no_activation_logged_configuration_must_be_checked",
+    "initial_state": {
+      "X": 5.0,
+      "Y": 6.779417959487766e-30,
+      "psi_rel": 3.141592653589793,
+      "ue": -7.24199939823148e-35,
+      "ve": -1.3222014593124252e-30,
+      "up": 0.0,
+      "vp": 0.0,
+      "re": -3.545809794671169e-30,
+      "rp": 0.0
+    },
+    "initial_value": 3.6261293943921675,
+    "min_sep": 5.0,
+    "domain_exit_rows": 0,
+    "sim_time_s_median_dt": 0.3999999999999986,
+    "sim_time_s_max_dt": 0.5000000000000071,
+    "p_yaw": {
+      "mean_abs": 0.33993542968978735,
+      "weak_fraction": 0.0,
+      "sign_switches": 0
+    }
+  },
+  {
+    "path": "mavsim_deepreach_controller/journal_results/scenarios_20261102/20261103_185517_symmetrised/raw_controller_log.csv",
+    "rows": 39,
+    "active_rows": 22,
+    "label": "frozen_costate_seed0_headon_180deg_5m_repeat",
+    "scenario": "d5.0_b+0_h+180",
+    "plant": "NOT recorded in the controller log; confirm which .mavsim config was loaded",
+    "model": "model_frozen_costate_seed0_60000.npz",
+    "assistance_activated": {
+      "pursuit_guard_active": 0
+    },
+    "assistance_status": "no_activation_logged_configuration_must_be_checked",
+    "initial_state": {
+      "X": 5.0,
+      "Y": 6.385597275184112e-30,
+      "psi_rel": 3.141592653589793,
+      "ue": -7.10421875552817e-35,
+      "ve": -1.3036966521407245e-30,
+      "up": 0.0,
+      "vp": 0.0,
+      "re": -3.4599333587842326e-30,
+      "rp": 0.0
+    },
+    "initial_value": 3.6261293943921675,
+    "min_sep": 0.40032909245245446,
+    "domain_exit_rows": 0,
+    "sim_time_s_median_dt": 0.3999999999999986,
+    "sim_time_s_max_dt": 0.5999999999999979,
+    "p_yaw": {
+      "mean_abs": 0.4337532025878963,
+      "weak_fraction": 0.0,
+      "sign_switches": 1
+    }
+  },
+  {
+    "path": "mavsim_deepreach_controller/journal_results/scenarios_20261102/20261103_190012_symmetrised/raw_controller_log.csv",
+    "rows": 36,
+    "active_rows": 22,
+    "label": "frozen_costate_seed0_headon_180deg_5m_true_symmetry",
+    "scenario": "d5.0_b+0_h+180",
+    "plant": "NOT recorded in the controller log; confirm which .mavsim config was loaded",
+    "model": "model_frozen_costate_seed0_60000.npz",
+    "assistance_activated": {
+      "pursuit_guard_active": 0
+    },
+    "assistance_status": "no_activation_logged_configuration_must_be_checked",
+    "initial_state": {
+      "X": 5.0,
+      "Y": 5.239364871332598e-30,
+      "psi_rel": 3.141592653589793,
+      "ue": -6.62970271505029e-35,
+      "ve": -1.242860944455992e-30,
+      "up": 0.0,
+      "vp": 0.0,
+      "re": -3.1750997706226755e-30,
+      "rp": 0.0
+    },
+    "initial_value": 3.615553747237662,
+    "min_sep": 0.232276415809442,
+    "domain_exit_rows": 0,
+    "sim_time_s_median_dt": 0.4999999999999982,
+    "sim_time_s_max_dt": 0.5999999999999979,
+    "p_yaw": {
+      "mean_abs": 0.000219274075128513,
+      "weak_fraction": 1.0,
+      "sign_switches": 3
+    }
+  },
+  {
+    "path": "mavsim_deepreach_controller/journal_results/scenarios_20261102/20261103_202540_symmetrised/raw_controller_log.csv",
+    "rows": 38,
+    "active_rows": 23,
+    "label": "frozen_costate_seed0_detected_scenario",
+    "scenario": "d5.0_b+0_h+180",
+    "plant": "NOT recorded in the controller log; confirm which .mavsim config was loaded",
+    "model": "model_frozen_costate_seed0_60000.npz",
+    "assistance_activated": {
+      "pursuit_guard_active": 0
+    },
+    "assistance_status": "no_activation_logged_configuration_must_be_checked",
+    "initial_state": {
+      "X": 5.0,
+      "Y": 6.2555749044913825e-30,
+      "psi_rel": 3.141592653589793,
+      "ue": -7.056181971580218e-35,
+      "ve": -1.29732691637907e-30,
+      "up": 0.0,
+      "vp": 0.0,
+      "re": -3.430322090723769e-30,
+      "rp": 0.0
+    },
+    "initial_value": 3.615553747237662,
+    "min_sep": 0.031703193335661156,
+    "domain_exit_rows": 0,
+    "sim_time_s_median_dt": 0.3999999999999986,
+    "sim_time_s_max_dt": 0.5999999999999979,
+    "p_yaw": {
+      "mean_abs": 0.00021307494107737038,
+      "weak_fraction": 1.0,
+      "sign_switches": 3
+    }
+  },
+  {
+    "path": "mavsim_deepreach_controller/journal_results/scenarios_20261102/20261103_203149_symmetrised/raw_controller_log.csv",
+    "rows": 38,
+    "active_rows": 22,
+    "label": "frozen_costate_seed0_perturbed_headon_detected",
+    "scenario": "d5.0_b+0_h+179",
+    "plant": "NOT recorded in the controller log; confirm which .mavsim config was loaded",
+    "model": "model_frozen_costate_seed0_60000.npz",
+    "assistance_activated": {
+      "pursuit_guard_active": 0
+    },
+    "assistance_status": "no_activation_logged_configuration_must_be_checked",
+    "initial_state": {
+      "X": 5.0,
+      "Y": 6.442861625831104e-30,
+      "psi_rel": 3.12413936106985,
+      "ue": -7.071656421022921e-35,
+      "ve": -1.2953874669829691e-30,
+      "up": 0.0,
+      "vp": 0.0,
+      "re": -3.450325134344071e-30,
+      "rp": 0.0
+    },
+    "initial_value": 3.6155867720071653,
+    "min_sep": 0.04280525596557971,
+    "domain_exit_rows": 0,
+    "sim_time_s_median_dt": 0.4999999999999982,
+    "sim_time_s_max_dt": 0.6999999999999975,
+    "p_yaw": {
+      "mean_abs": 0.01423487857843424,
+      "weak_fraction": 0.9545454545454546,
+      "sign_switches": 3
+    }
+  },
+  {
+    "path": "mavsim_deepreach_controller/journal_results/scenarios_20261102/20261103_203454_symmetrised/raw_controller_log.csv",
+    "rows": 30,
+    "active_rows": 17,
+    "label": "frozen_costate_seed0_headon_181deg_5m",
+    "scenario": "d5.0_b+0_h-179",
+    "plant": "NOT recorded in the controller log; confirm which .mavsim config was loaded",
+    "model": "model_frozen_costate_seed0_60000.npz",
+    "assistance_activated": {
+      "pursuit_guard_active": 0
+    },
+    "assistance_status": "no_activation_logged_configuration_must_be_checked",
+    "initial_state": {
+      "X": 5.0,
+      "Y": 4.435815794976518e-30,
+      "psi_rel": -3.1241393610698505,
+      "ue": -6.256758127959186e-35,
+      "ve": -1.2035559185149704e-30,
+      "up": 0.0,
+      "vp": 0.0,
+      "re": -2.9576530377547232e-30,
+      "rp": 0.0
+    },
+    "initial_value": 3.626160963361721,
+    "min_sep": 0.28984355659478483,
+    "domain_exit_rows": 0,
+    "sim_time_s_median_dt": 0.4999999999999982,
+    "sim_time_s_max_dt": 1.2999999999999954,
+    "p_yaw": {
+      "mean_abs": 0.020529324117870024,
+      "weak_fraction": 0.9411764705882353,
+      "sign_switches": 1
+    }
+  },
+  {
+    "path": "mavsim_deepreach_controller/journal_results/scenarios_20261102/20261103_203721_symmetrised/raw_controller_log.csv",
+    "rows": 38,
+    "active_rows": 23,
+    "label": "frozen_costate_seed0_headon_160deg",
+    "scenario": "d5.0_b+0_h+160",
+    "plant": "NOT recorded in the controller log; confirm which .mavsim config was loaded",
+    "model": "model_frozen_costate_seed0_60000.npz",
+    "assistance_activated": {
+      "pursuit_guard_active": 0
+    },
+    "assistance_status": "no_activation_logged_configuration_must_be_checked",
+    "initial_state": {
+      "X": 5.0,
+      "Y": 4.66697969830115e-30,
+      "psi_rel": 2.792526803190927,
+      "ue": -5.525503476521906e-35,
+      "ve": -1.013986284998341e-30,
+      "up": 0.0,
+      "vp": 0.0,
+      "re": -2.691059279054403e-30,
+      "rp": 0.0
+    },
+    "initial_value": 3.638921300740571,
+    "min_sep": 5.0,
+    "domain_exit_rows": 0,
+    "sim_time_s_median_dt": 0.400000000000003,
+    "sim_time_s_max_dt": 0.5999999999999979,
+    "p_yaw": {
+      "mean_abs": 0.02960197961067479,
+      "weak_fraction": 1.0,
+      "sign_switches": 0
+    }
+  },
+  {
+    "path": "mavsim_deepreach_controller/journal_results/scenarios_20261102/20261103_203856_symmetrised/raw_controller_log.csv",
+    "rows": 38,
+    "active_rows": 22,
+    "label": "frozen_costate_seed0_160deg_5m_repeat",
+    "scenario": "d5.0_b+0_h+160",
+    "plant": "NOT recorded in the controller log; confirm which .mavsim config was loaded",
+    "model": "model_frozen_costate_seed0_60000.npz",
+    "assistance_activated": {
+      "pursuit_guard_active": 0
+    },
+    "assistance_status": "no_activation_logged_configuration_must_be_checked",
+    "initial_state": {
+      "X": 5.0,
+      "Y": 4.9548065005618446e-30,
+      "psi_rel": 2.792526803190927,
+      "ue": -5.632666198624483e-35,
+      "ve": -1.0283789127985528e-30,
+      "up": 0.0,
+      "vp": 0.0,
+      "re": -2.7578520625220202e-30,
+      "rp": 0.0
+    },
+    "initial_value": 3.638921300740571,
+    "min_sep": 0.8906831609871849,
+    "domain_exit_rows": 0,
+    "sim_time_s_median_dt": 0.4000000000000057,
+    "sim_time_s_max_dt": 0.6999999999999975,
+    "p_yaw": {
+      "mean_abs": 0.32058525066923393,
+      "weak_fraction": 0.5909090909090909,
+      "sign_switches": 0
+    }
+  },
+  {
+    "path": "mavsim_deepreach_controller/journal_results/scenarios_20261102/20261104_192844_plain/raw_controller_log.csv",
+    "rows": 28,
+    "active_rows": 15,
+    "label": "matched_step34_H4",
+    "scenario": "d5.0_b+0_h+178",
+    "plant": "NOT recorded in the controller log; confirm which .mavsim config was loaded",
+    "model": "model_step34.npz",
+    "assistance_activated": {
+      "pursuit_guard_active": 0,
+      "danger_yaw_assist_active": 0
+    },
+    "assistance_status": "no_activation_logged_configuration_must_be_checked",
+    "initial_state": {
+      "X": 5.0,
+      "Y": 9.172260170879867e-30,
+      "psi_rel": 3.106686068549907,
+      "ue": -7.748981560007639e-35,
+      "ve": -1.3837392814724214e-30,
+      "up": 0.0,
+      "vp": 0.0,
+      "re": -3.9191596590793005e-30,
+      "rp": 0.0
+    },
+    "initial_value": 3.69320193018408,
+    "min_sep": 1.9294563021071687,
+    "domain_exit_rows": 0,
+    "sim_time_s_median_dt": 0.6499999999999977,
+    "sim_time_s_max_dt": 0.8999999999999968,
+    "p_yaw": {
+      "mean_abs": 0.5572001538684045,
+      "weak_fraction": 0.0,
+      "sign_switches": 1
+    },
+    "e_yaw": {
+      "mean_abs": 2.1497009812698122,
+      "weak_fraction": 0.0,
+      "sign_switches": 1
+    }
+  },
+  {
+    "path": "mavsim_deepreach_controller/journal_results/scenarios_20261102/20261105_145645_symmetrised/raw_controller_log.csv",
+    "rows": 18,
+    "active_rows": 9,
+    "label": "ensemble6_accepted_err0.253_span4.396_turn91.5",
+    "scenario": "d5.0_b+0_h+178",
+    "plant": "NOT recorded in the controller log; confirm which .mavsim config was loaded",
+    "model": "model_ens_r1b_s0.npz,model_ens_r1b_s1.npz,model_ens_r1b_s2.npz,model_ens_r1d_s0.npz,model_ens_r1d_s1.npz,model_ens_r1d_s2.npz",
+    "assistance_activated": {
+      "pursuit_guard_active": 0,
+      "danger_yaw_assist_active": 0
+    },
+    "assistance_status": "no_activation_logged_configuration_must_be_checked",
+    "initial_state": {
+      "X": 5.0,
+      "Y": 8.485714772170385e-30,
+      "psi_rel": 3.106686068549907,
+      "ue": -7.600059477179617e-35,
+      "ve": -1.3640988197414079e-30,
+      "up": 0.0,
+      "vp": 0.0,
+      "re": -3.8099761354398804e-30,
+      "rp": 0.0
+    },
+    "initial_value": 0.9226918801502468,
+    "min_sep": 2.757473774532372,
+    "domain_exit_rows": 0,
+    "sim_time_s_median_dt": 1.0499999999999998,
+    "sim_time_s_max_dt": 1.4999999999999947,
+    "p_yaw": {
+      "mean_abs": 0.32207288479578566,
+      "weak_fraction": 0.2222222222222222,
+      "sign_switches": 3
+    },
+    "e_yaw": {
+      "mean_abs": 0.9818788265979728,
+      "weak_fraction": 0.2222222222222222,
+      "sign_switches": 3
+    }
+  },
+  {
+    "path": "mavsim_deepreach_controller/journal_results/scenarios_20261102/20261105_150233_symmetrised/raw_controller_log.csv",
+    "rows": 24,
+    "active_rows": 14,
+    "label": "ensemble6_full15s_horizon_vs_Y7JEC6_baseline",
+    "scenario": "d5.0_b+0_h+178",
+    "plant": "NOT recorded in the controller log; confirm which .mavsim config was loaded",
+    "model": "model_ens_r1b_s0.npz,model_ens_r1b_s1.npz,model_ens_r1b_s2.npz,model_ens_r1d_s0.npz,model_ens_r1d_s1.npz,model_ens_r1d_s2.npz",
+    "assistance_activated": {
+      "pursuit_guard_active": 0,
+      "danger_yaw_assist_active": 0
+    },
+    "assistance_status": "no_activation_logged_configuration_must_be_checked",
+    "initial_state": {
+      "X": 5.0,
+      "Y": 5.986400954119875e-30,
+      "psi_rel": 3.106686068549907,
+      "ue": -6.851148665551613e-35,
+      "ve": -1.2621346543161175e-30,
+      "up": 0.0,
+      "vp": 0.0,
+      "re": -3.324706711643053e-30,
+      "rp": 0.0
+    },
+    "initial_value": 0.9256673993724496,
+    "min_sep": 1.9417087400674007,
+    "domain_exit_rows": 0,
+    "sim_time_s_median_dt": 1.099999999999996,
+    "sim_time_s_max_dt": 1.5999999999999943,
+    "p_yaw": {
+      "mean_abs": 0.8378491748727829,
+      "weak_fraction": 0.14285714285714285,
+      "sign_switches": 5
+    },
+    "e_yaw": {
+      "mean_abs": 1.0791780656722936,
+      "weak_fraction": 0.07142857142857142,
+      "sign_switches": 3
+    }
+  },
+  {
+    "path": "mavsim_deepreach_controller/journal_results/scenarios_20261102/20261105_172002_symmetrised/raw_controller_log.csv",
+    "rows": 231,
+    "active_rows": 20,
+    "label": "rate_test_keepalive_ON",
+    "scenario": "d5.0_b+0_h+178",
+    "plant": "NOT recorded in the controller log; confirm which .mavsim config was loaded",
+    "model": "model_ens_r1b_s0.npz,model_ens_r1b_s1.npz,model_ens_r1b_s2.npz,model_ens_r1d_s0.npz,model_ens_r1d_s1.npz,model_ens_r1d_s2.npz",
+    "assistance_activated": {
+      "pursuit_guard_active": 0,
+      "danger_yaw_assist_active": 0
+    },
+    "assistance_status": "no_activation_logged_configuration_must_be_checked",
+    "initial_state": {
+      "X": 5.0,
+      "Y": 7.809783339130688e-30,
+      "psi_rel": 3.106686068549907,
+      "ue": -7.433452184779788e-35,
+      "ve": -1.3412573005736944e-30,
+      "up": 0.0,
+      "vp": 0.0,
+      "re": -3.695408598201204e-30,
+      "rp": 0.0
+    },
+    "initial_value": 0.9256673993724491,
+    "min_sep": 2.320435893214235,
+    "domain_exit_rows": 0,
+    "sim_time_s_median_dt": 0.70000000000001,
+    "sim_time_s_max_dt": 0.9000000000000128,
+    "wall_s_median_dt": 0.7226991300121881,
+    "wall_s_max_dt": 0.9067886500270106,
+    "p_yaw": {
+      "mean_abs": 0.35523311993869616,
+      "weak_fraction": 0.3,
+      "sign_switches": 7
+    },
+    "e_yaw": {
+      "mean_abs": 1.049818423923141,
+      "weak_fraction": 0.1,
+      "sign_switches": 3
+    }
+  },
+  {
+    "path": "mavsim_deepreach_controller/journal_results/scenarios_20261102/20261105_173221_symmetrised/raw_controller_log.csv",
+    "rows": 116,
+    "active_rows": 19,
+    "label": "repeat_headon_QLW9DX",
+    "scenario": "d5.0_b+0_h+178",
+    "plant": "NOT recorded in the controller log; confirm which .mavsim config was loaded",
+    "model": "./model_ens_r1b_s0.npz,./model_ens_r1b_s1.npz,./model_ens_r1b_s2.npz,./model_ens_r1d_s0.npz,./model_ens_r1d_s1.npz,./model_ens_r1d_s2.npz",
+    "assistance_activated": {
+      "pursuit_guard_active": 0,
+      "danger_yaw_assist_active": 0
+    },
+    "assistance_status": "no_activation_logged_configuration_must_be_checked",
+    "initial_state": {
+      "X": 5.0,
+      "Y": 4.8783918455431484e-30,
+      "psi_rel": 3.106686068549907,
+      "ue": -6.36575332750485e-35,
+      "ve": -1.2009951967035166e-30,
+      "up": 0.0,
+      "vp": 0.0,
+      "re": -3.03718301791742e-30,
+      "rp": 0.0
+    },
+    "initial_value": 0.9226918801502468,
+    "min_sep": 2.4482378567703824,
+    "domain_exit_rows": 0,
+    "sim_time_s_median_dt": 0.7000000000000037,
+    "sim_time_s_max_dt": 1.399999999999995,
+    "wall_s_median_dt": 0.7124731675721705,
+    "wall_s_max_dt": 1.518435088917613,
+    "p_yaw": {
+      "mean_abs": 0.3838773146787135,
+      "weak_fraction": 0.21052631578947367,
+      "sign_switches": 4
+    },
+    "e_yaw": {
+      "mean_abs": 0.9608033156916111,
+      "weak_fraction": 0.21052631578947367,
+      "sign_switches": 4
+    }
+  },
+  {
+    "path": "mavsim_deepreach_controller/journal_results/scenarios_20261102/20261105_174354_symmetrised/raw_controller_log.csv",
+    "rows": 137,
+    "active_rows": 61,
+    "label": "local_afcossim_10hz_check_WSUUCM",
+    "scenario": "d5.0_b-0_h+178",
+    "plant": "NOT recorded in the controller log; confirm which .mavsim config was loaded",
+    "model": "./model_ens_r1b_s0.npz,./model_ens_r1b_s1.npz,./model_ens_r1b_s2.npz,./model_ens_r1d_s0.npz,./model_ens_r1d_s1.npz,./model_ens_r1d_s2.npz",
+    "assistance_activated": {
+      "pursuit_guard_active": 0,
+      "danger_yaw_assist_active": 0
+    },
+    "assistance_status": "no_activation_logged_configuration_must_be_checked",
+    "initial_state": {
+      "X": 5.0,
+      "Y": -7.058112748581292e-16,
+      "psi_rel": 3.106686068549907,
+      "ue": 7.703287887127064e-21,
+      "ve": 2.8680962175723523e-16,
+      "up": 0.0,
+      "vp": 0.0,
+      "re": 3.781263895923306e-16,
+      "rp": 0.0
+    },
+    "initial_value": 0.9093600154332113,
+    "min_sep": 0.15932985904270117,
+    "domain_exit_rows": 0,
+    "sim_time_s_median_dt": 0.20000000000000284,
+    "sim_time_s_max_dt": 0.4000000000000057,
+    "wall_s_median_dt": 0.828559712972492,
+    "wall_s_max_dt": 0.9752433840185404,
+    "p_yaw": {
+      "mean_abs": 0.6905034800294847,
+      "weak_fraction": 0.29508196721311475,
+      "sign_switches": 7
+    },
+    "e_yaw": {
+      "mean_abs": 0.2798779245319824,
+      "weak_fraction": 0.5245901639344263,
+      "sign_switches": 6
+    }
+  },
+  {
+    "path": "mavsim_deepreach_controller/journal_results/scenarios_20261102/20261105_194330_symmetrised/raw_controller_log.csv",
+    "rows": 122,
+    "active_rows": 81,
+    "label": "local_afcossim_nonblocking_ros_764Y70",
+    "scenario": "d5.0_b-0_h+178",
+    "plant": "NOT recorded in the controller log; confirm which .mavsim config was loaded",
+    "model": "./model_ens_r1b_s0.npz,./model_ens_r1b_s1.npz,./model_ens_r1b_s2.npz,./model_ens_r1d_s0.npz,./model_ens_r1d_s1.npz,./model_ens_r1d_s2.npz",
+    "assistance_activated": {
+      "pursuit_guard_active": 0,
+      "danger_yaw_assist_active": 0
+    },
+    "assistance_status": "no_activation_logged_configuration_must_be_checked",
+    "initial_state": {
+      "X": 5.0,
+      "Y": -7.058112748581292e-16,
+      "psi_rel": 3.106686068549907,
+      "ue": 7.703287887127064e-21,
+      "ve": 2.8680962175723523e-16,
+      "up": 0.0,
+      "vp": 0.0,
+      "re": 3.781263895923306e-16,
+      "rp": 0.0
+    },
+    "initial_value": 0.9093600154332113,
+    "min_sep": 0.15721328696611825,
+    "domain_exit_rows": 0,
+    "sim_time_s_median_dt": 0.1999999999999993,
+    "sim_time_s_max_dt": 0.30000000000000426,
+    "wall_s_median_dt": 0.6359636195120402,
+    "wall_s_max_dt": 0.79655778396409,
+    "p_yaw": {
+      "mean_abs": 0.7921600450202644,
+      "weak_fraction": 0.32098765432098764,
+      "sign_switches": 9
+    },
+    "e_yaw": {
+      "mean_abs": 0.2672785412073065,
+      "weak_fraction": 0.6049382716049383,
+      "sign_switches": 8
+    }
+  },
+  {
+    "path": "mavsim_deepreach_controller/journal_results/scenarios_20261102/20261105_204249_symmetrised/raw_controller_log.csv",
+    "rows": 35,
+    "active_rows": 23,
+    "label": "online_mavsim_blas_single_thread_2DFLD3",
+    "scenario": "d5.0_b+0_h+90",
+    "plant": "NOT recorded in the controller log; confirm which .mavsim config was loaded",
+    "model": "./model_ens_r1b_s0.npz,./model_ens_r1b_s1.npz,./model_ens_r1b_s2.npz,./model_ens_r1d_s0.npz,./model_ens_r1d_s1.npz,./model_ens_r1d_s2.npz",
+    "assistance_activated": {
+      "pursuit_guard_active": 0,
+      "danger_yaw_assist_active": 0
+    },
+    "assistance_status": "no_activation_logged_configuration_must_be_checked",
+    "initial_state": {
+      "X": 5.0,
+      "Y": 0.0,
+      "psi_rel": 1.5707963267948966,
+      "ue": 0.0,
+      "ve": 0.0,
+      "up": 0.0,
+      "vp": 0.0,
+      "re": 0.0,
+      "rp": 0.0
+    },
+    "initial_value": 3.173823410575052,
+    "min_sep": 3.822734891394347,
+    "domain_exit_rows": 0,
+    "sim_time_s_median_dt": 0.5999999999999979,
+    "sim_time_s_max_dt": 0.8999999999999968,
+    "wall_s_median_dt": 0.6378754979814403,
+    "wall_s_max_dt": 0.8904322989983484,
+    "p_yaw": {
+      "mean_abs": 0.33348286091173235,
+      "weak_fraction": 0.43478260869565216,
+      "sign_switches": 3
+    },
+    "e_yaw": {
+      "mean_abs": 1.351199971758913,
+      "weak_fraction": 0.13043478260869565,
+      "sign_switches": 2
+    }
+  },
+  {
+    "path": "mavsim_deepreach_controller/journal_results/scenarios_20261102/20261105_204837_symmetrised/raw_controller_log.csv",
+    "rows": 33,
+    "active_rows": 22,
+    "label": "online_135deg_d3_zero_velocity_boundary_test_CCXV47",
+    "scenario": "d3.0_b+0_h+135",
+    "plant": "NOT recorded in the controller log; confirm which .mavsim config was loaded",
+    "model": "./model_ens_r1b_s0.npz,./model_ens_r1b_s1.npz,./model_ens_r1b_s2.npz,./model_ens_r1d_s0.npz,./model_ens_r1d_s1.npz,./model_ens_r1d_s2.npz",
+    "assistance_activated": {
+      "pursuit_guard_active": 0,
+      "danger_yaw_assist_active": 0
+    },
+    "assistance_status": "no_activation_logged_configuration_must_be_checked",
+    "initial_state": {
+      "X": 3.0,
+      "Y": 2.585376639417e-30,
+      "psi_rel": 2.356194490192345,
+      "ue": -3.705725815393416e-35,
+      "ve": -6.7267719874770115e-31,
+      "up": 0.0,
+      "vp": 0.0,
+      "re": -1.826902928337172e-30,
+      "rp": 0.0
+    },
+    "initial_value": 0.9492460570328579,
+    "min_sep": 1.1252555462905158,
+    "domain_exit_rows": 0,
+    "sim_time_s_median_dt": 0.6999999999999975,
+    "sim_time_s_max_dt": 0.9000000000000128,
+    "wall_s_median_dt": 0.6847387069137767,
+    "wall_s_max_dt": 0.8645341109950095,
+    "p_yaw": {
+      "mean_abs": 1.4012319477956159,
+      "weak_fraction": 0.0,
+      "sign_switches": 2
+    },
+    "e_yaw": {
+      "mean_abs": 1.1432026067939585,
+      "weak_fraction": 0.045454545454545456,
+      "sign_switches": 2
+    }
+  },
+  {
+    "path": "mavsim_deepreach_controller/journal_results/scenarios_20261102/20261105_204923_symmetrised/raw_controller_log.csv",
+    "rows": 32,
+    "active_rows": 21,
+    "label": "online_135deg_d3_zero_velocity_repeat_DPMVU9",
+    "scenario": "d3.0_b+0_h+135",
+    "plant": "NOT recorded in the controller log; confirm which .mavsim config was loaded",
+    "model": "./model_ens_r1b_s0.npz,./model_ens_r1b_s1.npz,./model_ens_r1b_s2.npz,./model_ens_r1d_s0.npz,./model_ens_r1d_s1.npz,./model_ens_r1d_s2.npz",
+    "assistance_activated": {
+      "pursuit_guard_active": 0,
+      "danger_yaw_assist_active": 0
+    },
+    "assistance_status": "no_activation_logged_configuration_must_be_checked",
+    "initial_state": {
+      "X": 3.0,
+      "Y": 2.443618885252952e-30,
+      "psi_rel": 2.356194490192345,
+      "ue": -3.6428935245188206e-35,
+      "ve": -6.640686278944152e-31,
+      "up": 0.0,
+      "vp": 0.0,
+      "re": -1.7867599484484363e-30,
+      "rp": 0.0
+    },
+    "initial_value": 0.9492460570328579,
+    "min_sep": 3.0,
+    "domain_exit_rows": 0,
+    "sim_time_s_median_dt": 0.7000000000000037,
+    "sim_time_s_max_dt": 0.8999999999999968,
+    "wall_s_median_dt": 0.6805818479624577,
+    "wall_s_max_dt": 0.9127650359878317,
+    "p_yaw": {
+      "mean_abs": 1.7675025377245481,
+      "weak_fraction": 0.0,
+      "sign_switches": 0
+    },
+    "e_yaw": {
+      "mean_abs": 2.3039008690687273,
+      "weak_fraction": 0.0,
+      "sign_switches": 0
+    }
+  },
+  {
+    "path": "mavsim_deepreach_controller/journal_results/scenarios_20261102/20261105_205153_symmetrised/raw_controller_log.csv",
+    "rows": 40,
+    "active_rows": 29,
+    "label": "online_135deg_d3_zero_velocity_valid_repeat_Y563PW",
+    "scenario": "d4.0_b+0_h+135",
+    "plant": "NOT recorded in the controller log; confirm which .mavsim config was loaded",
+    "model": "./model_ens_r1b_s0.npz,./model_ens_r1b_s1.npz,./model_ens_r1b_s2.npz,./model_ens_r1d_s0.npz,./model_ens_r1d_s1.npz,./model_ens_r1d_s2.npz",
+    "assistance_activated": {
+      "pursuit_guard_active": 0,
+      "danger_yaw_assist_active": 0
+    },
+    "assistance_status": "no_activation_logged_configuration_must_be_checked",
+    "initial_state": {
+      "X": 4.0,
+      "Y": 7.359658956064371e-31,
+      "psi_rel": 2.356194490192345,
+      "ue": -2.1565220800534319e-35,
+      "ve": -4.9651777530033185e-31,
+      "up": 0.0,
+      "vp": 0.0,
+      "re": -1.0268909089119588e-30,
+      "rp": 0.0
+    },
+    "initial_value": 1.32360559509356,
+    "min_sep": 4.0,
+    "domain_exit_rows": 0,
+    "sim_time_s_median_dt": 0.5999999999999979,
+    "sim_time_s_max_dt": 0.6000000000000085,
+    "wall_s_median_dt": 0.7070285704685375,
+    "wall_s_max_dt": 0.8721784289227799,
+    "p_yaw": {
+      "mean_abs": 1.4722101831696839,
+      "weak_fraction": 0.10344827586206896,
+      "sign_switches": 3
+    },
+    "e_yaw": {
+      "mean_abs": 1.470057446760867,
+      "weak_fraction": 0.0,
+      "sign_switches": 2
+    }
+  },
+  {
+    "path": "mavsim_deepreach_controller/journal_results/scenarios_20261102/20261105_205326_symmetrised/raw_controller_log.csv",
+    "rows": 36,
+    "active_rows": 22,
+    "label": "online_135deg_d3_zero_velocity_valid_repeat_V5LUPK",
+    "scenario": "d4.0_b+0_h+135",
+    "plant": "NOT recorded in the controller log; confirm which .mavsim config was loaded",
+    "model": "./model_ens_r1b_s0.npz,./model_ens_r1b_s1.npz,./model_ens_r1b_s2.npz,./model_ens_r1d_s0.npz,./model_ens_r1d_s1.npz,./model_ens_r1d_s2.npz",
+    "assistance_activated": {
+      "pursuit_guard_active": 0,
+      "danger_yaw_assist_active": 0
+    },
+    "assistance_status": "no_activation_logged_configuration_must_be_checked",
+    "initial_state": {
+      "X": 4.0,
+      "Y": 8.069784408365606e-31,
+      "psi_rel": 2.356194490192345,
+      "ue": -2.2700115205717314e-35,
+      "ve": -5.081059358413402e-31,
+      "up": 0.0,
+      "vp": 0.0,
+      "re": -1.0713400766237453e-30,
+      "rp": 0.0
+    },
+    "initial_value": 1.341160318872979,
+    "min_sep": 1.9762414493856508,
+    "domain_exit_rows": 0,
+    "sim_time_s_median_dt": 0.6999999999999975,
+    "sim_time_s_max_dt": 0.7999999999999972,
+    "wall_s_median_dt": 0.6701379480073228,
+    "wall_s_max_dt": 0.8146433779038489,
+    "p_yaw": {
+      "mean_abs": 1.1153293603387764,
+      "weak_fraction": 0.22727272727272727,
+      "sign_switches": 3
+    },
+    "e_yaw": {
+      "mean_abs": 0.41751911322817326,
+      "weak_fraction": 0.22727272727272727,
+      "sign_switches": 4
+    }
+  },
+  {
+    "path": "mavsim_deepreach_controller/journal_results/scenarios_20261102/20261105_205525_symmetrised/raw_controller_log.csv",
+    "rows": 34,
+    "active_rows": 22,
+    "label": "online_135deg_zero_velocity_AMHXC2",
+    "scenario": "d4.0_b+0_h+45",
+    "plant": "NOT recorded in the controller log; confirm which .mavsim config was loaded",
+    "model": "./model_ens_r1b_s0.npz,./model_ens_r1b_s1.npz,./model_ens_r1b_s2.npz,./model_ens_r1d_s0.npz,./model_ens_r1d_s1.npz,./model_ens_r1d_s2.npz",
+    "assistance_activated": {
+      "pursuit_guard_active": 0,
+      "danger_yaw_assist_active": 0
+    },
+    "assistance_status": "no_activation_logged_configuration_must_be_checked",
+    "initial_state": {
+      "X": 4.0,
+      "Y": 2.3969932259558203e-30,
+      "psi_rel": 0.7853981633974483,
+      "ue": 3.62099969911574e-35,
+      "ve": 6.611007296562126e-31,
+      "up": 0.0,
+      "vp": 0.0,
+      "re": 1.7729048973355844e-30,
+      "rp": 0.0
+    },
+    "initial_value": 2.9061100872317827,
+    "min_sep": 3.5525115332278956,
+    "domain_exit_rows": 0,
+    "sim_time_s_median_dt": 0.6999999999999975,
+    "sim_time_s_max_dt": 0.8000000000000114,
+    "wall_s_median_dt": 0.6669895920203999,
+    "wall_s_max_dt": 0.8297673930646852,
+    "p_yaw": {
+      "mean_abs": 0.5023237681365296,
+      "weak_fraction": 0.36363636363636365,
+      "sign_switches": 4
+    },
+    "e_yaw": {
+      "mean_abs": 0.994440662666703,
+      "weak_fraction": 0.13636363636363635,
+      "sign_switches": 1
+    }
+  },
+  {
+    "path": "mavsim_deepreach_controller/journal_results/scenarios_20261102/20261105_210227_symmetrised/raw_controller_log.csv",
+    "rows": 34,
+    "active_rows": 22,
+    "label": "tracking_layer_yaw_strength_g1p75_floor0p60_CKXR1L",
+    "scenario": "d4.0_b+0_h+135",
+    "plant": "NOT recorded in the controller log; confirm which .mavsim config was loaded",
+    "model": "./model_ens_r1b_s0.npz,./model_ens_r1b_s1.npz,./model_ens_r1b_s2.npz,./model_ens_r1d_s0.npz,./model_ens_r1d_s1.npz,./model_ens_r1d_s2.npz",
+    "assistance_activated": {
+      "pursuit_guard_active": 0,
+      "pursuer_yaw_strength_active": 22,
+      "danger_yaw_assist_active": 0
+    },
+    "assistance_status": "activated",
+    "initial_state": {
+      "X": 4.0,
+      "Y": 1.467657388645866e-30,
+      "psi_rel": 2.356194490192345,
+      "ue": -3.024238611057271e-35,
+      "ve": -5.872448916279176e-31,
+      "up": 0.0,
+      "vp": 0.0,
+      "re": -1.4246799754657287e-30,
+      "rp": 0.0
+    },
+    "initial_value": 1.323605595093559,
+    "min_sep": 1.9749399079072254,
+    "domain_exit_rows": 0,
+    "sim_time_s_median_dt": 0.6999999999999975,
+    "sim_time_s_max_dt": 0.8000000000000114,
+    "wall_s_median_dt": 0.6628491870360449,
+    "wall_s_max_dt": 0.8269503910560161,
+    "p_yaw": {
+      "mean_abs": 1.1650853722763115,
+      "weak_fraction": 0.18181818181818182,
+      "sign_switches": 2
+    },
+    "e_yaw": {
+      "mean_abs": 0.46752795353464355,
+      "weak_fraction": 0.13636363636363635,
+      "sign_switches": 5
+    }
+  },
+  {
+    "path": "mavsim_deepreach_controller/journal_results/scenarios_20261102/20261105_211223_symmetrised/raw_controller_log.csv",
+    "rows": 19,
+    "active_rows": 10,
+    "label": "value_branch_selector_h1p0_margin0p20_9NVYHG",
+    "scenario": "d4.0_b+0_h+135",
+    "plant": "NOT recorded in the controller log; confirm which .mavsim config was loaded",
+    "model": "./model_ens_r1b_s0.npz,./model_ens_r1b_s1.npz,./model_ens_r1b_s2.npz,./model_ens_r1d_s0.npz,./model_ens_r1d_s1.npz,./model_ens_r1d_s2.npz",
+    "assistance_activated": {
+      "pursuit_guard_active": 0,
+      "pursuer_yaw_strength_active": 0,
+      "branch_selector_active": 2,
+      "danger_yaw_assist_active": 0
+    },
+    "assistance_status": "activated",
+    "initial_state": {
+      "X": 4.0,
+      "Y": 2.2575501551180485e-30,
+      "psi_rel": 2.356194490192345,
+      "ue": -3.552109377764085e-35,
+      "ve": -6.518483260703623e-31,
+      "up": 0.0,
+      "vp": 0.0,
+      "re": -1.7299666793921163e-30,
+      "rp": 0.0
+    },
+    "initial_value": 1.3169471398126014,
+    "min_sep": 0.7637111043816646,
+    "domain_exit_rows": 0,
+    "sim_time_s_median_dt": 1.5999999999999943,
+    "sim_time_s_max_dt": 1.900000000000027,
+    "wall_s_median_dt": 1.5584156720433384,
+    "wall_s_max_dt": 1.885053917998448,
+    "p_yaw": {
+      "mean_abs": 0.9396167072475018,
+      "weak_fraction": 0.2,
+      "sign_switches": 2
+    },
+    "e_yaw": {
+      "mean_abs": 1.5908288964958068,
+      "weak_fraction": 0.0,
+      "sign_switches": 4
+    }
+  },
+  {
+    "path": "mavsim_deepreach_controller/journal_results/scenarios_20261102/20261105_213554_symmetrised/raw_controller_log.csv",
+    "rows": 19,
+    "active_rows": 9,
+    "label": "value_branch_selector_repeat1_h1p0_margin0p20_DLWV5T",
+    "scenario": "d4.0_b+0_h+135",
+    "plant": "NOT recorded in the controller log; confirm which .mavsim config was loaded",
+    "model": "./model_ens_r1b_s0.npz,./model_ens_r1b_s1.npz,./model_ens_r1b_s2.npz,./model_ens_r1d_s0.npz,./model_ens_r1d_s1.npz,./model_ens_r1d_s2.npz",
+    "assistance_activated": {
+      "pursuit_guard_active": 0,
+      "pursuer_yaw_strength_active": 0,
+      "branch_selector_active": 3,
+      "danger_yaw_assist_active": 0
+    },
+    "assistance_status": "activated",
+    "initial_state": {
+      "X": 4.0,
+      "Y": 2.874098782781246e-30,
+      "psi_rel": 2.356194490192345,
+      "ue": -3.8190244618666876e-35,
+      "ve": -6.883294664488709e-31,
+      "up": 0.0,
+      "vp": 0.0,
+      "re": -1.9017152299872424e-30,
+      "rp": 0.0
+    },
+    "initial_value": 1.3858855073968346,
+    "min_sep": 0.7676725857997198,
+    "domain_exit_rows": 0,
+    "sim_time_s_median_dt": 1.5000000000000213,
+    "sim_time_s_max_dt": 1.699999999999994,
+    "wall_s_median_dt": 1.5054073655046523,
+    "wall_s_max_dt": 1.740614466019906,
+    "p_yaw": {
+      "mean_abs": 1.4087466572815963,
+      "weak_fraction": 0.1111111111111111,
+      "sign_switches": 2
+    },
+    "e_yaw": {
+      "mean_abs": 0.4670142776568606,
+      "weak_fraction": 0.3333333333333333,
+      "sign_switches": 3
+    }
+  },
+  {
+    "path": "mavsim_deepreach_controller/journal_results/scenarios_20261102/20261105_214145_symmetrised/raw_controller_log.csv",
+    "rows": 15,
+    "active_rows": 6,
+    "label": "dual_value_branch_selector_h1p0_margin0p20_ZW0CY7",
+    "scenario": "d4.0_b+0_h+135",
+    "plant": "NOT recorded in the controller log; confirm which .mavsim config was loaded",
+    "model": "./model_ens_r1b_s0.npz,./model_ens_r1b_s1.npz,./model_ens_r1b_s2.npz,./model_ens_r1d_s0.npz,./model_ens_r1d_s1.npz,./model_ens_r1d_s2.npz",
+    "assistance_activated": {
+      "pursuit_guard_active": 0,
+      "pursuer_yaw_strength_active": 0,
+      "branch_selector_active": 2,
+      "evader_branch_selector_active": 2,
+      "danger_yaw_assist_active": 0
+    },
+    "assistance_status": "activated",
+    "initial_state": {
+      "X": 4.0,
+      "Y": 2.12033453838663e-30,
+      "psi_rel": 2.356194490192345,
+      "ue": -3.4783264272246645e-35,
+      "ve": -6.421388913127551e-31,
+      "up": 0.0,
+      "vp": 0.0,
+      "re": -1.6847988473730645e-30,
+      "rp": 0.0
+    },
+    "initial_value": 1.3767600076757378,
+    "min_sep": 2.4009498755845966,
+    "domain_exit_rows": 0,
+    "sim_time_s_median_dt": 2.3999999999999915,
+    "sim_time_s_max_dt": 2.5000000000000338,
+    "wall_s_median_dt": 2.4695442429510877,
+    "wall_s_max_dt": 2.5154119840590283,
+    "p_yaw": {
+      "mean_abs": 1.1873971587273493,
+      "weak_fraction": 0.0,
+      "sign_switches": 3
+    },
+    "e_yaw": {
+      "mean_abs": 0.5612121458455424,
+      "weak_fraction": 0.16666666666666666,
+      "sign_switches": 2
+    }
+  },
+  {
+    "path": "mavsim_deepreach_controller/journal_results/scenarios_20261102/20261105_214535_symmetrised/raw_controller_log.csv",
+    "rows": 24,
+    "active_rows": 14,
+    "label": "batched_dual_value_branch_selector_h1p0_margin0p20_7EGFCA",
+    "scenario": "d4.0_b+0_h+135",
+    "plant": "NOT recorded in the controller log; confirm which .mavsim config was loaded",
+    "model": "./model_ens_r1b_s0.npz,./model_ens_r1b_s1.npz,./model_ens_r1b_s2.npz,./model_ens_r1d_s0.npz,./model_ens_r1d_s1.npz,./model_ens_r1d_s2.npz",
+    "assistance_activated": {
+      "pursuit_guard_active": 0,
+      "pursuer_yaw_strength_active": 0,
+      "branch_selector_active": 5,
+      "evader_branch_selector_active": 8,
+      "danger_yaw_assist_active": 0
+    },
+    "assistance_status": "activated",
+    "initial_state": {
+      "X": 4.0,
+      "Y": 2.6330287796273268e-30,
+      "psi_rel": 2.356194490192345,
+      "ue": -3.7257978136099626e-35,
+      "ve": -6.754544460097937e-31,
+      "up": 0.0,
+      "vp": 0.0,
+      "re": -1.8398164982509885e-30,
+      "rp": 0.0
+    },
+    "initial_value": 1.329850880454413,
+    "min_sep": 4.0,
+    "domain_exit_rows": 0,
+    "sim_time_s_median_dt": 1.0000000000000142,
+    "sim_time_s_max_dt": 1.40000000000002,
+    "wall_s_median_dt": 1.0537316399859264,
+    "wall_s_max_dt": 1.2789339490700513,
+    "p_yaw": {
+      "mean_abs": 1.4008504876426122,
+      "weak_fraction": 0.07142857142857142,
+      "sign_switches": 2
+    },
+    "e_yaw": {
+      "mean_abs": 1.3358397263773576,
+      "weak_fraction": 0.0,
+      "sign_switches": 2
+    }
+  },
+  {
+    "path": "mavsim_deepreach_controller/journal_results/scenarios_20261102/20261105_214714_symmetrised/raw_controller_log.csv",
+    "rows": 25,
+    "active_rows": 16,
+    "label": "batched_dual_value_branch_selector_repeat_QUHTLL",
+    "scenario": "d4.0_b+0_h+135",
+    "plant": "NOT recorded in the controller log; confirm which .mavsim config was loaded",
+    "model": "./model_ens_r1b_s0.npz,./model_ens_r1b_s1.npz,./model_ens_r1b_s2.npz,./model_ens_r1d_s0.npz,./model_ens_r1d_s1.npz,./model_ens_r1d_s2.npz",
+    "assistance_activated": {
+      "pursuit_guard_active": 0,
+      "pursuer_yaw_strength_active": 0,
+      "branch_selector_active": 4,
+      "evader_branch_selector_active": 1,
+      "danger_yaw_assist_active": 0
+    },
+    "assistance_status": "activated",
+    "initial_state": {
+      "X": 4.0,
+      "Y": 2.12033453838663e-30,
+      "psi_rel": 2.356194490192345,
+      "ue": -3.4783264272246645e-35,
+      "ve": -6.421388913127551e-31,
+      "up": 0.0,
+      "vp": 0.0,
+      "re": -1.6847988473730645e-30,
+      "rp": 0.0
+    },
+    "initial_value": 1.3236055950935586,
+    "min_sep": 0.7349083769418424,
+    "domain_exit_rows": 0,
+    "sim_time_s_median_dt": 0.9999999999999964,
+    "sim_time_s_max_dt": 1.1000000000000156,
+    "wall_s_median_dt": 0.9542656010016799,
+    "wall_s_max_dt": 1.101847204961814,
+    "p_yaw": {
+      "mean_abs": 1.0706607757757927,
+      "weak_fraction": 0.125,
+      "sign_switches": 4
+    },
+    "e_yaw": {
+      "mean_abs": 1.146836697953647,
+      "weak_fraction": 0.125,
+      "sign_switches": 5
+    }
+  },
+  {
+    "path": "mavsim_deepreach_controller/journal_results/scenarios_20261102/20261105_223522_symmetrised/raw_controller_log.csv",
+    "rows": 27,
+    "active_rows": 16,
+    "label": "minmax_hysteresis_dual_selector_UP78K9",
+    "scenario": "d4.0_b+0_h+135",
+    "plant": "NOT recorded in the controller log; confirm which .mavsim config was loaded",
+    "model": "./model_ens_r1b_s0.npz,./model_ens_r1b_s1.npz,./model_ens_r1b_s2.npz,./model_ens_r1d_s0.npz,./model_ens_r1d_s1.npz,./model_ens_r1d_s2.npz",
+    "assistance_activated": {
+      "pursuit_guard_active": 0,
+      "pursuer_yaw_strength_active": 0,
+      "branch_selector_active": 8,
+      "evader_branch_selector_active": 5,
+      "danger_yaw_assist_active": 0
+    },
+    "assistance_status": "activated",
+    "initial_state": {
+      "X": 4.0,
+      "Y": 2.5379220764580657e-30,
+      "psi_rel": 2.356194490192345,
+      "ue": -3.6852867514494955e-35,
+      "ve": -6.698716928415027e-31,
+      "up": 0.0,
+      "vp": 0.0,
+      "re": -1.8137264438220362e-30,
+      "rp": 0.0
+    },
+    "initial_value": 1.3462582904528189,
+    "min_sep": 1.3949407518684218,
+    "domain_exit_rows": 0,
+    "sim_time_s_median_dt": 0.9000000000000128,
+    "sim_time_s_max_dt": 1.1000000000000156,
+    "wall_s_median_dt": 0.9388709149789065,
+    "wall_s_max_dt": 1.1456496559549123,
+    "p_yaw": {
+      "mean_abs": 1.1654565544791464,
+      "weak_fraction": 0.125,
+      "sign_switches": 4
+    },
+    "e_yaw": {
+      "mean_abs": 0.968000911839548,
+      "weak_fraction": 0.125,
+      "sign_switches": 6
+    }
+  },
+  {
+    "path": "mavsim_deepreach_controller/journal_results/scenarios_20261102/20261105_223839_symmetrised/raw_controller_log.csv",
+    "rows": 24,
+    "active_rows": 15,
+    "label": "minmax_schmitt_entry0p20_release0p05_7Z7FBG",
+    "scenario": "d4.0_b+0_h+135",
+    "plant": "NOT recorded in the controller log; confirm which .mavsim config was loaded",
+    "model": "./model_ens_r1b_s0.npz,./model_ens_r1b_s1.npz,./model_ens_r1b_s2.npz,./model_ens_r1d_s0.npz,./model_ens_r1d_s1.npz,./model_ens_r1d_s2.npz",
+    "assistance_activated": {
+      "pursuit_guard_active": 0,
+      "pursuer_yaw_strength_active": 0,
+      "branch_selector_active": 6,
+      "evader_branch_selector_active": 5,
+      "danger_yaw_assist_active": 0
+    },
+    "assistance_status": "activated",
+    "initial_state": {
+      "X": 4.0,
+      "Y": 1.551237197892954e-30,
+      "psi_rel": 2.356194490192345,
+      "ue": -3.0940012720677325e-35,
+      "ve": -5.9516501465026025e-31,
+      "up": 0.0,
+      "vp": 0.0,
+      "re": -1.4625756780105781e-30,
+      "rp": 0.0
+    },
+    "initial_value": 1.3169471398126023,
+    "min_sep": 1.0712278747965505,
+    "domain_exit_rows": 0,
+    "sim_time_s_median_dt": 0.9999999999999964,
+    "sim_time_s_max_dt": 1.1999999999999957,
+    "wall_s_median_dt": 0.9878633345360868,
+    "wall_s_max_dt": 1.2319708419963717,
+    "p_yaw": {
+      "mean_abs": 0.83563717560194,
+      "weak_fraction": 0.13333333333333333,
+      "sign_switches": 5
+    },
+    "e_yaw": {
+      "mean_abs": 1.1244062535869979,
+      "weak_fraction": 0.0,
+      "sign_switches": 6
+    }
+  },
+  {
+    "path": "mavsim_deepreach_controller/journal_results/scenarios_20261102/20261105_224145_symmetrised/raw_controller_log.csv",
+    "rows": 24,
+    "active_rows": 15,
+    "label": "minmax_schmitt_fixed_different_condition_7M6G0V",
+    "scenario": "d4.0_b+0_h-145",
+    "plant": "NOT recorded in the controller log; confirm which .mavsim config was loaded",
+    "model": "./model_ens_r1b_s0.npz,./model_ens_r1b_s1.npz,./model_ens_r1b_s2.npz,./model_ens_r1d_s0.npz,./model_ens_r1d_s1.npz,./model_ens_r1d_s2.npz",
+    "assistance_activated": {
+      "pursuit_guard_active": 0,
+      "pursuer_yaw_strength_active": 0,
+      "branch_selector_active": 7,
+      "evader_branch_selector_active": 12,
+      "danger_yaw_assist_active": 0
+    },
+    "assistance_status": "activated",
+    "initial_state": {
+      "X": 4.0,
+      "Y": 2.8386513514380396e-29,
+      "psi_rel": -2.530727415391778,
+      "ue": -1.2430401961614891e-34,
+      "ve": -2.23706870846312e-30,
+      "up": 0.0,
+      "vp": 0.0,
+      "re": -6.809890666971495e-30,
+      "rp": 0.0
+    },
+    "initial_value": 0.9224396750122378,
+    "min_sep": 4.0,
+    "domain_exit_rows": 0,
+    "sim_time_s_median_dt": 1.0000000000000142,
+    "sim_time_s_max_dt": 1.200000000000017,
+    "wall_s_median_dt": 0.9689159605186433,
+    "wall_s_max_dt": 1.170298755983822,
+    "p_yaw": {
+      "mean_abs": 1.409562386937829,
+      "weak_fraction": 0.0,
+      "sign_switches": 2
+    },
+    "e_yaw": {
+      "mean_abs": 0.9033189859111755,
+      "weak_fraction": 0.06666666666666667,
+      "sign_switches": 2
+    }
+  },
+  {
+    "path": "mavsim_deepreach_controller/journal_results/scenarios_20261102/20261105_224305_symmetrised/raw_controller_log.csv",
+    "rows": 30,
+    "active_rows": 19,
+    "label": "minmax_schmitt_different_condition_X4Y1IW",
+    "scenario": "d4.0_b+0_h-145",
+    "plant": "NOT recorded in the controller log; confirm which .mavsim config was loaded",
+    "model": "./model_ens_r1b_s0.npz,./model_ens_r1b_s1.npz,./model_ens_r1b_s2.npz,./model_ens_r1d_s0.npz,./model_ens_r1d_s1.npz,./model_ens_r1d_s2.npz",
+    "assistance_activated": {
+      "pursuit_guard_active": 0,
+      "pursuer_yaw_strength_active": 0,
+      "branch_selector_active": 8,
+      "evader_branch_selector_active": 14,
+      "danger_yaw_assist_active": 0
+    },
+    "assistance_status": "activated",
+    "initial_state": {
+      "X": 4.0,
+      "Y": 2.2561641118431205e-30,
+      "psi_rel": -2.530727415391778,
+      "ue": -5.825879880328468e-35,
+      "ve": -1.362341372771289e-30,
+      "up": 0.0,
+      "vp": 0.0,
+      "re": -2.7901909597563635e-30,
+      "rp": 0.0
+    },
+    "initial_value": 0.9129943071644004,
+    "min_sep": 4.0,
+    "domain_exit_rows": 0,
+    "sim_time_s_median_dt": 0.7999999999999972,
+    "sim_time_s_max_dt": 1.099999999999996,
+    "wall_s_median_dt": 0.9680412969901226,
+    "wall_s_max_dt": 1.1758269800338894,
+    "p_yaw": {
+      "mean_abs": 1.4051968390293283,
+      "weak_fraction": 0.0,
+      "sign_switches": 2
+    },
+    "e_yaw": {
+      "mean_abs": 0.8868922148295371,
+      "weak_fraction": 0.0,
+      "sign_switches": 2
+    }
+  },
+  {
+    "path": "mavsim_deepreach_controller/journal_results/scenarios_20261102/20261105_224515_symmetrised/raw_controller_log.csv",
+    "rows": 26,
+    "active_rows": 15,
+    "label": "minmax_schmitt_negative145_repeat_DJEGDI",
+    "scenario": "d4.0_b+0_h-145",
+    "plant": "NOT recorded in the controller log; confirm which .mavsim config was loaded",
+    "model": "./model_ens_r1b_s0.npz,./model_ens_r1b_s1.npz,./model_ens_r1b_s2.npz,./model_ens_r1d_s0.npz,./model_ens_r1d_s1.npz,./model_ens_r1d_s2.npz",
+    "assistance_activated": {
+      "pursuit_guard_active": 0,
+      "pursuer_yaw_strength_active": 0,
+      "branch_selector_active": 9,
+      "evader_branch_selector_active": 5,
+      "danger_yaw_assist_active": 0
+    },
+    "assistance_status": "activated",
+    "initial_state": {
+      "X": 4.0,
+      "Y": 8.627544119594738e-30,
+      "psi_rel": -2.530727415391778,
+      "ue": -1.040348928816555e-34,
+      "ve": -1.8837115856539726e-30,
+      "up": 0.0,
+      "vp": 0.0,
+      "re": -5.1460826069728976e-30,
+      "rp": 0.0
+    },
+    "initial_value": 0.9517769327343026,
+    "min_sep": 0.2858709747473514,
+    "domain_exit_rows": 0,
+    "sim_time_s_median_dt": 0.9500000000000046,
+    "sim_time_s_max_dt": 1.0000000000000142,
+    "wall_s_median_dt": 0.9629256199696101,
+    "wall_s_max_dt": 1.0567013430409133,
+    "p_yaw": {
+      "mean_abs": 1.2724256200775215,
+      "weak_fraction": 0.0,
+      "sign_switches": 2
+    },
+    "e_yaw": {
+      "mean_abs": 1.1656970072843824,
+      "weak_fraction": 0.06666666666666667,
+      "sign_switches": 3
+    }
+  },
+  {
+    "path": "mavsim_deepreach_controller/journal_results/scenarios_20261102/20261105_225801_symmetrised/raw_controller_log.csv",
+    "rows": 27,
+    "active_rows": 15,
+    "label": "dual value selector + sign-preserving evader yaw hold 0.50 Nm",
+    "scenario": "d4.0_b+0_h-145",
+    "plant": "NOT recorded in the controller log; confirm which .mavsim config was loaded",
+    "model": "model_ens_r1b_s0.npz,model_ens_r1b_s1.npz,model_ens_r1b_s2.npz,model_ens_r1d_s0.npz,model_ens_r1d_s1.npz,model_ens_r1d_s2.npz",
+    "assistance_activated": {
+      "pursuit_guard_active": 0,
+      "pursuer_yaw_strength_active": 0,
+      "branch_selector_active": 8,
+      "evader_branch_selector_active": 6,
+      "evader_yaw_hold_active": 6,
+      "danger_yaw_assist_active": 0
+    },
+    "assistance_status": "activated",
+    "initial_state": {
+      "X": 4.0,
+      "Y": 5.264660567156171e-30,
+      "psi_rel": -2.530727415391778,
+      "ue": -8.779656626107622e-35,
+      "ve": -1.6747160954102427e-30,
+      "up": 0.0,
+      "vp": 0.0,
+      "re": -4.165325017324924e-30,
+      "rp": 0.0
+    },
+    "initial_value": 0.9517769327343035,
+    "min_sep": 0.40170441179876754,
+    "domain_exit_rows": 0,
+    "sim_time_s_median_dt": 0.9999999999999964,
+    "sim_time_s_max_dt": 1.2000000000000064,
+    "wall_s_median_dt": 1.0014841099618934,
+    "wall_s_max_dt": 1.1530221350258216,
+    "p_yaw": {
+      "mean_abs": 1.0394477102450705,
+      "weak_fraction": 0.06666666666666667,
+      "sign_switches": 2
+    },
+    "e_yaw": {
+      "mean_abs": 0.9606314014366819,
+      "weak_fraction": 0.13333333333333333,
+      "sign_switches": 3
+    }
+  },
+  {
+    "path": "mavsim_deepreach_controller/journal_results/scenarios_20261102/20261105_230103_symmetrised/raw_controller_log.csv",
+    "rows": 25,
+    "active_rows": 15,
+    "label": "head-on; dual value selector + sign-preserving evader yaw hold 0.50 Nm",
+    "scenario": "d4.0_b+0_h+180",
+    "plant": "NOT recorded in the controller log; confirm which .mavsim config was loaded",
+    "model": "model_ens_r1b_s0.npz,model_ens_r1b_s1.npz,model_ens_r1b_s2.npz,model_ens_r1d_s0.npz,model_ens_r1d_s1.npz,model_ens_r1d_s2.npz",
+    "assistance_activated": {
+      "pursuit_guard_active": 0,
+      "pursuer_yaw_strength_active": 0,
+      "branch_selector_active": 0,
+      "evader_branch_selector_active": 0,
+      "evader_yaw_hold_active": 0,
+      "danger_yaw_assist_active": 0
+    },
+    "assistance_status": "no_activation_logged_configuration_must_be_checked",
+    "initial_state": {
+      "X": 4.0,
+      "Y": 7.31288142038274e-30,
+      "psi_rel": 3.141592653589793,
+      "ue": -7.411451630786832e-35,
+      "ve": -1.3453543974954023e-30,
+      "up": 0.0,
+      "vp": 0.0,
+      "re": -3.653805856674344e-30,
+      "rp": 0.0
+    },
+    "initial_value": 0.48626102804102667,
+    "min_sep": 4.0,
+    "domain_exit_rows": 0,
+    "sim_time_s_median_dt": 0.9999999999999964,
+    "sim_time_s_max_dt": 1.0000000000000142,
+    "wall_s_median_dt": 0.9653553899261169,
+    "wall_s_max_dt": 1.0283820959739387,
+    "p_yaw": {
+      "mean_abs": 1.312812377791531e-15,
+      "weak_fraction": 1.0,
+      "sign_switches": 8
+    },
+    "e_yaw": {
+      "mean_abs": 5.1684811741127385e-14,
+      "weak_fraction": 1.0,
+      "sign_switches": 9
+    }
+  },
+  {
+    "path": "mavsim_deepreach_controller/journal_results/scenarios_20261102/20261105_230237_symmetrised/raw_controller_log.csv",
+    "rows": 25,
+    "active_rows": 15,
+    "label": "head-on; dual value selector + sign-preserving evader yaw hold 0.50 Nm",
+    "scenario": "d4.0_b+0_h+180",
+    "plant": "NOT recorded in the controller log; confirm which .mavsim config was loaded",
+    "model": "model_ens_r1b_s0.npz,model_ens_r1b_s1.npz,model_ens_r1b_s2.npz,model_ens_r1d_s0.npz,model_ens_r1d_s1.npz,model_ens_r1d_s2.npz",
+    "assistance_activated": {
+      "pursuit_guard_active": 0,
+      "pursuer_yaw_strength_active": 0,
+      "branch_selector_active": 7,
+      "evader_branch_selector_active": 9,
+      "evader_yaw_hold_active": 12,
+      "danger_yaw_assist_active": 0
+    },
+    "assistance_status": "activated",
+    "initial_state": {
+      "X": 4.0,
+      "Y": 6.385597275184112e-30,
+      "psi_rel": 3.141592653589793,
+      "ue": -7.10421875552817e-35,
+      "ve": -1.3036966521407245e-30,
+      "up": 0.0,
+      "vp": 0.0,
+      "re": -3.4599333587842326e-30,
+      "rp": 0.0
+    },
+    "initial_value": 0.48021451694007755,
+    "min_sep": 0.17537703491059184,
+    "domain_exit_rows": 0,
+    "sim_time_s_median_dt": 0.9999999999999964,
+    "sim_time_s_max_dt": 1.200000000000017,
+    "wall_s_median_dt": 0.979897596524097,
+    "wall_s_max_dt": 1.1419779419666156,
+    "p_yaw": {
+      "mean_abs": 0.4686473041835601,
+      "weak_fraction": 0.5333333333333333,
+      "sign_switches": 5
+    },
+    "e_yaw": {
+      "mean_abs": 0.15380633830175555,
+      "weak_fraction": 0.7333333333333333,
+      "sign_switches": 4
+    }
+  },
+  {
+    "path": "mavsim_deepreach_controller/journal_results/step34_repeatability_20261102/C90_20261102_153809/raw_controller_log.csv",
+    "rows": 104,
+    "active_rows": 24,
+    "label": null,
+    "scenario": null,
+    "plant": null,
+    "model": null,
+    "assistance_activated": {
+      "pursuit_guard_active": 0
+    },
+    "assistance_status": "no_activation_logged_configuration_must_be_checked",
+    "initial_state": {
+      "X": 4.0,
+      "Y": 0.0,
+      "psi_rel": 1.5707963267948966,
+      "ue": 0.0,
+      "ve": 0.0,
+      "up": 0.0,
+      "vp": 0.0,
+      "re": 0.0,
+      "rp": 0.0
+    },
+    "initial_value": 2.830729851944432,
+    "min_sep": 2.890332139461806,
+    "domain_exit_rows": 0,
+    "sim_time_s_median_dt": 0.3999999999999986,
+    "sim_time_s_max_dt": 0.6000000000000085,
+    "p_yaw": {
+      "mean_abs": 0.33338314773960703,
+      "weak_fraction": 0.25,
+      "sign_switches": 2
+    }
+  },
+  {
+    "path": "mavsim_deepreach_controller/journal_results/step34_repeatability_20261102/C90_D3_r1_8BCK8O_20261102/raw_controller_log.csv",
+    "rows": 74,
+    "active_rows": 23,
+    "label": null,
+    "scenario": null,
+    "plant": null,
+    "model": null,
+    "assistance_activated": {
+      "pursuit_guard_active": 0
+    },
+    "assistance_status": "no_activation_logged_configuration_must_be_checked",
+    "initial_state": {
+      "X": 3.0,
+      "Y": 0.0,
+      "psi_rel": 1.5707963267948966,
+      "ue": 0.0,
+      "ve": 0.0,
+      "up": 0.0,
+      "vp": 0.0,
+      "re": 0.0,
+      "rp": 0.0
+    },
+    "initial_value": 1.8147730148211283,
+    "min_sep": 1.9901091024544695,
+    "domain_exit_rows": 0,
+    "sim_time_s_median_dt": 0.3999999999999986,
+    "sim_time_s_max_dt": 0.5999999999999979,
+    "p_yaw": {
+      "mean_abs": 0.4255296352238901,
+      "weak_fraction": 0.21739130434782608,
+      "sign_switches": 2
+    }
+  },
+  {
+    "path": "mavsim_deepreach_controller/journal_results/step34_repeatability_20261102/C90_r1_TW1VEI_20261102/raw_controller_log.csv",
+    "rows": 104,
+    "active_rows": 24,
+    "label": null,
+    "scenario": null,
+    "plant": null,
+    "model": null,
+    "assistance_activated": {
+      "pursuit_guard_active": 0
+    },
+    "assistance_status": "no_activation_logged_configuration_must_be_checked",
+    "initial_state": {
+      "X": 4.0,
+      "Y": 0.0,
+      "psi_rel": 1.5707963267948966,
+      "ue": 0.0,
+      "ve": 0.0,
+      "up": 0.0,
+      "vp": 0.0,
+      "re": 0.0,
+      "rp": 0.0
+    },
+    "initial_value": 2.830729851944432,
+    "min_sep": 2.890332139461806,
+    "domain_exit_rows": 0,
+    "sim_time_s_median_dt": 0.3999999999999986,
+    "sim_time_s_max_dt": 0.6000000000000085,
+    "p_yaw": {
+      "mean_abs": 0.33338314773960703,
+      "weak_fraction": 0.25,
+      "sign_switches": 2
+    }
+  },
+  {
+    "path": "mavsim_deepreach_controller/journal_results/symmetry_comparison_20261102/C135P_deployment_DMABS4_20261102_212729/symmetrised/raw_controller_log.csv",
+    "rows": 218,
+    "active_rows": 20,
+    "label": null,
+    "scenario": null,
+    "plant": "not recorded in the controller log; session's own sookshma_multi lineage, presumably asymmetric deployment (parity live + Coriolis). Unverified.",
+    "model": "model_retrain_seed1.npz",
+    "assistance_activated": {
+      "pursuit_guard_active": 0
+    },
+    "assistance_status": "no_activation_logged_configuration_must_be_checked",
+    "initial_state": {
+      "X": 4.0,
+      "Y": 1.5934446254881238e-30,
+      "psi_rel": 2.356194490192345,
+      "ue": -3.1277649547363986e-35,
+      "ve": -5.990676252996026e-31,
+      "up": 0.0,
+      "vp": 0.0,
+      "re": -1.4811445983399023e-30,
+      "rp": 0.0
+    },
+    "initial_value": 2.957043138789607,
+    "min_sep": 1.8378666705890556,
+    "domain_exit_rows": 0,
+    "sim_time_s_median_dt": 0.4999999999999982,
+    "sim_time_s_max_dt": 0.5999999999999979,
+    "p_yaw": {
+      "mean_abs": 0.43361646672398546,
+      "weak_fraction": 0.15,
+      "sign_switches": 5
+    }
+  },
+  {
+    "path": "mavsim_deepreach_controller/journal_results/symmetry_comparison_20261102/C45P_deployment_L4BDA3_20261102_212435/plain/raw_controller_log.csv",
+    "rows": 118,
+    "active_rows": 17,
+    "label": null,
+    "scenario": null,
+    "plant": "NOT RECORDED IN THE CONTROLLER LOG. The loaded config was not one of mavsim_configs/ (none uses a 45 deg heading), so it is the session's own sookshma_multi lineage: presumably Y_u_av=5.81447, N_u_ar=-0.209728 live with coriolis_flag=true, i.e. the asymmetric deployment plant. Unverified.",
+    "model": "model_retrain_seed1.npz",
+    "assistance_activated": {
+      "pursuit_guard_active": 0
+    },
+    "assistance_status": "no_activation_logged_configuration_must_be_checked",
+    "initial_state": {
+      "X": 4.0,
+      "Y": 2.6332687972314296e-30,
+      "psi_rel": 0.7853981633974483,
+      "ue": 3.7257978136099626e-35,
+      "ve": 6.754544460097937e-31,
+      "up": 0.0,
+      "vp": 0.0,
+      "re": 1.8398164982509885e-30,
+      "rp": 0.0
+    },
+    "initial_value": 2.9444454353106337,
+    "min_sep": 3.740161339866367,
+    "domain_exit_rows": 0,
+    "sim_time_s_median_dt": 0.5999999999999979,
+    "sim_time_s_max_dt": 0.7000000000000082,
+    "p_yaw": {
+      "mean_abs": 0.9805864578335821,
+      "weak_fraction": 0.17647058823529413,
+      "sign_switches": 4
+    }
+  }
+]

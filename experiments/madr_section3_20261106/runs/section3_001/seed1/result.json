@@ -1,0 +1,43 @@
+{
+  "seed": 1,
+  "accepted_horizons": [
+    0.2,
+    0.4,
+    0.5
+  ],
+  "records": [
+    {
+      "horizon": 0.2,
+      "update": 2000,
+      "passed": true,
+      "failures": {
+        "0.2": []
+      },
+      "checkpoint": "stage0_step2000.pt"
+    },
+    {
+      "horizon": 0.4,
+      "update": 2000,
+      "passed": true,
+      "failures": {
+        "0.2": [],
+        "0.4": []
+      },
+      "checkpoint": "stage1_step2000.pt"
+    },
+    {
+      "horizon": 0.5,
+      "update": 2000,
+      "passed": true,
+      "failures": {
+        "0.2": [],
+        "0.4": [],
+        "0.5": []
+      },
+      "checkpoint": "stage2_step2000.pt"
+    }
+  ],
+  "status": "screening_pass",
+  "elapsed": 601.6389525409322,
+  "non_deployment": true
+}

@@ -1,0 +1,1686 @@
+{
+  "checkpoint": "/mnt/newvolume/HJB-PINN1/experiments/madr_lookahead_comparison_20261106/runs/madr_full_002/madr_full_seed1/stage4_step8000.pt",
+  "sha256": "b202a6212dbe79de98d51f9ba2e73f888abd0268c721b0795ec34dcb63b69410",
+  "dt": 0.05,
+  "duration": 15,
+  "query_horizon": 1.3,
+  "rows": [
+    {
+      "heading": 178,
+      "duration": 0,
+      "a": [
+        0,
+        0
+      ],
+      "label": "neural_self_play",
+      "minimum_distance": 0.573315609312735,
+      "domain_valid": true,
+      "capture_s": 3.9000000000000004,
+      "first_domain_exit_s": null
+    },
+    {
+      "heading": 178,
+      "duration": 1.0,
+      "a": [
+        1.0,
+        0.0
+      ],
+      "label": "ellipse_0_prefix_1.0",
+      "minimum_distance": 0.09003876470884897,
+      "domain_valid": false,
+      "capture_s": 2.6,
+      "first_domain_exit_s": 11.850000000000001
+    },
+    {
+      "heading": 178,
+      "duration": 1.0,
+      "a": [
+        0.8660254037844387,
+        0.49999999999999994
+      ],
+      "label": "ellipse_1_prefix_1.0",
+      "minimum_distance": 0.5952547141870312,
+      "domain_valid": false,
+      "capture_s": 2.8000000000000003,
+      "first_domain_exit_s": 14.0
+    },
+    {
+      "heading": 178,
+      "duration": 1.0,
+      "a": [
+        0.5000000000000001,
+        0.8660254037844386
+      ],
+      "label": "ellipse_2_prefix_1.0",
+      "minimum_distance": 1.0100410550741226,
+      "domain_valid": true,
+      "capture_s": null,
+      "first_domain_exit_s": null
+    },
+    {
+      "heading": 178,
+      "duration": 1.0,
+      "a": [
+        6.123233995736766e-17,
+        1.0
+      ],
+      "label": "ellipse_3_prefix_1.0",
+      "minimum_distance": 1.2683106541635478,
+      "domain_valid": true,
+      "capture_s": null,
+      "first_domain_exit_s": null
+    },
+    {
+      "heading": 178,
+      "duration": 1.0,
+      "a": [
+        -0.4999999999999998,
+        0.8660254037844387
+      ],
+      "label": "ellipse_4_prefix_1.0",
+      "minimum_distance": 1.5795415261644805,
+      "domain_valid": true,
+      "capture_s": null,
+      "first_domain_exit_s": null
+    },
+    {
+      "heading": 178,
+      "duration": 1.0,
+      "a": [
+        -0.8660254037844387,
+        0.49999999999999994
+      ],
+      "label": "ellipse_5_prefix_1.0",
+      "minimum_distance": 1.3632243114805884,
+      "domain_valid": true,
+      "capture_s": null,
+      "first_domain_exit_s": null
+    },
+    {
+      "heading": 178,
+      "duration": 1.0,
+      "a": [
+        -1.0,
+        1.2246467991473532e-16
+      ],
+      "label": "ellipse_6_prefix_1.0",
+      "minimum_distance": 0.05529623065003808,
+      "domain_valid": true,
+      "capture_s": 3.8000000000000003,
+      "first_domain_exit_s": null
+    },
+    {
+      "heading": 178,
+      "duration": 1.0,
+      "a": [
+        -0.8660254037844388,
+        -0.4999999999999997
+      ],
+      "label": "ellipse_7_prefix_1.0",
+      "minimum_distance": 1.470948187250899,
+      "domain_valid": true,
+      "capture_s": null,
+      "first_domain_exit_s": null
+    },
+    {
+      "heading": 178,
+      "duration": 1.0,
+      "a": [
+        -0.5000000000000004,
+        -0.8660254037844384
+      ],
+      "label": "ellipse_8_prefix_1.0",
+      "minimum_distance": 1.686420501659907,
+      "domain_valid": true,
+      "capture_s": null,
+      "first_domain_exit_s": null
+    },
+    {
+      "heading": 178,
+      "duration": 1.0,
+      "a": [
+        -1.8369701987210297e-16,
+        -1.0
+      ],
+      "label": "ellipse_9_prefix_1.0",
+      "minimum_distance": 1.3934981458735194,
+      "domain_valid": true,
+      "capture_s": null,
+      "first_domain_exit_s": null
+    },
+    {
+      "heading": 178,
+      "duration": 1.0,
+      "a": [
+        0.5000000000000001,
+        -0.8660254037844386
+      ],
+      "label": "ellipse_10_prefix_1.0",
+      "minimum_distance": 1.1191184369070408,
+      "domain_valid": true,
+      "capture_s": null,
+      "first_domain_exit_s": null
+    },
+    {
+      "heading": 178,
+      "duration": 1.0,
+      "a": [
+        0.8660254037844384,
+        -0.5000000000000004
+      ],
+      "label": "ellipse_11_prefix_1.0",
+      "minimum_distance": 0.8252309799394338,
+      "domain_valid": true,
+      "capture_s": 3.1500000000000004,
+      "first_domain_exit_s": null
+    },
+    {
+      "heading": 178,
+      "duration": 1.0,
+      "a": [
+        -0.5,
+        0
+      ],
+      "label": "matched_surge_prefix_1.0",
+      "minimum_distance": 0.11025861536724546,
+      "domain_valid": true,
+      "capture_s": 3.45,
+      "first_domain_exit_s": null
+    },
+    {
+      "heading": 178,
+      "duration": 1.0,
+      "a": [
+        0,
+        0
+      ],
+      "label": "center_prefix_1.0",
+      "minimum_distance": 0.22098313452412133,
+      "domain_valid": true,
+      "capture_s": 3.1,
+      "first_domain_exit_s": null
+    },
+    {
+      "heading": 178,
+      "duration": 3.0,
+      "a": [
+        1.0,
+        0.0
+      ],
+      "label": "ellipse_0_prefix_3.0",
+      "minimum_distance": 0.0302432142059903,
+      "domain_valid": false,
+      "capture_s": 2.6,
+      "first_domain_exit_s": 12.0
+    },
+    {
+      "heading": 178,
+      "duration": 3.0,
+      "a": [
+        0.8660254037844387,
+        0.49999999999999994
+      ],
+      "label": "ellipse_1_prefix_3.0",
+      "minimum_distance": 0.3565043117889116,
+      "domain_valid": false,
+      "capture_s": 2.7,
+      "first_domain_exit_s": 13.75
+    },
+    {
+      "heading": 178,
+      "duration": 3.0,
+      "a": [
+        0.5000000000000001,
+        0.8660254037844386
+      ],
+      "label": "ellipse_2_prefix_3.0",
+      "minimum_distance": 0.9322568486343834,
+      "domain_valid": true,
+      "capture_s": 3.35,
+      "first_domain_exit_s": null
+    },
+    {
+      "heading": 178,
+      "duration": 3.0,
+      "a": [
+        6.123233995736766e-17,
+        1.0
+      ],
+      "label": "ellipse_3_prefix_3.0",
+      "minimum_distance": 1.156230285344903,
+      "domain_valid": true,
+      "capture_s": null,
+      "first_domain_exit_s": null
+    },
+    {
+      "heading": 178,
+      "duration": 3.0,
+      "a": [
+        -0.4999999999999998,
+        0.8660254037844387
+      ],
+      "label": "ellipse_4_prefix_3.0",
+      "minimum_distance": 1.6041407288211493,
+      "domain_valid": true,
+      "capture_s": null,
+      "first_domain_exit_s": null
+    },
+    {
+      "heading": 178,
+      "duration": 3.0,
+      "a": [
+        -0.8660254037844387,
+        0.49999999999999994
+      ],
+      "label": "ellipse_5_prefix_3.0",
+      "minimum_distance": 0.996339556250541,
+      "domain_valid": true,
+      "capture_s": 5.9,
+      "first_domain_exit_s": null
+    },
+    {
+      "heading": 178,
+      "duration": 3.0,
+      "a": [
+        -1.0,
+        1.2246467991473532e-16
+      ],
+      "label": "ellipse_6_prefix_3.0",
+      "minimum_distance": 0.04511587108728066,
+      "domain_valid": false,
+      "capture_s": 3.8000000000000003,
+      "first_domain_exit_s": 13.600000000000001
+    },
+    {
+      "heading": 178,
+      "duration": 3.0,
+      "a": [
+        -0.8660254037844388,
+        -0.4999999999999997
+      ],
+      "label": "ellipse_7_prefix_3.0",
+      "minimum_distance": 1.077014116136728,
+      "domain_valid": true,
+      "capture_s": null,
+      "first_domain_exit_s": null
+    },
+    {
+      "heading": 178,
+      "duration": 3.0,
+      "a": [
+        -0.5000000000000004,
+        -0.8660254037844384
+      ],
+      "label": "ellipse_8_prefix_3.0",
+      "minimum_distance": 1.718285859195197,
+      "domain_valid": true,
+      "capture_s": null,
+      "first_domain_exit_s": null
+    },
+    {
+      "heading": 178,
+      "duration": 3.0,
+      "a": [
+        -1.8369701987210297e-16,
+        -1.0
+      ],
+      "label": "ellipse_9_prefix_3.0",
+      "minimum_distance": 1.264858507536156,
+      "domain_valid": true,
+      "capture_s": null,
+      "first_domain_exit_s": null
+    },
+    {
+      "heading": 178,
+      "duration": 3.0,
+      "a": [
+        0.5000000000000001,
+        -0.8660254037844386
+      ],
+      "label": "ellipse_10_prefix_3.0",
+      "minimum_distance": 1.035682993138255,
+      "domain_valid": true,
+      "capture_s": null,
+      "first_domain_exit_s": null
+    },
+    {
+      "heading": 178,
+      "duration": 3.0,
+      "a": [
+        0.8660254037844384,
+        -0.5000000000000004
+      ],
+      "label": "ellipse_11_prefix_3.0",
+      "minimum_distance": 0.5062314646515084,
+      "domain_valid": false,
+      "capture_s": 2.75,
+      "first_domain_exit_s": 13.850000000000001
+    },
+    {
+      "heading": 178,
+      "duration": 3.0,
+      "a": [
+        -0.5,
+        0
+      ],
+      "label": "matched_surge_prefix_3.0",
+      "minimum_distance": 0.03614390586082783,
+      "domain_valid": false,
+      "capture_s": 3.1500000000000004,
+      "first_domain_exit_s": 12.4
+    },
+    {
+      "heading": 178,
+      "duration": 3.0,
+      "a": [
+        0,
+        0
+      ],
+      "label": "center_prefix_3.0",
+      "minimum_distance": 0.034099834027136566,
+      "domain_valid": false,
+      "capture_s": 2.9000000000000004,
+      "first_domain_exit_s": 12.3
+    },
+    {
+      "heading": 178,
+      "duration": 6.0,
+      "a": [
+        1.0,
+        0.0
+      ],
+      "label": "ellipse_0_prefix_6.0",
+      "minimum_distance": 0.03309710072012628,
+      "domain_valid": false,
+      "capture_s": 2.6,
+      "first_domain_exit_s": 11.55
+    },
+    {
+      "heading": 178,
+      "duration": 6.0,
+      "a": [
+        0.8660254037844387,
+        0.49999999999999994
+      ],
+      "label": "ellipse_1_prefix_6.0",
+      "minimum_distance": 0.36168333027032484,
+      "domain_valid": false,
+      "capture_s": 2.7,
+      "first_domain_exit_s": 13.5
+    },
+    {
+      "heading": 178,
+      "duration": 6.0,
+      "a": [
+        0.5000000000000001,
+        0.8660254037844386
+      ],
+      "label": "ellipse_2_prefix_6.0",
+      "minimum_distance": 0.9405581210978687,
+      "domain_valid": false,
+      "capture_s": 3.35,
+      "first_domain_exit_s": 14.950000000000001
+    },
+    {
+      "heading": 178,
+      "duration": 6.0,
+      "a": [
+        6.123233995736766e-17,
+        1.0
+      ],
+      "label": "ellipse_3_prefix_6.0",
+      "minimum_distance": 1.1222040244672524,
+      "domain_valid": true,
+      "capture_s": null,
+      "first_domain_exit_s": null
+    },
+    {
+      "heading": 178,
+      "duration": 6.0,
+      "a": [
+        -0.4999999999999998,
+        0.8660254037844387
+      ],
+      "label": "ellipse_4_prefix_6.0",
+      "minimum_distance": 1.166185246398011,
+      "domain_valid": true,
+      "capture_s": null,
+      "first_domain_exit_s": null
+    },
+    {
+      "heading": 178,
+      "duration": 6.0,
+      "a": [
+        -0.8660254037844387,
+        0.49999999999999994
+      ],
+      "label": "ellipse_5_prefix_6.0",
+      "minimum_distance": 0.10035525610390361,
+      "domain_valid": true,
+      "capture_s": 4.4,
+      "first_domain_exit_s": null
+    },
+    {
+      "heading": 178,
+      "duration": 6.0,
+      "a": [
+        -1.0,
+        1.2246467991473532e-16
+      ],
+      "label": "ellipse_6_prefix_6.0",
+      "minimum_distance": 0.01239409416046311,
+      "domain_valid": false,
+      "capture_s": 3.8000000000000003,
+      "first_domain_exit_s": 14.3
+    },
+    {
+      "heading": 178,
+      "duration": 6.0,
+      "a": [
+        -0.8660254037844388,
+        -0.4999999999999997
+      ],
+      "label": "ellipse_7_prefix_6.0",
+      "minimum_distance": 0.0782147670200184,
+      "domain_valid": true,
+      "capture_s": 4.4,
+      "first_domain_exit_s": null
+    },
+    {
+      "heading": 178,
+      "duration": 6.0,
+      "a": [
+        -0.5000000000000004,
+        -0.8660254037844384
+      ],
+      "label": "ellipse_8_prefix_6.0",
+      "minimum_distance": 1.270088503554589,
+      "domain_valid": true,
+      "capture_s": null,
+      "first_domain_exit_s": null
+    },
+    {
+      "heading": 178,
+      "duration": 6.0,
+      "a": [
+        -1.8369701987210297e-16,
+        -1.0
+      ],
+      "label": "ellipse_9_prefix_6.0",
+      "minimum_distance": 1.225189569561343,
+      "domain_valid": true,
+      "capture_s": null,
+      "first_domain_exit_s": null
+    },
+    {
+      "heading": 178,
+      "duration": 6.0,
+      "a": [
+        0.5000000000000001,
+        -0.8660254037844386
+      ],
+      "label": "ellipse_10_prefix_6.0",
+      "minimum_distance": 1.0438265591690055,
+      "domain_valid": true,
+      "capture_s": null,
+      "first_domain_exit_s": null
+    },
+    {
+      "heading": 178,
+      "duration": 6.0,
+      "a": [
+        0.8660254037844384,
+        -0.5000000000000004
+      ],
+      "label": "ellipse_11_prefix_6.0",
+      "minimum_distance": 0.5136900327710298,
+      "domain_valid": false,
+      "capture_s": 2.75,
+      "first_domain_exit_s": 13.65
+    },
+    {
+      "heading": 178,
+      "duration": 6.0,
+      "a": [
+        -0.5,
+        0
+      ],
+      "label": "matched_surge_prefix_6.0",
+      "minimum_distance": 0.026128683265792207,
+      "domain_valid": false,
+      "capture_s": 3.2,
+      "first_domain_exit_s": 12.9
+    },
+    {
+      "heading": 178,
+      "duration": 6.0,
+      "a": [
+        0,
+        0
+      ],
+      "label": "center_prefix_6.0",
+      "minimum_distance": 0.021405902658454323,
+      "domain_valid": false,
+      "capture_s": 2.9000000000000004,
+      "first_domain_exit_s": 12.3
+    },
+    {
+      "heading": 180,
+      "duration": 0,
+      "a": [
+        0,
+        0
+      ],
+      "label": "neural_self_play",
+      "minimum_distance": 0.029006115644054087,
+      "domain_valid": false,
+      "capture_s": 3.8000000000000003,
+      "first_domain_exit_s": 13.200000000000001
+    },
+    {
+      "heading": 180,
+      "duration": 1.0,
+      "a": [
+        1.0,
+        0.0
+      ],
+      "label": "ellipse_0_prefix_1.0",
+      "minimum_distance": 0.005077156613551237,
+      "domain_valid": false,
+      "capture_s": 2.6,
+      "first_domain_exit_s": 11.850000000000001
+    },
+    {
+      "heading": 180,
+      "duration": 1.0,
+      "a": [
+        0.8660254037844387,
+        0.49999999999999994
+      ],
+      "label": "ellipse_1_prefix_1.0",
+      "minimum_distance": 0.7343618443582438,
+      "domain_valid": false,
+      "capture_s": 3.0,
+      "first_domain_exit_s": 14.9
+    },
+    {
+      "heading": 180,
+      "duration": 1.0,
+      "a": [
+        0.5000000000000001,
+        0.8660254037844386
+      ],
+      "label": "ellipse_2_prefix_1.0",
+      "minimum_distance": 1.064464092106619,
+      "domain_valid": true,
+      "capture_s": null,
+      "first_domain_exit_s": null
+    },
+    {
+      "heading": 180,
+      "duration": 1.0,
+      "a": [
+        6.123233995736766e-17,
+        1.0
+      ],
+      "label": "ellipse_3_prefix_1.0",
+      "minimum_distance": 1.330236682967749,
+      "domain_valid": true,
+      "capture_s": null,
+      "first_domain_exit_s": null
+    },
+    {
+      "heading": 180,
+      "duration": 1.0,
+      "a": [
+        -0.4999999999999998,
+        0.8660254037844387
+      ],
+      "label": "ellipse_4_prefix_1.0",
+      "minimum_distance": 1.6329071796827066,
+      "domain_valid": true,
+      "capture_s": null,
+      "first_domain_exit_s": null
+    },
+    {
+      "heading": 180,
+      "duration": 1.0,
+      "a": [
+        -0.8660254037844387,
+        0.49999999999999994
+      ],
+      "label": "ellipse_5_prefix_1.0",
+      "minimum_distance": 1.4172191427075518,
+      "domain_valid": true,
+      "capture_s": null,
+      "first_domain_exit_s": null
+    },
+    {
+      "heading": 180,
+      "duration": 1.0,
+      "a": [
+        -1.0,
+        1.2246467991473532e-16
+      ],
+      "label": "ellipse_6_prefix_1.0",
+      "minimum_distance": 0.029004045345621066,
+      "domain_valid": false,
+      "capture_s": 3.8000000000000003,
+      "first_domain_exit_s": 13.200000000000001
+    },
+    {
+      "heading": 180,
+      "duration": 1.0,
+      "a": [
+        -0.8660254037844388,
+        -0.4999999999999997
+      ],
+      "label": "ellipse_7_prefix_1.0",
+      "minimum_distance": 1.4172191427075524,
+      "domain_valid": true,
+      "capture_s": null,
+      "first_domain_exit_s": null
+    },
+    {
+      "heading": 180,
+      "duration": 1.0,
+      "a": [
+        -0.5000000000000004,
+        -0.8660254037844384
+      ],
+      "label": "ellipse_8_prefix_1.0",
+      "minimum_distance": 1.6329071796827082,
+      "domain_valid": true,
+      "capture_s": null,
+      "first_domain_exit_s": null
+    },
+    {
+      "heading": 180,
+      "duration": 1.0,
+      "a": [
+        -1.8369701987210297e-16,
+        -1.0
+      ],
+      "label": "ellipse_9_prefix_1.0",
+      "minimum_distance": 1.3302366829677486,
+      "domain_valid": true,
+      "capture_s": null,
+      "first_domain_exit_s": null
+    },
+    {
+      "heading": 180,
+      "duration": 1.0,
+      "a": [
+        0.5000000000000001,
+        -0.8660254037844386
+      ],
+      "label": "ellipse_10_prefix_1.0",
+      "minimum_distance": 1.0644640921066189,
+      "domain_valid": true,
+      "capture_s": null,
+      "first_domain_exit_s": null
+    },
+    {
+      "heading": 180,
+      "duration": 1.0,
+      "a": [
+        0.8660254037844384,
+        -0.5000000000000004
+      ],
+      "label": "ellipse_11_prefix_1.0",
+      "minimum_distance": 0.7343618443582465,
+      "domain_valid": false,
+      "capture_s": 3.0,
+      "first_domain_exit_s": 14.9
+    },
+    {
+      "heading": 180,
+      "duration": 1.0,
+      "a": [
+        -0.5,
+        0
+      ],
+      "label": "matched_surge_prefix_1.0",
+      "minimum_distance": 0.009487265518785315,
+      "domain_valid": false,
+      "capture_s": 3.5,
+      "first_domain_exit_s": 12.850000000000001
+    },
+    {
+      "heading": 180,
+      "duration": 1.0,
+      "a": [
+        0,
+        0
+      ],
+      "label": "center_prefix_1.0",
+      "minimum_distance": 0.038622042539527834,
+      "domain_valid": false,
+      "capture_s": 3.1500000000000004,
+      "first_domain_exit_s": 12.4
+    },
+    {
+      "heading": 180,
+      "duration": 3.0,
+      "a": [
+        1.0,
+        0.0
+      ],
+      "label": "ellipse_0_prefix_3.0",
+      "minimum_distance": 0.005689959593699445,
+      "domain_valid": false,
+      "capture_s": 2.6,
+      "first_domain_exit_s": 11.850000000000001
+    },
+    {
+      "heading": 180,
+      "duration": 3.0,
+      "a": [
+        0.8660254037844387,
+        0.49999999999999994
+      ],
+      "label": "ellipse_1_prefix_3.0",
+      "minimum_distance": 0.4315368931419026,
+      "domain_valid": false,
+      "capture_s": 2.7,
+      "first_domain_exit_s": 13.8
+    },
+    {
+      "heading": 180,
+      "duration": 3.0,
+      "a": [
+        0.5000000000000001,
+        0.8660254037844386
+      ],
+      "label": "ellipse_2_prefix_3.0",
+      "minimum_distance": 0.9859487213089867,
+      "domain_valid": true,
+      "capture_s": 3.6,
+      "first_domain_exit_s": null
+    },
+    {
+      "heading": 180,
+      "duration": 3.0,
+      "a": [
+        6.123233995736766e-17,
+        1.0
+      ],
+      "label": "ellipse_3_prefix_3.0",
+      "minimum_distance": 1.2082247178934897,
+      "domain_valid": true,
+      "capture_s": null,
+      "first_domain_exit_s": null
+    },
+    {
+      "heading": 180,
+      "duration": 3.0,
+      "a": [
+        -0.4999999999999998,
+        0.8660254037844387
+      ],
+      "label": "ellipse_4_prefix_3.0",
+      "minimum_distance": 1.6612230538654904,
+      "domain_valid": true,
+      "capture_s": null,
+      "first_domain_exit_s": null
+    },
+    {
+      "heading": 180,
+      "duration": 3.0,
+      "a": [
+        -0.8660254037844387,
+        0.49999999999999994
+      ],
+      "label": "ellipse_5_prefix_3.0",
+      "minimum_distance": 1.0362896585091486,
+      "domain_valid": true,
+      "capture_s": null,
+      "first_domain_exit_s": null
+    },
+    {
+      "heading": 180,
+      "duration": 3.0,
+      "a": [
+        -1.0,
+        1.2246467991473532e-16
+      ],
+      "label": "ellipse_6_prefix_3.0",
+      "minimum_distance": 0.02899881605142618,
+      "domain_valid": false,
+      "capture_s": 3.8000000000000003,
+      "first_domain_exit_s": 13.200000000000001
+    },
+    {
+      "heading": 180,
+      "duration": 3.0,
+      "a": [
+        -0.8660254037844388,
+        -0.4999999999999997
+      ],
+      "label": "ellipse_7_prefix_3.0",
+      "minimum_distance": 1.0362896585091481,
+      "domain_valid": true,
+      "capture_s": null,
+      "first_domain_exit_s": null
+    },
+    {
+      "heading": 180,
+      "duration": 3.0,
+      "a": [
+        -0.5000000000000004,
+        -0.8660254037844384
+      ],
+      "label": "ellipse_8_prefix_3.0",
+      "minimum_distance": 1.661223053865493,
+      "domain_valid": true,
+      "capture_s": null,
+      "first_domain_exit_s": null
+    },
+    {
+      "heading": 180,
+      "duration": 3.0,
+      "a": [
+        -1.8369701987210297e-16,
+        -1.0
+      ],
+      "label": "ellipse_9_prefix_3.0",
+      "minimum_distance": 1.2082247178934897,
+      "domain_valid": true,
+      "capture_s": null,
+      "first_domain_exit_s": null
+    },
+    {
+      "heading": 180,
+      "duration": 3.0,
+      "a": [
+        0.5000000000000001,
+        -0.8660254037844386
+      ],
+      "label": "ellipse_10_prefix_3.0",
+      "minimum_distance": 0.9859487213089877,
+      "domain_valid": true,
+      "capture_s": 3.6,
+      "first_domain_exit_s": null
+    },
+    {
+      "heading": 180,
+      "duration": 3.0,
+      "a": [
+        0.8660254037844384,
+        -0.5000000000000004
+      ],
+      "label": "ellipse_11_prefix_3.0",
+      "minimum_distance": 0.4315368931419046,
+      "domain_valid": false,
+      "capture_s": 2.7,
+      "first_domain_exit_s": 13.8
+    },
+    {
+      "heading": 180,
+      "duration": 3.0,
+      "a": [
+        -0.5,
+        0
+      ],
+      "label": "matched_surge_prefix_3.0",
+      "minimum_distance": 0.03325761432204588,
+      "domain_valid": false,
+      "capture_s": 3.1500000000000004,
+      "first_domain_exit_s": 12.4
+    },
+    {
+      "heading": 180,
+      "duration": 3.0,
+      "a": [
+        0,
+        0
+      ],
+      "label": "center_prefix_3.0",
+      "minimum_distance": 0.039576399454011035,
+      "domain_valid": false,
+      "capture_s": 2.85,
+      "first_domain_exit_s": 12.100000000000001
+    },
+    {
+      "heading": 180,
+      "duration": 6.0,
+      "a": [
+        1.0,
+        0.0
+      ],
+      "label": "ellipse_0_prefix_6.0",
+      "minimum_distance": 0.018427712288273335,
+      "domain_valid": false,
+      "capture_s": 2.6,
+      "first_domain_exit_s": 11.450000000000001
+    },
+    {
+      "heading": 180,
+      "duration": 6.0,
+      "a": [
+        0.8660254037844387,
+        0.49999999999999994
+      ],
+      "label": "ellipse_1_prefix_6.0",
+      "minimum_distance": 0.4378844170392018,
+      "domain_valid": false,
+      "capture_s": 2.7,
+      "first_domain_exit_s": 13.55
+    },
+    {
+      "heading": 180,
+      "duration": 6.0,
+      "a": [
+        0.5000000000000001,
+        0.8660254037844386
+      ],
+      "label": "ellipse_2_prefix_6.0",
+      "minimum_distance": 0.9940572446586936,
+      "domain_valid": true,
+      "capture_s": 3.6,
+      "first_domain_exit_s": null
+    },
+    {
+      "heading": 180,
+      "duration": 6.0,
+      "a": [
+        6.123233995736766e-17,
+        1.0
+      ],
+      "label": "ellipse_3_prefix_6.0",
+      "minimum_distance": 1.1712700314281044,
+      "domain_valid": true,
+      "capture_s": null,
+      "first_domain_exit_s": null
+    },
+    {
+      "heading": 180,
+      "duration": 6.0,
+      "a": [
+        -0.4999999999999998,
+        0.8660254037844387
+      ],
+      "label": "ellipse_4_prefix_6.0",
+      "minimum_distance": 1.218199338031346,
+      "domain_valid": true,
+      "capture_s": null,
+      "first_domain_exit_s": null
+    },
+    {
+      "heading": 180,
+      "duration": 6.0,
+      "a": [
+        -0.8660254037844387,
+        0.49999999999999994
+      ],
+      "label": "ellipse_5_prefix_6.0",
+      "minimum_distance": 0.09105938203126951,
+      "domain_valid": true,
+      "capture_s": 4.4,
+      "first_domain_exit_s": null
+    },
+    {
+      "heading": 180,
+      "duration": 6.0,
+      "a": [
+        -1.0,
+        1.2246467991473532e-16
+      ],
+      "label": "ellipse_6_prefix_6.0",
+      "minimum_distance": 0.01774528722948454,
+      "domain_valid": false,
+      "capture_s": 3.8000000000000003,
+      "first_domain_exit_s": 14.100000000000001
+    },
+    {
+      "heading": 180,
+      "duration": 6.0,
+      "a": [
+        -0.8660254037844388,
+        -0.4999999999999997
+      ],
+      "label": "ellipse_7_prefix_6.0",
+      "minimum_distance": 0.09105938203126873,
+      "domain_valid": true,
+      "capture_s": 4.4,
+      "first_domain_exit_s": null
+    },
+    {
+      "heading": 180,
+      "duration": 6.0,
+      "a": [
+        -0.5000000000000004,
+        -0.8660254037844384
+      ],
+      "label": "ellipse_8_prefix_6.0",
+      "minimum_distance": 1.2181993380313474,
+      "domain_valid": true,
+      "capture_s": null,
+      "first_domain_exit_s": null
+    },
+    {
+      "heading": 180,
+      "duration": 6.0,
+      "a": [
+        -1.8369701987210297e-16,
+        -1.0
+      ],
+      "label": "ellipse_9_prefix_6.0",
+      "minimum_distance": 1.1712700314281048,
+      "domain_valid": true,
+      "capture_s": null,
+      "first_domain_exit_s": null
+    },
+    {
+      "heading": 180,
+      "duration": 6.0,
+      "a": [
+        0.5000000000000001,
+        -0.8660254037844386
+      ],
+      "label": "ellipse_10_prefix_6.0",
+      "minimum_distance": 0.9940572446586947,
+      "domain_valid": true,
+      "capture_s": 3.6,
+      "first_domain_exit_s": null
+    },
+    {
+      "heading": 180,
+      "duration": 6.0,
+      "a": [
+        0.8660254037844384,
+        -0.5000000000000004
+      ],
+      "label": "ellipse_11_prefix_6.0",
+      "minimum_distance": 0.4378844170392038,
+      "domain_valid": false,
+      "capture_s": 2.7,
+      "first_domain_exit_s": 13.55
+    },
+    {
+      "heading": 180,
+      "duration": 6.0,
+      "a": [
+        -0.5,
+        0
+      ],
+      "label": "matched_surge_prefix_6.0",
+      "minimum_distance": 0.015984863101147107,
+      "domain_valid": false,
+      "capture_s": 3.2,
+      "first_domain_exit_s": 12.700000000000001
+    },
+    {
+      "heading": 180,
+      "duration": 6.0,
+      "a": [
+        0,
+        0
+      ],
+      "label": "center_prefix_6.0",
+      "minimum_distance": 0.00036767375409241243,
+      "domain_valid": false,
+      "capture_s": 2.85,
+      "first_domain_exit_s": 12.100000000000001
+    },
+    {
+      "heading": 182,
+      "duration": 0,
+      "a": [
+        0,
+        0
+      ],
+      "label": "neural_self_play",
+      "minimum_distance": 0.5733156093127308,
+      "domain_valid": true,
+      "capture_s": 3.9000000000000004,
+      "first_domain_exit_s": null
+    },
+    {
+      "heading": 182,
+      "duration": 1.0,
+      "a": [
+        1.0,
+        0.0
+      ],
+      "label": "ellipse_0_prefix_1.0",
+      "minimum_distance": 0.09003876470884764,
+      "domain_valid": false,
+      "capture_s": 2.6,
+      "first_domain_exit_s": 11.850000000000001
+    },
+    {
+      "heading": 182,
+      "duration": 1.0,
+      "a": [
+        0.8660254037844387,
+        0.49999999999999994
+      ],
+      "label": "ellipse_1_prefix_1.0",
+      "minimum_distance": 0.8252309799394317,
+      "domain_valid": true,
+      "capture_s": 3.1500000000000004,
+      "first_domain_exit_s": null
+    },
+    {
+      "heading": 182,
+      "duration": 1.0,
+      "a": [
+        0.5000000000000001,
+        0.8660254037844386
+      ],
+      "label": "ellipse_2_prefix_1.0",
+      "minimum_distance": 1.119118436907041,
+      "domain_valid": true,
+      "capture_s": null,
+      "first_domain_exit_s": null
+    },
+    {
+      "heading": 182,
+      "duration": 1.0,
+      "a": [
+        6.123233995736766e-17,
+        1.0
+      ],
+      "label": "ellipse_3_prefix_1.0",
+      "minimum_distance": 1.3934981458735198,
+      "domain_valid": true,
+      "capture_s": null,
+      "first_domain_exit_s": null
+    },
+    {
+      "heading": 182,
+      "duration": 1.0,
+      "a": [
+        -0.4999999999999998,
+        0.8660254037844387
+      ],
+      "label": "ellipse_4_prefix_1.0",
+      "minimum_distance": 1.686420501659905,
+      "domain_valid": true,
+      "capture_s": null,
+      "first_domain_exit_s": null
+    },
+    {
+      "heading": 182,
+      "duration": 1.0,
+      "a": [
+        -0.8660254037844387,
+        0.49999999999999994
+      ],
+      "label": "ellipse_5_prefix_1.0",
+      "minimum_distance": 1.4709481872508978,
+      "domain_valid": true,
+      "capture_s": null,
+      "first_domain_exit_s": null
+    },
+    {
+      "heading": 182,
+      "duration": 1.0,
+      "a": [
+        -1.0,
+        1.2246467991473532e-16
+      ],
+      "label": "ellipse_6_prefix_1.0",
+      "minimum_distance": 0.055296230650040856,
+      "domain_valid": true,
+      "capture_s": 3.8000000000000003,
+      "first_domain_exit_s": null
+    },
+    {
+      "heading": 182,
+      "duration": 1.0,
+      "a": [
+        -0.8660254037844388,
+        -0.4999999999999997
+      ],
+      "label": "ellipse_7_prefix_1.0",
+      "minimum_distance": 1.3632243114805893,
+      "domain_valid": true,
+      "capture_s": null,
+      "first_domain_exit_s": null
+    },
+    {
+      "heading": 182,
+      "duration": 1.0,
+      "a": [
+        -0.5000000000000004,
+        -0.8660254037844384
+      ],
+      "label": "ellipse_8_prefix_1.0",
+      "minimum_distance": 1.5795415261644805,
+      "domain_valid": true,
+      "capture_s": null,
+      "first_domain_exit_s": null
+    },
+    {
+      "heading": 182,
+      "duration": 1.0,
+      "a": [
+        -1.8369701987210297e-16,
+        -1.0
+      ],
+      "label": "ellipse_9_prefix_1.0",
+      "minimum_distance": 1.2683106541635487,
+      "domain_valid": true,
+      "capture_s": null,
+      "first_domain_exit_s": null
+    },
+    {
+      "heading": 182,
+      "duration": 1.0,
+      "a": [
+        0.5000000000000001,
+        -0.8660254037844386
+      ],
+      "label": "ellipse_10_prefix_1.0",
+      "minimum_distance": 1.0100410550741241,
+      "domain_valid": true,
+      "capture_s": null,
+      "first_domain_exit_s": null
+    },
+    {
+      "heading": 182,
+      "duration": 1.0,
+      "a": [
+        0.8660254037844384,
+        -0.5000000000000004
+      ],
+      "label": "ellipse_11_prefix_1.0",
+      "minimum_distance": 0.5952547141870383,
+      "domain_valid": false,
+      "capture_s": 2.8000000000000003,
+      "first_domain_exit_s": 14.0
+    },
+    {
+      "heading": 182,
+      "duration": 1.0,
+      "a": [
+        -0.5,
+        0
+      ],
+      "label": "matched_surge_prefix_1.0",
+      "minimum_distance": 0.11025861536729253,
+      "domain_valid": true,
+      "capture_s": 3.45,
+      "first_domain_exit_s": null
+    },
+    {
+      "heading": 182,
+      "duration": 1.0,
+      "a": [
+        0,
+        0
+      ],
+      "label": "center_prefix_1.0",
+      "minimum_distance": 0.22098313452278318,
+      "domain_valid": true,
+      "capture_s": 3.1,
+      "first_domain_exit_s": null
+    },
+    {
+      "heading": 182,
+      "duration": 3.0,
+      "a": [
+        1.0,
+        0.0
+      ],
+      "label": "ellipse_0_prefix_3.0",
+      "minimum_distance": 0.0302432142059893,
+      "domain_valid": false,
+      "capture_s": 2.6,
+      "first_domain_exit_s": 12.0
+    },
+    {
+      "heading": 182,
+      "duration": 3.0,
+      "a": [
+        0.8660254037844387,
+        0.49999999999999994
+      ],
+      "label": "ellipse_1_prefix_3.0",
+      "minimum_distance": 0.5062314646515063,
+      "domain_valid": false,
+      "capture_s": 2.75,
+      "first_domain_exit_s": 13.850000000000001
+    },
+    {
+      "heading": 182,
+      "duration": 3.0,
+      "a": [
+        0.5000000000000001,
+        0.8660254037844386
+      ],
+      "label": "ellipse_2_prefix_3.0",
+      "minimum_distance": 1.0356829931382547,
+      "domain_valid": true,
+      "capture_s": null,
+      "first_domain_exit_s": null
+    },
+    {
+      "heading": 182,
+      "duration": 3.0,
+      "a": [
+        6.123233995736766e-17,
+        1.0
+      ],
+      "label": "ellipse_3_prefix_3.0",
+      "minimum_distance": 1.2648585075361558,
+      "domain_valid": true,
+      "capture_s": null,
+      "first_domain_exit_s": null
+    },
+    {
+      "heading": 182,
+      "duration": 3.0,
+      "a": [
+        -0.4999999999999998,
+        0.8660254037844387
+      ],
+      "label": "ellipse_4_prefix_3.0",
+      "minimum_distance": 1.7182858591951955,
+      "domain_valid": true,
+      "capture_s": null,
+      "first_domain_exit_s": null
+    },
+    {
+      "heading": 182,
+      "duration": 3.0,
+      "a": [
+        -0.8660254037844387,
+        0.49999999999999994
+      ],
+      "label": "ellipse_5_prefix_3.0",
+      "minimum_distance": 1.0770141161367282,
+      "domain_valid": true,
+      "capture_s": null,
+      "first_domain_exit_s": null
+    },
+    {
+      "heading": 182,
+      "duration": 3.0,
+      "a": [
+        -1.0,
+        1.2246467991473532e-16
+      ],
+      "label": "ellipse_6_prefix_3.0",
+      "minimum_distance": 0.045115871087280324,
+      "domain_valid": false,
+      "capture_s": 3.8000000000000003,
+      "first_domain_exit_s": 13.600000000000001
+    },
+    {
+      "heading": 182,
+      "duration": 3.0,
+      "a": [
+        -0.8660254037844388,
+        -0.4999999999999997
+      ],
+      "label": "ellipse_7_prefix_3.0",
+      "minimum_distance": 0.9963395562505417,
+      "domain_valid": true,
+      "capture_s": 5.9,
+      "first_domain_exit_s": null
+    },
+    {
+      "heading": 182,
+      "duration": 3.0,
+      "a": [
+        -0.5000000000000004,
+        -0.8660254037844384
+      ],
+      "label": "ellipse_8_prefix_3.0",
+      "minimum_distance": 1.6041407288211507,
+      "domain_valid": true,
+      "capture_s": null,
+      "first_domain_exit_s": null
+    },
+    {
+      "heading": 182,
+      "duration": 3.0,
+      "a": [
+        -1.8369701987210297e-16,
+        -1.0
+      ],
+      "label": "ellipse_9_prefix_3.0",
+      "minimum_distance": 1.1562302853449036,
+      "domain_valid": true,
+      "capture_s": null,
+      "first_domain_exit_s": null
+    },
+    {
+      "heading": 182,
+      "duration": 3.0,
+      "a": [
+        0.5000000000000001,
+        -0.8660254037844386
+      ],
+      "label": "ellipse_10_prefix_3.0",
+      "minimum_distance": 0.9322568486343848,
+      "domain_valid": true,
+      "capture_s": 3.35,
+      "first_domain_exit_s": null
+    },
+    {
+      "heading": 182,
+      "duration": 3.0,
+      "a": [
+        0.8660254037844384,
+        -0.5000000000000004
+      ],
+      "label": "ellipse_11_prefix_3.0",
+      "minimum_distance": 0.35650431178891484,
+      "domain_valid": false,
+      "capture_s": 2.7,
+      "first_domain_exit_s": 13.75
+    },
+    {
+      "heading": 182,
+      "duration": 3.0,
+      "a": [
+        -0.5,
+        0
+      ],
+      "label": "matched_surge_prefix_3.0",
+      "minimum_distance": 0.03614390586072602,
+      "domain_valid": false,
+      "capture_s": 3.1500000000000004,
+      "first_domain_exit_s": 12.4
+    },
+    {
+      "heading": 182,
+      "duration": 3.0,
+      "a": [
+        0,
+        0
+      ],
+      "label": "center_prefix_3.0",
+      "minimum_distance": 0.03409983402713834,
+      "domain_valid": false,
+      "capture_s": 2.9000000000000004,
+      "first_domain_exit_s": 12.3
+    },
+    {
+      "heading": 182,
+      "duration": 6.0,
+      "a": [
+        1.0,
+        0.0
+      ],
+      "label": "ellipse_0_prefix_6.0",
+      "minimum_distance": 0.03309710072012517,
+      "domain_valid": false,
+      "capture_s": 2.6,
+      "first_domain_exit_s": 11.55
+    },
+    {
+      "heading": 182,
+      "duration": 6.0,
+      "a": [
+        0.8660254037844387,
+        0.49999999999999994
+      ],
+      "label": "ellipse_1_prefix_6.0",
+      "minimum_distance": 0.5136900327710278,
+      "domain_valid": false,
+      "capture_s": 2.75,
+      "first_domain_exit_s": 13.65
+    },
+    {
+      "heading": 182,
+      "duration": 6.0,
+      "a": [
+        0.5000000000000001,
+        0.8660254037844386
+      ],
+      "label": "ellipse_2_prefix_6.0",
+      "minimum_distance": 1.0438265591690052,
+      "domain_valid": true,
+      "capture_s": null,
+      "first_domain_exit_s": null
+    },
+    {
+      "heading": 182,
+      "duration": 6.0,
+      "a": [
+        6.123233995736766e-17,
+        1.0
+      ],
+      "label": "ellipse_3_prefix_6.0",
+      "minimum_distance": 1.2251895695613426,
+      "domain_valid": true,
+      "capture_s": null,
+      "first_domain_exit_s": null
+    },
+    {
+      "heading": 182,
+      "duration": 6.0,
+      "a": [
+        -0.4999999999999998,
+        0.8660254037844387
+      ],
+      "label": "ellipse_4_prefix_6.0",
+      "minimum_distance": 1.2700885035545886,
+      "domain_valid": true,
+      "capture_s": null,
+      "first_domain_exit_s": null
+    },
+    {
+      "heading": 182,
+      "duration": 6.0,
+      "a": [
+        -0.8660254037844387,
+        0.49999999999999994
+      ],
+      "label": "ellipse_5_prefix_6.0",
+      "minimum_distance": 0.07821476702001773,
+      "domain_valid": true,
+      "capture_s": 4.4,
+      "first_domain_exit_s": null
+    },
+    {
+      "heading": 182,
+      "duration": 6.0,
+      "a": [
+        -1.0,
+        1.2246467991473532e-16
+      ],
+      "label": "ellipse_6_prefix_6.0",
+      "minimum_distance": 0.012394094160463998,
+      "domain_valid": false,
+      "capture_s": 3.8000000000000003,
+      "first_domain_exit_s": 14.3
+    },
+    {
+      "heading": 182,
+      "duration": 6.0,
+      "a": [
+        -0.8660254037844388,
+        -0.4999999999999997
+      ],
+      "label": "ellipse_7_prefix_6.0",
+      "minimum_distance": 0.10035525610390361,
+      "domain_valid": true,
+      "capture_s": 4.4,
+      "first_domain_exit_s": null
+    },
+    {
+      "heading": 182,
+      "duration": 6.0,
+      "a": [
+        -0.5000000000000004,
+        -0.8660254037844384
+      ],
+      "label": "ellipse_8_prefix_6.0",
+      "minimum_distance": 1.1661852463980114,
+      "domain_valid": true,
+      "capture_s": null,
+      "first_domain_exit_s": null
+    },
+    {
+      "heading": 182,
+      "duration": 6.0,
+      "a": [
+        -1.8369701987210297e-16,
+        -1.0
+      ],
+      "label": "ellipse_9_prefix_6.0",
+      "minimum_distance": 1.1222040244672529,
+      "domain_valid": true,
+      "capture_s": null,
+      "first_domain_exit_s": null
+    },
+    {
+      "heading": 182,
+      "duration": 6.0,
+      "a": [
+        0.5000000000000001,
+        -0.8660254037844386
+      ],
+      "label": "ellipse_10_prefix_6.0",
+      "minimum_distance": 0.9405581210978704,
+      "domain_valid": false,
+      "capture_s": 3.35,
+      "first_domain_exit_s": 14.950000000000001
+    },
+    {
+      "heading": 182,
+      "duration": 6.0,
+      "a": [
+        0.8660254037844384,
+        -0.5000000000000004
+      ],
+      "label": "ellipse_11_prefix_6.0",
+      "minimum_distance": 0.3616833302703282,
+      "domain_valid": false,
+      "capture_s": 2.7,
+      "first_domain_exit_s": 13.5
+    },
+    {
+      "heading": 182,
+      "duration": 6.0,
+      "a": [
+        -0.5,
+        0
+      ],
+      "label": "matched_surge_prefix_6.0",
+      "minimum_distance": 0.02612868326583273,
+      "domain_valid": false,
+      "capture_s": 3.2,
+      "first_domain_exit_s": 12.9
+    },
+    {
+      "heading": 182,
+      "duration": 6.0,
+      "a": [
+        0,
+        0
+      ],
+      "label": "center_prefix_6.0",
+      "minimum_distance": 0.021405902658452214,
+      "domain_valid": false,
+      "capture_s": 2.9000000000000004,
+      "first_domain_exit_s": 12.3
+    }
+  ]
+}

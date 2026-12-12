@@ -1,0 +1,42 @@
+{
+  "label": "head-on; dual value selector + sign-preserving evader yaw hold 0.50 Nm",
+  "mode": "symmetrised",
+  "symmetrise": 1,
+  "controller_code": "FIJXGF",
+  "model": "model_ens_r1b_s0.npz,model_ens_r1b_s1.npz,model_ens_r1b_s2.npz,model_ens_r1d_s0.npz,model_ens_r1d_s1.npz,model_ens_r1d_s2.npz",
+  "source_log": "/mnt/newvolume/HJB-PINN1/mavsim_deepreach_controller/logs/controller_1793899828.csv",
+  "scenario_id": "d4.0_b+0_h+180",
+  "scenario": {
+    "separation_m": 4.0,
+    "bearing_deg": 0.0,
+    "relative_heading_deg": 180.0,
+    "pursuer": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "evader": [
+      4.0,
+      7.31288142038274e-30,
+      180.0
+    ]
+  },
+  "policy_samples": 15,
+  "effective_rate_hz": 1.136,
+  "initial_separation_m": 4.0,
+  "min_separation_m": 4.0,
+  "final_separation_m": 4.0,
+  "captured": false,
+  "initial_value": 0.48626102804102667,
+  "final_value": 2.8521113144544348,
+  "value_vs_actual_margin_error_m": -2.5137,
+  "toward_los_fraction": null,
+  "toward_los_samples": 0,
+  "yaw_sign_switches": 8,
+  "sum_raw_tau_r_Nm": 0.0,
+  "mean_raw_tau_r_Nm": 0.0,
+  "near_saturated_yaw_samples": 0,
+  "yaw_authority_Nm": 2.6503,
+  "domain_exit_samples": 0,
+  "plant": "NOT recorded in the controller log; confirm which .mavsim config was loaded"
+}

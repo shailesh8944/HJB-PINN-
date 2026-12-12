@@ -1,0 +1,519 @@
+9D ASV DEEPREACH PROJECT — CONVERSATION AND WORK SUMMARY
+Generated: 2026-11-02
+Workspace: /mnt/newvolume/HJB-PINN1
+
+PURPOSE
+=======
+The project studies a two-vessel pursuit–evasion/collision game using a full
+9D relative ASV model. DeepReach is used to approximate the HJI variational-
+inequality value function and its zero level set (the capture boundary). The
+value gradient is then converted into pursuer and evader generalized force and
+yaw-moment commands, allocated to twin thrusters, and tested in offline
+simulation, MAVSIM, and eventually real vessels.
+
+The main practical objective is to obtain all of the following at the same
+time:
+
+1. A physically correct 9D ASV model.
+2. A credible 10-second capture-set geometry for different relative headings.
+3. A value gradient/costate that produces the correct saddle-point thruster
+   actions, including the correct pursuer yaw branch.
+4. Agreement between the learned boundary and closed-loop rollouts.
+5. Stable simulation and repeatable real-vessel experiments.
+
+
+1. INITIAL TRAINING AND EXPLORATORY 10-SECOND PROGRESSION
+=========================================================
+An exploratory DeepReach run extended a confirmed 1.5-second checkpoint through
+2.0 to 10.0 seconds in 0.5-second stages. The run preserved Adam/RNG state,
+used 5,000 updates per stage, a low learning rate, exact terminal enforcement,
+periodic heading, uniform state/time sampling, and the confirmed coupled-mass
+no-Coriolis/full-damping physics for that experiment.
+
+Validation failures were recorded honestly while training continued. The run
+was explicitly exploratory: completion did not mean acceptance or safety
+certification.
+
+
+2. ANALYTICAL/REDUCED MODEL COMPARISON AND THE “CIRCLE” QUESTION
+================================================================
+The reduced 3D ASV solution produced elongated, heading-dependent capture
+regions similar to an analytical Merz solution. Early 9D slices sometimes
+appeared close to the collision disk. This raised the correct concern that the
+capturable set should generally extend beyond the physical collision radius.
+
+The investigation distinguished:
+
+- the collision/terminal disk;
+- a 2D slice of the full 9D value function;
+- the complete 9D backward reachable set;
+- and the closed-loop capture set realized by the gradient policy.
+
+A circular-looking slice does not prove that the full reachable set is only the
+collision disk, but later rollout audits showed that some learned 9D sets were
+indeed severely conservative.
+
+
+3. FILESYSTEM AND NTFS WRITE-ACCESS PROBLEMS
+============================================
+The /mnt/newvolume NTFS partition repeatedly became read-only or could not be
+unmounted because Nautilus, Docker containers, Python jobs, terminal shells,
+Claude/Codex processes, and AFCOS processes had current working directories or
+open files on the mount.
+
+The processes were identified with fuser/ps/cgroup inspection. Docker-backed
+Python jobs and desktop shells were among the holders. ntfsfix was run, and
+mount attempts showed that the volume was sometimes not cleanly available to
+ntfs3 or remained mounted read-only.
+
+Write access was later restored sufficiently for the experiments summarized
+below. The important operational lesson is to stop services/containers, close
+file-manager windows and shells located under /mnt/newvolume, unmount cleanly,
+repair NTFS only while unmounted, then remount with the intended uid/gid and
+read-write options.
+
+
+4. PAPER PREPARATION
+====================
+Two LaTeX sources were discussed for combination into a journal paper. The
+planned paper includes:
+
+- the validated reduced 3D ASV benchmark;
+- the full derived 9D relative dynamics in matrix form;
+- effective mass, damping, and input matrices;
+- twin-thruster allocation and inverse allocation;
+- the differential game;
+- the HJI variational inequality;
+- terminal/boundary conditions;
+- DeepReach architecture and training procedure;
+- analytical/reduced/full-model comparisons;
+- simulator and real-vessel experiment protocols;
+- boundary, trajectory, and policy-validation results.
+
+The user requested a detailed, step-by-step journal treatment targeting about
+30 pages, with experimental results to be added as they become available.
+
+
+5. MAVSIM SETUP AND HYDRODYNAMIC STABILITY
+===========================================
+MAVSIM documentation and the two-vessel configuration were examined. The
+configuration file is:
+
+/mnt/newvolume/HJB-PINN1/sookshma_multi.mavsim
+
+Thruster parameters were related to Blue Robotics T200 performance data at
+16 V. RPM limits and thrust-coefficient inputs were discussed.
+
+MAVSIM warned that the supplied damping coefficients injected energy because
+the simulator applies each damping term as “+ coefficient × velocity term.”
+Positive linear terms such as X_u, Y_v, and N_r therefore produced negative
+damping and numerical divergence. A complete paste-ready coefficient list was
+prepared with signs adapted to MAVSIM’s convention. This removed the immediate
+energy-injection problem.
+
+A dual-vessel waypoint controller was built and tested with separate waypoint
+loops. Heading wrapping was added. Connection-reset and localhost observer
+errors were distinguished from vessel-dynamics/controller behavior. Longer,
+square waypoint paths were used to verify movement, command connectivity,
+thruster identity, waypoint switching, and corrected steering sign.
+
+
+6. MAVSIM DEEPREACH POLICY TESTS
+================================
+The original step-34 checkpoint was exported to the MAVSIM controller as the
+learned value/policy model. Several head-on and 90-degree crossing experiments
+were run, including 3 m, 4 m, 5 m, and 6 m initial separations and trajectories
+up to approximately 20 seconds.
+
+The key observation was that the pursuer frequently turned away from the
+evader or initially selected the opposite yaw branch. The controller interface,
+state transform, heading wrapping, role assignment, allocation, and saturation
+were examined. The evidence pointed to the learned value gradient rather than
+the simulator interface.
+
+For the detailed 90-degree diagnosis, the line of sight moved by roughly
++47.86 degrees while the pursuer yaw moved approximately -12.11 degrees. The
+final heading error was about 59.96 degrees, and the raw/applied yaw moment was
+negative. The pursuer turned toward the instantaneous line of sight for only a
+small fraction of the early run. This was recorded as a diagnostic; line-of-
+sight pursuit was not treated as mathematical ground truth for the game.
+
+Repeated MAVSIM results were preserved under:
+
+/mnt/newvolume/HJB-PINN1/mavsim_deepreach_controller/journal_results/
+step34_repeatability_20261102
+
+
+7. BOUNDARY REFINEMENT ATTEMPTS
+===============================
+Several refinements were attempted around the step-34 checkpoint:
+
+- balanced labels across eight headings;
+- false-safe and false-danger examples;
+- low-learning-rate continuation;
+- symmetric-dynamics transfer;
+- domain-consistent refinement;
+- action/boundary refinement;
+- raw-policy HJI refinement;
+- full from-scratch symmetric-dynamics retraining.
+
+Some refinements improved contour smoothness, removed disconnected islands, or
+improved reflection statistics. They did not consistently improve the raw
+costate/action field. One raw-policy refinement reduced recorded-state HJI
+residual substantially while making the action field less coherent. This was
+important evidence that pointwise residual minimization alone did not uniquely
+stabilize the costate used for control.
+
+
+8. FULL FROM-SCRATCH SYMMETRIC-DYNAMICS RETRAINING
+==================================================
+Experiment directory:
+
+/mnt/newvolume/HJB-PINN1/experiments/
+step34_symmetry_full_retrain_20261101
+
+The retraining used symmetric no-Coriolis dynamics, changing only two
+parity-breaking damping terms to zero. Exact force and acceleration reflection
+tests passed over 200,000 states. Two seeds each completed 60,000 updates:
+
+- 30,000-update curriculum from 0 to 10 seconds;
+- 30,000-update hold at 10 seconds;
+- learning-rate schedule 1e-4 then 1e-5;
+- batch 3,072;
+- exact terminal condition;
+- time-balanced HJI-VI residual;
+- no rollout-derived capture labels.
+
+Best checkpoint:
+
+/mnt/newvolume/HJB-PINN1/experiments/
+step34_symmetry_full_retrain_20261101/full_lr_schedule_v2/
+seed1_exact_boundary/joint_60000.pt
+
+Status: completed, not accepted.
+
+Final seed-1 uniform HJI-VI L1 was 0.06384 against the unchanged 0.05 limit.
+Terminal, obstacle, monotonicity, head-on HJI, oblique HJI, disk, and initial-
+slope checks passed. Uniform HJI remained the only standard failed check.
+
+Geometry/topology improvements:
+
+- all eight contours had one connected component;
+- all contours closed inside the +/-8 m window;
+- no disconnected islands;
+- worst reflection error was substantially smaller than original step-34.
+
+However, rollout agreement was poor:
+
+- mean rollout-grid IoU: 0.281;
+- mean symmetric boundary error: 2.945 m;
+- total false-safe area: 96.400 square metres;
+- mean inside-capture rate: 100%;
+- mean outside-escape rate: 61.9%;
+- domain exits: 41;
+- dt=0.05 versus dt=0.02 label disagreements: 8.
+
+Decision: do not promote this checkpoint. It learned a clean but severely
+conservative subset and was worse than original step-34 in rollout matching.
+
+Report:
+
+/mnt/newvolume/HJB-PINN1/experiments/
+step34_symmetry_full_retrain_20261101/REPORT.md
+
+
+9. MATHEMATICAL DIAGNOSIS
+=========================
+The central issue is:
+
+small value/PDE error does not imply small costate error, and small costate
+error does not imply the correct optimal action.
+
+If V_theta = V + epsilon, then
+
+grad(V_theta) = grad(V) + grad(epsilon).
+
+The value error epsilon can be small while its derivative is large. For
+example, epsilon(x)=delta*sin(kx) has small amplitude delta but derivative
+delta*k*cos(kx).
+
+The HJI controller uses the costate lambda=grad(V). For control-affine dynamics,
+the pursuer switching vector is approximately
+
+sigma_P = G_P(z)^T lambda.
+
+The bounded optimal control is selected from the sign/direction of sigma_P.
+Near a switching surface, a small costate error can reverse the selected yaw
+moment completely. In the coupled ASV model, the yaw switching direction
+depends on a combination of sway and yaw-rate costates through the effective
+mass/input matrix, not just on geometric bearing.
+
+Uniform sampling in nine dimensions rarely resolves a narrow operational
+neighborhood. Average residual loss can hide large local errors. The
+variational-inequality obstacle branch can also constrain the scalar value
+without strongly constraining velocity/yaw costates. HJI solutions may be
+nonsmooth at strategy-switching surfaces, while a smooth SIREN interpolates
+through those kinks.
+
+This explains how a contour can look credible while the gradient policy turns
+the pursuer in the wrong direction.
+
+
+10. INDEPENDENT CHARACTERISTIC/COSTATE PILOTS
+==============================================
+An independent open-loop min-max characteristic/costate solver was introduced
+to avoid using the neural policy as its own ground truth. It did not use neural
+outputs, line-of-sight labels, MAVSIM labels, or a pursuit guard.
+
+Pilot v1 failed stationarity/restart/reflection checks.
+
+Pilot v3 added paired reflected starts, extragradient min-max updates, final
+stationarity recomputation, and complete restart evidence. Values and costates
+were finite, domain containment passed, and paired reflection was exact by
+construction. However, independent restarts did not agree sufficiently, and
+the 90-degree case did not have verified small residuals for both players.
+
+Report:
+
+/mnt/newvolume/HJB-PINN1/experiments/
+characteristic_costate_pilot_v3_20261102/REPORT.md
+
+No pilot costates were approved as neural-training labels.
+
+
+11. INDEPENDENT 90-DEGREE EXPLOITABILITY AUDIT
+===============================================
+Experiment directory:
+
+/mnt/newvolume/HJB-PINN1/experiments/
+continuation_teacher_90deg_20261102
+
+The v3 +90-degree candidate was tested using independent unilateral best
+responses. Acceptance requires exploitability <= 0.05.
+
+Initial independent audit:
+
+- candidate value: 2.52237;
+- pursuer best-response value: -1.03328;
+- evader best-response value: 2.57769;
+- pursuer improvement: 3.55565;
+- evader improvement: 0.05533;
+- total exploitability gap: 3.61098.
+
+The failure was decisive and repeatable across multiple starts. The candidate
+was preserved only as a warm start.
+
+Audit report:
+
+/mnt/newvolume/HJB-PINN1/experiments/
+continuation_teacher_90deg_20261102/AUDIT_REPORT.md
+
+
+12. CONTINUATION/MULTIPLE-SHOOTING TEACHER REFINEMENT
+=====================================================
+Active refinement directory:
+
+/mnt/newvolume/HJB-PINN1/experiments/
+continuation_teacher_90deg_20261102/refinement_v1
+
+The refinement preserves the same symmetric no-Coriolis 9D physics and
+collision terminal function. It uses no neural policy, line-of-sight labels,
+pursuit guard, or MAVSIM labels. It solves successively longer horizons:
+
+2.5 s -> 5.0 s -> 7.5 s -> 10.0 s
+
+At each stage it alternates independent pursuer and evader best responses,
+uses multiple starts, and applies damped control updates. A fresh multi-start
+audit is required at completion.
+
+Progress at the latest explicit check:
+
+- original candidate gap: 3.61098;
+- best 2.5-second gap: 0.21827;
+- best 5-second gap: 0.08235;
+- best 7.5-second gap observed: 0.09921;
+- 10-second iteration 1: 0.20948;
+- 10-second iteration 2: 0.17966.
+
+The current 10-second result represents about a 95% reduction from the original
+gap, but it is still about 3.6 times the <=0.05 acceptance threshold. The
+remaining error is predominantly on the pursuer side, matching the practical
+wrong-yaw diagnosis.
+
+No new DeepReach training will be launched until the teacher passes:
+
+- independent exploitability <= 0.05;
+- reflection verification;
+- dt=0.125 and dt=0.05 refinement;
+- finite values and domain containment;
+- consistent multi-start convergence.
+
+
+13. STATIC MULTI-SCENARIO VALUE/POLICY AUDIT
+=============================================
+Experiment directory:
+
+/mnt/newvolume/HJB-PINN1/experiments/
+step34_value_response_audit_20261102
+
+The original step-34 checkpoint was evaluated at 168 states:
+
+- eight relative headings;
+- seven relative bearings;
+- separations of 3, 4, and 5 m;
+- corresponding reflected states;
+- raw pursuer and evader controls.
+
+Results:
+
+- all outputs finite;
+- mean absolute HJI-VI residual: 0.05551;
+- p95 absolute HJI-VI residual: 0.18973;
+- radial monotonicity fraction: 91.67%;
+- maximum reflected-value disagreement: 3.77060 m;
+- maximum reflected pursuer-moment disagreement: 5.13435 N m;
+- maximum reflected evader-moment disagreement: 5.29719 N m.
+
+This showed that the problem was not isolated to one MAVSIM state. The value
+responded to the full state, but local residuals, monotonicity, symmetry, and
+raw yaw response were inconsistent in operational regions.
+
+Artifacts:
+
+- value_policy_response_matrix.png
+- scenario_response.csv
+- result.json
+
+
+14. DYNAMIC 72-SCENARIO CLOSED-LOOP AUDIT
+==========================================
+The original step-34 learned saddle policy was then rolled out for 10 seconds
+over 72 scenarios:
+
+- eight relative headings;
+- bearings -60, 0, and +60 degrees;
+- initial separations 3, 4, and 5 m;
+- no geometric correction;
+- no pursuit guard.
+
+The complete matrix was run at dt=0.10 and repeated at dt=0.05.
+
+dt=0.05 results:
+
+- captures: 7 of 72;
+- trained-domain exits: 10 of 72;
+- median pursuer yaw-sign changes: 19 per 10-second scenario;
+- mirrored capture-outcome agreement: 83.33%;
+- mean mirrored minimum-separation error: 0.940 m;
+- maximum mirrored minimum-separation error: 2.960 m;
+- mean toward-instantaneous-LOS yaw fraction: 50.86% (diagnostic only).
+
+Time-step comparison:
+
+- zero capture-label disagreements between dt=0.10 and dt=0.05;
+- mean minimum-separation difference: 0.050 m;
+- maximum minimum-separation difference: 0.399 m.
+
+Therefore, the principal behavior is not a coarse-integration artifact. The
+policy shows frequent yaw switching/chattering, material mirrored-state
+inconsistency, and domain exits.
+
+Artifacts:
+
+/mnt/newvolume/HJB-PINN1/experiments/
+step34_value_response_audit_20261102/dynamic_outcome_matrix.png
+
+/mnt/newvolume/HJB-PINN1/experiments/
+step34_value_response_audit_20261102/representative_90deg_trajectories.png
+
+/mnt/newvolume/HJB-PINN1/experiments/
+step34_value_response_audit_20261102/dynamic_scenarios.csv
+
+/mnt/newvolume/HJB-PINN1/experiments/
+step34_value_response_audit_20261102/dynamic_result.json
+
+
+15. WHY THE DEEPREACH PAPER DID NOT REPORT THE SAME PROBLEM
+===========================================================
+The DeepReach paper demonstrated high-dimensional reachable-set approximation,
+principally through value/boundary accuracy and selected closed-loop examples.
+This project imposes a stricter deployment requirement: the value gradient must
+reliably generate differential-thrust commands on an underactuated, coupled
+ASV.
+
+The differences include:
+
+- coupled surge/sway/yaw dynamics;
+- underactuation through two fixed thrusters;
+- sign-sensitive min-max yaw selection;
+- sparse uniform coverage in nine dimensions;
+- a 10-second horizon that amplifies initial gradient errors;
+- explicit tests of local costates, raw actions, reflection, independent best
+  responses, MAVSIM behavior, and eventually real vessels.
+
+The results do not show that DeepReach is invalid. They show that standard
+scalar HJI residual training is insufficient by itself to certify the local
+policy gradient for this ASV deployment.
+
+
+16. AGREED NEXT WORKFLOW
+========================
+1. Finish the active 10-second continuation/multiple-shooting teacher.
+
+2. Reject it unless independent exploitability is <=0.05.
+
+3. If it passes, verify reflected -90-degree behavior and dt=0.125/0.05
+   consistency, domain containment, and multi-start agreement.
+
+4. Generate verified supervision across all eight headings, both sides of the
+   boundary, several separations and velocity/yaw-rate states, reflected pairs,
+   and the hard/wrong-yaw states found by MAVSIM and the 72-scenario audit.
+
+5. Save teacher value, costate, and optimal-action information. Do not use
+   unverified line-of-sight labels.
+
+6. Run a small neural pilot before any long run. Test costate agreement, raw yaw
+   sign/switching, HJI-VI residual, contour geometry, rollout IoU, boundary
+   error, reflection, and domain exits.
+
+7. Launch a long 9D DeepReach run only if the pilot passes. Preserve the
+   symmetric no-Coriolis physics and exact terminal condition while adding
+   verified value/costate/action supervision.
+
+8. Repeat the same structured scenario matrix in offline simulation and
+   MAVSIM. Compare inside/outside-boundary pairs at 0, 45, 90, 135, and 180
+   degrees.
+
+9. Proceed to real-vessel experiments only after simulator agreement. Use a
+   small representative set: head-on, 90-degree crossing, and one oblique case,
+   each with inside/outside boundary pairs and repeat trials.
+
+
+17. CURRENT HONEST CONCLUSION
+=============================
+The project has made substantial diagnostic progress:
+
+- simulator and allocation errors were separated from learned-policy errors;
+- the original wrong-yaw behavior was reproduced and recorded;
+- full retraining improved geometry but failed policy/boundary acceptance;
+- static and dynamic multi-scenario audits showed systematic costate/action
+  inconsistency rather than a single anomalous test;
+- the independent teacher reduced exploitability by roughly 95% from the
+  original 90-degree candidate.
+
+The project does not yet have a verified 10-second teacher or an accepted 10-
+second DeepReach checkpoint. The current scientific position is therefore:
+
+- geometry can be made smooth and connected;
+- scalar HJI metrics can improve;
+- neither property alone guarantees a reliable costate-derived controller;
+- verified local game solutions are required before further long training and
+  real-vessel boundary claims.
+
+
+SECURITY/REPRODUCIBILITY NOTE
+=============================
+Authentication tokens, transient MAVSIM session codes, and unrelated access
+credentials mentioned during interactive testing are intentionally omitted
+from this summary. Scientific artifacts, checkpoint paths, metrics, and result
+directories are retained above.

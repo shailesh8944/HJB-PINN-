@@ -17,7 +17,7 @@ variational inequality itself is solved later by the physics-informed network;
 this module provides every term that appears inside it.
 
 Actuator model (see the methodology note). Two forward-only thrusters,
-F_p, F_s in [0, Fmax], allocation tau_u = F_p + F_s, tau_r = d (F_s - F_p), give a
+F_p, F_s in [0, Fmax], allocation tau_u = F_p + F_s, tau_r = d (F_p - F_s), give a
 feasible diamond in (tau_u, tau_r) centred at u0 = (Fmax, 0). We use the largest
 ellipse inscribed in that diamond (a conservative inner approximation, so every
 commanded thrust is realisable and the tube is never optimistic):

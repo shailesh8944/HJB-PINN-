@@ -18,12 +18,7 @@ def uniform_states(batch, lo, hi):
 
 
 def paper_loss_weight(net, args, lo, hi, device, dtype):
-    """Set lambda from the untrained network, before terminal pretraining.
 
-    The paper balances the two Eq. (14) components at the beginning of
-    training.  Calibrating after terminal pretraining incorrectly suppresses
-    the HJI term because the terminal loss is already small then.
-    """
     z = uniform_states(args.batch, lo, hi)
     tc = -1e-3 * torch.rand(args.batch, dtype=dtype, device=device)
     z_terminal = uniform_states(args.batch, lo, hi)
