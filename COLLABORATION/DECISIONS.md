@@ -170,3 +170,57 @@ accepted remedy.
 **Decision (Claude, owner-requested fix):** the exact reflection-fixed-point zero-yaw tie is handled outside the value network by the SB1 symmetry branch commit layer, disabled by default and logged per decision. It is never raw-HJI evidence or a training label. Evader "escape" claims must be checked against a receding-MPC and a multi-seed best-response pursuer, not only the neural pursuer: in SB1 the neural pursuer missed captures that both stronger pursuers found.
 
 **Evidence:** `experiments/symmetry_branch_commit_20261121/REPORT.md`, `results.json`, `followup_p3.json`.
+
+## 2026-12-08 — DR1 radii for the 2P1E game
+
+**Decision (owner):** capture radius R_c = 1.0 m and pursuer–pursuer clearance R_PP = 1.5 m, centre to centre, for simulation only (boat length 1.0 m). Swept-hull checks remain a later step.
+
+**Evidence:** `experiments/three_vessel_derivation_20261207/DERIVATION.md` §3, §11.
+
+**Status:** Design only. No training. Production P8 block remains.
+
+## 2026-12-08 — Target game for 3 pursuers + 1 evader: encirclement escape (owner)
+
+**Decision (owner):** the evader starts at the centre of an equilateral triangle whose corners are the three pursuers.
+- Escape means leaving the triangle formed by the pursuers' **current** positions (moving triangle), before capture.
+- If the horizon ends with the evader still inside, uncaught and the pursuers clear, the **pursuers win** (containment).
+- All four boats are identical (frozen plant).
+- Starting scenarios sweep the triangle side over roughly 3–8 m.
+- Capture R_c = 1.0 m and pursuer clearance R_PP = 1.5 m are unchanged; a pursuer collision is still a team loss.
+
+**Consequence:** escape enters the avoid function g = max(g_PP, g_esc), and the terminal condition becomes V(·,0) = g.
+Derivation and checks: `experiments/encirclement_game_20261208/` (task DR3).
+
+**Status:** Design only. No training.
+
+## 2026-12-12 — LG1 O1 resolved: 0.1 s block knots accepted for the 21D label search (owner)
+
+**Decision (owner, 2026-12-12: "Accept 0.1 s knots"):**
+
+- The 21D generator uses block knots of b = 5 steps (0.1 s) for both the team and the evader search.
+- This is despite the pre-registered G5 check failing. G5 compares knots with per-step search: the median was
+  0.043 m (limit ≤ 0.05) and the p95 was 0.177 m (limit ≤ 0.15).
+
+**Evidence:**
+
+- The knot labels were the better ones at 72/96 start-sides (higher y^E, lower y^P).
+- 40 search iterations left the p95 unchanged.
+- So the disagreement is mainly the 300-number per-step search under-optimising, not the knots losing plans.
+- Source: `experiments/lg1_generator_20261212/RESULTS.md`.
+
+**Recorded as an owner override of a failed check.** G5's verdict stays FAIL in the record and is not re-scored.
+
+**Status:** generator only. No training. P8 and the exploitability gate are unchanged.
+
+## 2026-12-12 — 21D label starts: containment-targeted share added (owner)
+
+**Decision (owner, 2026-12-12: "yes add the evader inside triangle starts to sampler"):**
+
+- 21D label starts are 70% "T" (E inside the triangle, pursuers clear, not captured) and 30% unchanged SD1.
+- Reason: 82% of SD1 starts were already decided at t = 0.
+- SD1 is not modified. The mix lives in `experiments/lg1_generator_20261212/sampler_contained.py`.
+
+**Checks:** C1–C6 pass. In the mix, 24.5% of starts are decided at t = 0. In the rung-0 trial, 17/64 starts were
+decided at t = 0, against 52/64 with SD1 alone.
+
+**Notes:** the 70/30 split is a default chosen by Claude, not by the owner. No training.

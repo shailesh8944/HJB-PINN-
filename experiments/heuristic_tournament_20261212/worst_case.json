@@ -1,0 +1,26 @@
+{
+ "scenario_GR": {
+  "win": 6,
+  "n": 30
+ },
+ "scenario_SE": {
+  "win": 13,
+  "n": 30
+ },
+ "scenario_SL": {
+  "win": 24,
+  "n": 30
+ },
+ "random_GR": {
+  "win": 93,
+  "n": 400
+ },
+ "random_SE": {
+  "win": 114,
+  "n": 400
+ },
+ "random_SL": {
+  "win": 106,
+  "n": 400
+ }
+}

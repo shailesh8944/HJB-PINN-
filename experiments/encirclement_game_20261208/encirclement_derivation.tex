@@ -1,0 +1,1042 @@
+% =====================================================================
+%  The ASV Encirclement Game: full derivation
+%  Three pursuers contain, one evader escapes (21-dimensional HJI game)
+%  Companion to DERIVATION.md (task DR3), DR2 (21D model), SD1 (sampler)
+%  Compile:  pdflatex encirclement_derivation.tex   (run twice for refs)
+% =====================================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{bm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\setlist{itemsep=2pt,topsep=4pt}
+\setlength{\parskip}{4pt}
+
+% ---------- theorem environments ----------
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+% ---------- an "intuition" box built only from standard packages ----------
+\newenvironment{intuition}
+  {\par\medskip\noindent\begin{minipage}{\linewidth}\color{black!80}
+   \hrule\smallskip\noindent\textbf{Intuition.}\ }
+  {\smallskip\hrule\end{minipage}\par\medskip}
+
+% ---------- notation macros ----------
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\xs}{\bm{x}}
+\newcommand{\p}{\bm{p}}
+\newcommand{\q}{\bm{q}}
+\newcommand{\vel}{\bm{\nu}}
+\newcommand{\tauv}{\bm{\tau}}
+\newcommand{\U}{\mathcal{U}}
+\newcommand{\Rot}{\mathbf{R}}
+\newcommand{\J}{\mathbf{J}}
+\newcommand{\M}{\mathbf{M}}
+\newcommand{\G}{\mathbf{G}}
+\newcommand{\A}{\mathbf{A}}
+\newcommand{\B}{\mathbf{B}}
+\newcommand{\ham}{\mathcal{H}}
+\newcommand{\Fmax}{F_{\max}}
+\newcommand{\Rc}{R_{c}}
+\newcommand{\Rpp}{R_{PP}}
+\newcommand{\gesc}{g_{\mathrm{esc}}}
+\newcommand{\gpp}{g_{PP}}
+\newcommand{\cross}{\times}
+\newcommand{\tbar}{\bar{\bm{\tau}}}
+\DeclareMathOperator{\sgn}{sign}
+\DeclareMathOperator{\softplus}{softplus}
+
+\title{\textbf{The ASV Encirclement Game}\\[4pt]
+\large Three pursuers contain, one evader escapes:\\
+a complete derivation of the 21-dimensional Hamilton--Jacobi--Isaacs formulation}
+\author{HJB-PINN project, Deep reachability}
+\date{8 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We derive, from first principles, the differential game in which three identical
+autonomous surface vessels (ASVs) try to capture or contain a fourth, identical
+vessel that starts at the centre of their equilateral triangle and tries to escape
+it. Starting from the dynamics of a single boat, we build a 21-dimensional relative
+state, write the win and loss conditions as signed distances, define the outcome of
+one play of the game, and derive the reach--avoid Hamilton--Jacobi--Isaacs (HJI)
+variational inequality that the value function satisfies. The Hamiltonian is solved
+in closed form, giving the optimal thrust of every boat, and the Isaacs condition is
+proved. We then construct a network parametrisation that satisfies the boundary
+conditions exactly, list the symmetries of the problem, and estimate the escape
+threshold by hand as a sanity check for the learned value. Every step is
+accompanied by a physical explanation.
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+% =====================================================================
+\section{The big picture}
+% =====================================================================
+
+We want a single function that answers, for every possible situation of the four
+boats:
+\begin{quote}
+\emph{If both sides play perfectly from here, who wins, and by how much?}
+\end{quote}
+This function is the \textbf{value function} $V(\xs,t)$. It carries two kinds of
+information:
+\begin{enumerate}
+\item \textbf{Its sign says who wins.} $V\le 0$: the pursuer team can guarantee a
+      win; $V>0$: the evader can guarantee an escape.
+\item \textbf{Its gradient says how to play.} The optimal thrust of every boat is an
+      explicit function of $\nabla V$ (Section~\ref{sec:hamiltonian}).
+\end{enumerate}
+
+The document builds $V$ step by step:
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Section & Content \\
+\midrule
+\ref{sec:onevessel}   & dynamics of one boat and its thrust set \\
+\ref{sec:relative}    & four boats in relative coordinates ($24\to21$ states) \\
+\ref{sec:targets}     & win/loss conditions as signed distances \\
+\ref{sec:outcome}     & the outcome of one play of the game \\
+\ref{sec:value}       & the value function \\
+\ref{sec:toy}         & a one-dimensional warm-up with numbers \\
+\ref{sec:hji}         & dynamic programming and the HJI equation \\
+\ref{sec:hamiltonian} & closed-form Hamiltonian and optimal thrusts \\
+\ref{sec:structure}   & a network structure that cannot break the rules \\
+\ref{sec:symmetry}    & symmetries \\
+\ref{sec:threshold}   & a hand estimate of the escape threshold \\
+\ref{sec:training}    & how a network learns $V$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{Notation}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}>{$}l<{$}p{11.2cm}@{}}
+\toprule
+\text{Symbol} & Meaning \\
+\midrule
+k\in\{1,2,3,E\} & boat index: pursuers $P_1,P_2,P_3$ and the evader $E$\\
+i,j & pursuer indices, $i,j\in\{1,2,3\}$\\
+\p_k=(x_k,y_k)^\top & position of boat $k$ in the world frame [m]\\
+\psi_k & heading of boat $k$ [rad]\\
+\vel_k=(u_k,v_k,r_k)^\top & body velocity: surge [m/s], sway [m/s], yaw rate [rad/s]\\
+\tauv_k=(\tau_{u,k},\tau_{r,k})^\top & control: surge force [N] and yaw moment [N\,m]\\
+\U\subset\R^2 & admissible thrust set, the same for every boat\\
+\Rot(\psi) & planar rotation $\begin{psmallmatrix}\cos\psi&-\sin\psi\\ \sin\psi&\cos\psi\end{psmallmatrix}$\\
+\J & rotation by $90^\circ$, $\J=\begin{psmallmatrix}0&-1\\1&0\end{psmallmatrix}$\\
+\bm a\cross\bm b & planar cross product $a_1b_2-a_2b_1$ (a scalar)\\
+\xs\in\R^{21} & game state (Section~\ref{sec:relative})\\
+t\in[0,T] & time; the game ends at the horizon $T$\\
+V(\xs,t) & value function\\
+\p_{\xs}=\nabla_{\xs}V & costate (gradient of the value)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{remark}[Conventions]
+We use the marine convention: $u,v,r$ denote \emph{velocities}, and $\tauv$ denotes
+the \emph{control}. Time runs forward, $t\in[0,T]$. The code uses
+$t\in[-T,0]$, i.e.\ time measured backwards from the end; the two are related by a
+shift of $T$ and all equations are identical in form.
+\end{remark}
+
+% =====================================================================
+\section{One vessel}\label{sec:onevessel}
+% =====================================================================
+
+\subsection{Kinematics: how velocity moves the boat}
+
+A boat measures its velocity in its own body frame (forward $u$, sideways $v$).
+Rotating into the world frame gives
+\begin{equation}\label{eq:kin}
+\dot{\p}_k=\Rot(\psi_k)\begin{pmatrix}u_k\\ v_k\end{pmatrix}
+=\begin{pmatrix}u_k\cos\psi_k-v_k\sin\psi_k\\ u_k\sin\psi_k+v_k\cos\psi_k\end{pmatrix},
+\qquad \dot\psi_k=r_k .
+\end{equation}
+
+\subsection{Kinetics: how thrust changes velocity}
+
+Newton's second law in the body frame (Fossen's manoeuvring model; in the frozen
+plant used by this project the Coriolis--centripetal terms are omitted) reads
+\begin{equation}\label{eq:newton}
+\M\,\dot{\vel}_k=-\bm d(\vel_k)+\begin{pmatrix}\tau_{u,k}\\0\\\tau_{r,k}\end{pmatrix},
+\qquad
+\M=\begin{pmatrix}M_{11}&0&0\\0&M_{22}&M_{23}\\0&M_{32}&M_{33}\end{pmatrix}.
+\end{equation}
+\begin{itemize}
+\item $\M$ is the rigid-body mass plus \emph{added mass} (the water dragged along with
+      the hull): $M_{11}=21.72$\,kg, $M_{22}=29.214$\,kg, $M_{33}=2.8632$\,kg\,m$^2$,
+      $M_{23}=M_{32}=0.762$\,kg\,m.
+\item $\bm d(\vel)=(X(\vel),Y(\vel),N(\vel))^\top$ is the identified polynomial
+      hydrodynamic damping. It opposes motion and grows with speed.
+\item The middle entry of the force vector is $0$: the two thrusters can push the
+      hull forward and turn it, but cannot push it sideways.
+\end{itemize}
+
+\paragraph{Inverting the mass matrix.}
+$\M$ is block diagonal: a $1\times1$ surge block and a $2\times2$ sway--yaw block.
+With $\Delta=M_{22}M_{33}-M_{23}M_{32}$,
+\begin{equation}
+\M^{-1}=\begin{pmatrix}\tfrac1{M_{11}}&0&0\\[2pt]
+0&\tfrac{M_{33}}{\Delta}&-\tfrac{M_{23}}{\Delta}\\[2pt]
+0&-\tfrac{M_{32}}{\Delta}&\tfrac{M_{22}}{\Delta}\end{pmatrix},
+\qquad \Delta=83.065 .
+\end{equation}
+Multiplying \eqref{eq:newton} by $\M^{-1}$ gives the \emph{control-affine} form
+used throughout:
+\begin{equation}\label{eq:affine}
+\boxed{\;\dot{\vel}_k=\bm f_0(\vel_k)+\G\,\tauv_k,\qquad
+\bm f_0(\vel)=-\M^{-1}\bm d(\vel),\qquad
+\G=\begin{pmatrix}\tfrac{1}{M_{11}}&0\\[2pt]0&-\tfrac{M_{23}}{\Delta}\\[2pt]0&\tfrac{M_{22}}{\Delta}\end{pmatrix}\;}
+\end{equation}
+Here $\G$ consists of the first and third columns of $\M^{-1}$, because the force
+vector has non-zero entries only in rows 1 and 3. Numerically
+$\G=\begin{psmallmatrix}0.04604&0\\0&-0.00917\\0&0.35170\end{psmallmatrix}$.
+
+\begin{intuition}
+Column 1 of $\G$: surge force changes only surge speed. Column 2: yaw moment mainly
+changes the turn rate ($M_{22}/\Delta$), and leaks slightly into sway
+($-M_{23}/\Delta$) because sway and yaw are coupled through the hull's added mass.
+\end{intuition}
+
+\subsection{The thrust set: from a diamond to an ellipse}
+
+Each boat has a port and a starboard thruster, $F_p,F_s\in[0,\Fmax]$ with
+$\Fmax=1.82\,g=17.848$\,N, mounted at lateral arm $a=0.21$\,m:
+\begin{equation}
+\tau_u=F_p+F_s,\qquad \tau_r=a\,(F_p-F_s).
+\end{equation}
+This linear map sends the square $[0,\Fmax]^2$ to a \textbf{diamond} in the
+$(\tau_u,\tau_r)$ plane with vertices $(0,0)$, $(2\Fmax,0)$ and $(\Fmax,\pm a\Fmax)$.
+In normalised coordinates $\xi=(\tau_u-\Fmax)/\Fmax$, $\eta=\tau_r/(a\Fmax)$ the
+diamond is $|\xi|+|\eta|\le1$; its largest inscribed circle has radius $1/\sqrt2$.
+Mapping back gives the \textbf{largest inscribed ellipse}:
+\begin{equation}\label{eq:U}
+\boxed{\;\U=\bigl\{\tbar+\A\bm w:\ \|\bm w\|\le1\bigr\},\qquad
+\tbar=\begin{pmatrix}\Fmax\\0\end{pmatrix},\qquad
+\A=\begin{pmatrix}\alpha_u&0\\0&\alpha_r\end{pmatrix},\;
+\alpha_u=\tfrac{\Fmax}{\sqrt2},\ \alpha_r=\tfrac{a\Fmax}{\sqrt2}\;}
+\end{equation}
+so $\alpha_u=12.62$\,N and $\alpha_r=2.650$\,N\,m.
+
+\begin{intuition}
+Why give up the corners of the diamond? A polygon has flat edges, so the optimal
+thrust can be non-unique or jump between vertices. The ellipse is strictly convex:
+the optimal thrust is always unique and has a closed formula
+(Section~\ref{sec:hamiltonian}). The price is a $\pi/4\approx79\%$ area fraction.
+\end{intuition}
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[scale=1.6]
+  \draw[->] (-0.3,0) -- (2.4,0) node[right] {$\tau_u$};
+  \draw[->] (0,-0.9) -- (0,0.9) node[above] {$\tau_r$};
+  \draw[thick] (0,0) -- (1,0.7) -- (2,0) -- (1,-0.7) -- cycle;
+  \draw[thick,blue] (1,0) ellipse ({1/sqrt(2)} and {0.7/sqrt(2)});
+  \fill (1,0) circle (0.025) node[below right] {$\tbar$};
+  \node[above] at (1,0.72) {$(\Fmax,a\Fmax)$};
+  \node[below] at (2,-0.03) {$2\Fmax$};
+  \node[blue] at (1.95,0.55) {$\U$};
+\end{tikzpicture}
+\caption{Thrust diamond of two non-reversing thrusters and the inscribed ellipse
+$\U$ used as the admissible control set.}
+\end{figure}
+
+% =====================================================================
+\section{Four vessels in relative coordinates}\label{sec:relative}
+% =====================================================================
+
+\subsection{Why relative coordinates}
+
+Four boats with $(x,y,\psi,u,v,r)$ each give $24$ numbers. But translating or
+rotating the whole scene does not change who wins: only relative geometry matters.
+We therefore describe the scene \emph{as seen from $P_1$}: $P_1$ sits at the origin
+and points along the $x$-axis. This removes three numbers.
+
+For each other boat $j\in\{E,2,3\}$ define
+\begin{equation}\label{eq:relq}
+\q_j=\Rot(\psi_1)^\top(\p_j-\p_1),\qquad \theta_j=\psi_j-\psi_1 .
+\end{equation}
+$\q_j$ is the position of boat $j$ in $P_1$'s forward/left axes and $\theta_j$ its
+heading relative to $P_1$. The game state is
+\begin{equation}\label{eq:state}
+\xs=\bigl(\underbrace{\q_E,\q_2,\q_3}_{6},\ \underbrace{\theta_E,\theta_2,\theta_3}_{3},\
+\underbrace{\vel_1,\vel_2,\vel_3,\vel_E}_{12}\bigr)\in\R^{21}.
+\end{equation}
+
+\subsection{Deriving the relative motion}
+
+We need two identities.
+
+\begin{lemma}\label{lem:rot}
+For any angles,
+(i) $\dfrac{d}{dt}\Rot(\psi_1)^\top=-\dot\psi_1\,\J\,\Rot(\psi_1)^\top$, and
+(ii) $\Rot(\psi_1)^\top\Rot(\psi_j)=\Rot(\psi_j-\psi_1)$.
+\end{lemma}
+\begin{proof}
+(i) $\frac{d}{d\psi}\Rot(\psi)=\J\Rot(\psi)$, as differentiating each entry shows.
+Transposing, $\frac{d}{d\psi}\Rot(\psi)^\top=\Rot(\psi)^\top\J^\top=-\Rot(\psi)^\top\J$, and
+$\Rot^\top$ commutes with $\J$ (both are planar rotations). Apply the chain rule.
+(ii) Planar rotations compose by adding angles, and $\Rot(\psi)^\top=\Rot(-\psi)$.
+\end{proof}
+
+Differentiate \eqref{eq:relq} with the product rule:
+\begin{align}
+\dot\q_j
+&=\Bigl(\tfrac{d}{dt}\Rot(\psi_1)^\top\Bigr)(\p_j-\p_1)+\Rot(\psi_1)^\top(\dot\p_j-\dot\p_1)\nonumber\\
+&=-r_1\J\,\underbrace{\Rot(\psi_1)^\top(\p_j-\p_1)}_{\q_j}
+ +\Rot(\psi_1)^\top\Rot(\psi_j)\begin{pmatrix}u_j\\v_j\end{pmatrix}
+ -\Rot(\psi_1)^\top\Rot(\psi_1)\begin{pmatrix}u_1\\v_1\end{pmatrix}.\nonumber
+\end{align}
+Using Lemma~\ref{lem:rot}(ii) and $\Rot^\top\Rot=\mathbf I$:
+\begin{equation}\label{eq:qdot}
+\boxed{\;\dot\q_j=\underbrace{\Rot(\theta_j)\begin{pmatrix}u_j\\v_j\end{pmatrix}}_{\text{$j$'s own motion}}
+-\underbrace{\begin{pmatrix}u_1\\v_1\end{pmatrix}}_{\text{$P_1$ moving}}
+-\underbrace{r_1\J\q_j}_{\text{$P_1$ turning}},\qquad
+\dot\theta_j=r_j-r_1\;}
+\end{equation}
+In components, with $\q_j=(X_j,Y_j)$:
+$\dot X_j=u_j\cos\theta_j-v_j\sin\theta_j-u_1+r_1Y_j$ and
+$\dot Y_j=u_j\sin\theta_j+v_j\cos\theta_j-v_1-r_1X_j$.
+
+\begin{intuition}
+Term 1 is boat $j$'s own velocity, seen from $P_1$. Term 2: when $P_1$ moves
+forward, everything else appears to slide backwards. Term 3: when $P_1$ turns left,
+the world appears to swing right around it, and the farther away $j$ is, the faster
+it appears to move, since $\|\J\q_j\|=\|\q_j\|$.
+\end{intuition}
+
+\subsection{The full system}
+
+Collecting \eqref{eq:qdot} for $j\in\{E,2,3\}$ and \eqref{eq:affine} for all four boats:
+\begin{equation}\label{eq:full}
+\boxed{\;\dot\xs=\bm f(\xs,\tauv_1,\tauv_2,\tauv_3,\tauv_E)
+=\bm f_0(\xs)+\B_1\tauv_1+\B_2\tauv_2+\B_3\tauv_3+\B_E\tauv_E\;}
+\end{equation}
+where $\bm f_0$ collects all thrust-free terms (relative kinematics plus damping) and
+$\B_k\in\R^{21\times2}$ is zero except for a copy of $\G$ in the three rows of
+$\vel_k$.
+
+\begin{intuition}
+Each boat's thrust enters only its own velocity rows. This single structural fact is
+what makes the Hamiltonian separable and solvable in closed form
+(Section~\ref{sec:hamiltonian}).
+\end{intuition}
+
+% =====================================================================
+\section{Win and loss conditions as signed distances}\label{sec:targets}
+% =====================================================================
+
+Every condition is written as a function that is $\le0$ exactly when the condition
+holds, and whose magnitude is a distance in metres. Signed distances tell us not
+only \emph{whether} a condition holds but \emph{by how much}, which gives the value
+function slopes to follow.
+
+Pursuer positions in $P_1$'s frame are $\bm a=\q_1=\bm 0$, $\bm b=\q_2$, $\bm c=\q_3$;
+the evader is at $\bm e=\q_E$. Distances:
+\begin{equation}
+d_i=\|\bm e-\q_i\|\ (i=1,2,3),\qquad d_{ij}=\|\q_i-\q_j\| .
+\end{equation}
+
+\subsection{Capture: the target function $\ell$}
+\begin{equation}\label{eq:ell}
+\boxed{\;\ell(\xs)=\min(d_1,d_2,d_3)-\Rc,\qquad \Rc=1.0\text{ m}\;}
+\end{equation}
+$\ell\le0$: some pursuer is within $1$\,m of the evader (capture). $\ell=2$: the
+closest pursuer is $3$\,m away.
+
+\subsection{Pursuer collision: $\gpp$}
+\begin{equation}\label{eq:gpp}
+\gpp(\xs)=\Rpp-\min(d_{12},d_{13},d_{23}),\qquad \Rpp=1.5\text{ m}.
+\end{equation}
+$\gpp\le0$: every pair of pursuers is at least $1.5$\,m apart.
+
+\subsection{Escape: $\gesc$}
+
+For the edge from vertex $P$ to vertex $Q$, the signed distance of $\bm e$ from the
+edge's supporting line is
+\begin{equation}\label{eq:hPQ}
+h_{PQ}(\bm e)=\frac{(Q-P)\cross(\bm e-P)}{\|Q-P\|},
+\end{equation}
+positive if $\bm e$ lies to the left of the directed edge. Let
+$s=\sgn\bigl((\bm b-\bm a)\cross(\bm c-\bm a)\bigr)$, which is $+1$ when the vertices run
+anticlockwise and $-1$ when clockwise, so that $s\,h$ is positive on the inner side
+of every edge. Define
+\begin{equation}\label{eq:gesc}
+\boxed{\;\gesc(\xs)=-\min\bigl(s\,h_{ab},\ s\,h_{bc},\ s\,h_{ca}\bigr)\;}
+\end{equation}
+
+\begin{proposition}\label{prop:gesc}
+$\gesc\le0$ if and only if $\bm e$ lies in the closed triangle $\triangle abc$. Inside,
+$-\gesc$ is the distance from $\bm e$ to the nearest edge; outside, $\gesc$ is the
+distance past the most violated edge line.
+\end{proposition}
+\begin{proof}
+A triangle is the intersection of the three closed half-planes $\{s\,h\ge0\}$. Thus
+$\bm e$ is inside iff all three $s\,h\ge0$, i.e.\ iff $\min(s\,h)\ge0$, i.e.\ iff
+$\gesc\le0$. Each $|h_{PQ}|$ is the Euclidean distance to a line; inside the triangle
+the nearest line point lies on the edge segment, giving the distance claim.
+\end{proof}
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[scale=0.9]
+  \coordinate (A) at (0,0); \coordinate (B) at (5,0); \coordinate (C) at (2.5,4.33);
+  \draw[thick] (A) -- (B) -- (C) -- cycle;
+  \fill (A) circle (0.07) node[below left] {$P_1=\bm a$};
+  \fill (B) circle (0.07) node[below right] {$P_2=\bm b$};
+  \fill (C) circle (0.07) node[above] {$P_3=\bm c$};
+  \coordinate (E) at (2.5,1.443);
+  \fill[red] (E) circle (0.07) node[right,red] {$E$};
+  \draw[dashed,red] (E) -- (2.5,0) node[midway,left] {$r_{\mathrm{in}}$};
+  \draw[dotted] (A) circle (1); \draw[dotted] (B) circle (1); \draw[dotted] (C) circle (1);
+  \node at (0.2,1.25) {\small $\Rc$};
+  \node at (2.5,-0.55) {\small side $s$};
+\end{tikzpicture}
+\caption{The start configuration: pursuers on the corners of an equilateral triangle
+of side $s$, the evader at the centre at distance $r_{\mathrm{in}}=s/(2\sqrt3)$ from
+every edge. Dotted circles are the capture radii.}
+\end{figure}
+
+\paragraph{Degenerate triangles.} When the pursuers become collinear, $s$ flips sign.
+$\gesc$ remains continuous: at zero area all three edge lines coincide, and for any
+$\bm e$ off that line one edge has $\bm e$ on its outer side for either value of $s$,
+so $\min(s\,h)=-\operatorname{dist}(\bm e,\text{line})$ from both sides of the flip.
+
+\paragraph{Lipschitz continuity.} $\|\nabla_{\bm e}h_{PQ}\|=1$; moving a vertex by
+$\delta$ rotates the line about the other vertex and changes $h_{PQ}$ by at most
+$\|\bm e-P\|\,\delta/\|Q-P\|$. Where the game is still being played the pursuers are at
+least $\Rpp$ apart, so $\gesc$ is Lipschitz with constant at most $1+2D/\Rpp$, where
+$D$ is the largest vertex--evader distance. This is what the HJI theory requires.
+
+\subsection{The combined avoid function}
+\begin{equation}\label{eq:g}
+\boxed{\;g(\xs)=\max\bigl(\gpp(\xs),\ \gesc(\xs)\bigr)\;}
+\end{equation}
+The maximum of two functions is $\le0$ exactly when both are $\le0$. Hence
+\[
+g\le0\iff\text{pursuers mutually clear \textbf{and} the evader is still inside.}
+\]
+If $g>0$, the evader has already won (by escape, or by a pursuer collision).
+
+\begin{intuition}
+For a $5$\,m triangle with the evader at its centre, $\gesc=-r_{\mathrm{in}}=-1.44$\,m.
+As the evader drifts towards the gap between two pursuers, $\gesc$ rises towards $0$;
+it becomes positive the moment the evader crosses the line joining them.
+\end{intuition}
+
+\paragraph{Logic as arithmetic.} Throughout, with conditions encoded as ``$\le0$'':
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Logic & Operation & Reason\\
+\midrule
+$A$ \textbf{and} $B$ & $\max(a,b)\le0$ & both must be $\le0$\\
+$A$ \textbf{or} $B$ & $\min(a,b)\le0$ & one suffices\\
+for all $s$ & $\max_s$ & the worst instant must be $\le0$\\
+there exists $s$ & $\min_s$ & the best instant must be $\le0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% =====================================================================
+\section{One play of the game: the outcome}\label{sec:outcome}
+% =====================================================================
+
+Fix an initial state $\xs$ at time $t$ and fix the thrust histories of all four
+boats. The boats trace a trajectory $\xs(s)$, $s\in[t,T]$. The pursuers win in one
+of two ways.
+\begin{enumerate}[label=(\Alph*)]
+\item \textbf{Capture.} At some instant $s$, $\ell(\xs(s))\le0$, \emph{and} the game
+      was still on at every instant up to and including $s$: $g(\xs(r))\le0$ for all
+      $r\in[t,s]$.
+\item \textbf{Containment.} The game stays on until the end: $g(\xs(r))\le0$ for all
+      $r\in[t,T]$.
+\end{enumerate}
+Using the dictionary above, both become a single number.
+
+\begin{definition}[Outcome]
+\begin{equation}\label{eq:J}
+\boxed{\;J(\xs,t)=\min\Bigl\{\underbrace{\min_{s\in[t,T]}\max\Bigl(\ell(\xs(s)),\max_{r\in[t,s]}g(\xs(r))\Bigr)}_{\text{(A) capture at $s$ while contained}},\
+\underbrace{\max_{r\in[t,T]}g(\xs(r))}_{\text{(B) containment}}\Bigr\}\;}
+\end{equation}
+The pursuers win this play iff $J\le0$.
+\end{definition}
+
+This is Fisac et al.'s reach--avoid outcome with one addition, the containment term
+(B). Equivalently, it is the standard outcome with the target replaced by $-\infty$
+at the final instant.
+
+\paragraph{Event rules implied by \eqref{eq:J}.}
+\begin{itemize}
+\item Capture and escape at the same instant: evader wins (the interval $[t,s]$ is closed).
+\item Escape before capture: evader wins, even if a pursuer reaches the evader afterwards.
+\item Evader inside and uncaught at $T$, pursuers clear: pursuers win.
+\item Escape exactly at $T$: evader wins ($g>0$ at $T$).
+\item A pursuer collision at any time before capture or the end: evader wins.
+\end{itemize}
+
+\begin{example}[Five time steps]
+Values in metres:
+\begin{center}
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+$s$ & $\ell(s)$ & $g(s)$ & $\max_{r\le s}g$ & $\max(\ell,\max_{r\le s}g)$ & \\
+\midrule
+0 & $2.0$ & $-1.4$ & $-1.4$ & $2.0$ & \\
+1 & $1.1$ & $-0.9$ & $-0.9$ & $1.1$ & \\
+2 & $0.3$ & $-0.2$ & $-0.2$ & $0.3$ & \\
+3 & $-0.1$ & $-0.3$ & $-0.2$ & $\mathbf{-0.1}$ & captured while contained\\
+4 & $0.5$ & $0.4$ & $0.4$ & $0.5$ & \\
+\bottomrule
+\end{tabular}
+\end{center}
+Capture term $=\min(\text{last column})=-0.1$; containment term $=0.4$. Hence
+$J=\min(-0.1,0.4)=-0.1\le0$: \textbf{pursuers win}. The later escape at $s=4$ is
+irrelevant because capture came first.
+
+Now change $g(3)$ to $+0.1$ (escape at the same instant as capture). The running
+maximum becomes $0.1$ from $s=3$ onward, the capture term becomes
+$\max(-0.1,0.1)=0.1$, and $J=0.1>0$: \textbf{evader wins}.
+\end{example}
+
+\subsection{The outcome satisfies a one-step recursion}
+
+\begin{proposition}\label{prop:recursion}
+On a discrete time grid $t=t_0<t_1<\dots<t_n=T$, write $\ell_m=\ell(\xs(t_m))$,
+$g_m=g(\xs(t_m))$ and let $J_m$ be the outcome \eqref{eq:J} started at $t_m$. Then
+\begin{equation}\label{eq:Jrec}
+J_n=g_n,\qquad J_m=\max\bigl\{g_m,\ \min\{\ell_m,\ J_{m+1}\}\bigr\}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+\emph{Terminal step.} With one instant,
+$J_n=\min\{\max(\ell_n,g_n),g_n\}=g_n$, since $\min(\max(a,b),b)=b$.
+
+\emph{Inductive step.} Split off the first instant in each term of \eqref{eq:J}.
+The capture option at $s=t_m$ contributes $\max(\ell_m,g_m)$. Every other option
+(capture at a later $s$, or containment) contains $g_m$ inside its running maximum,
+so it has the form $\max(g_m,a)$, where $a$ ranges over exactly the options that
+define $J_{m+1}$. Since $\min_\alpha\max(g_m,a_\alpha)=\max(g_m,\min_\alpha a_\alpha)$,
+\[
+J_m=\min\bigl\{\max(\ell_m,g_m),\ \max(g_m,J_{m+1})\bigr\}
+=\max\bigl\{g_m,\ \min(\ell_m,J_{m+1})\bigr\},
+\]
+where the last step is the distributive law
+$\min(\max(a,c),\max(b,c))=\max(c,\min(a,b))$.
+\end{proof}
+
+\begin{intuition}
+Read \eqref{eq:Jrec} from the inside out: ``continue the game ($J_{m+1}$), unless
+capture is available now ($\min$ with $\ell_m$), but if the evader is already out, it
+has won ($\max$ with $g_m$).'' The only difference from a pure capture game is the
+terminal value, $g_n$ instead of $\max(\ell_n,g_n)$.
+\end{intuition}
+
+% =====================================================================
+\section{The value function}\label{sec:value}
+% =====================================================================
+
+In the real game the pursuer team chooses thrusts to make $J$ small and the
+evader chooses thrusts to make it large.
+
+\begin{definition}[Value]
+\begin{equation}\label{eq:V}
+\boxed{\;V(\xs,t)=\inf_{\gamma_P\in\Gamma_P(t)}\ \sup_{\tauv_E(\cdot)}\ J\bigl(\xs,t;\,\gamma_P[\tauv_E],\tauv_E\bigr)\;}
+\end{equation}
+\end{definition}
+\begin{itemize}
+\item The three pursuers are one \textbf{team} with joint control
+      $\tauv_P=(\tauv_1,\tauv_2,\tauv_3)\in\U^3$; they minimise.
+\item $\Gamma_P(t)$ is the set of \textbf{non-anticipative strategies} (Elliott--Kalton):
+      the team may react to the evader's thrust up to the present, never to its
+      future. This is the standard rigorous setting for differential games.
+\item The evader maximises over its thrust history $\tauv_E(\cdot)$.
+\end{itemize}
+
+\paragraph{Meaning.}
+\begin{itemize}
+\item $V(\xs,t)\le0$: whatever the evader does, the pursuers have a way to win from
+      $\xs$ with $T-t$ seconds left.
+\item $V(\xs,t)>0$: whatever the pursuers do, the evader can win.
+\item $|V|$ is a margin in metres: $V=-0.4$ means the pursuers win with $0.4$\,m to
+      spare.
+\end{itemize}
+
+\begin{proposition}[Universal bounds]\label{prop:bounds}
+For every $\xs$ and $t\le T$,
+\begin{equation}\label{eq:bounds}
+g(\xs)\ \le\ V(\xs,t)\ \le\ \max\bigl(\ell(\xs),g(\xs)\bigr),\qquad V(\xs,T)=g(\xs).
+\end{equation}
+\end{proposition}
+\begin{proof}
+For \emph{every} play: each term in \eqref{eq:J} contains $g(\xs(t))$ inside a
+maximum, so $J\ge g(\xs)$. Choosing $s=t$ in the capture term gives
+$J\le\max(\ell(\xs),g(\xs))$. Bounds that hold for every play hold for the inf--sup.
+At $t=T$ only one instant remains, and $J=g(\xs)$ by Proposition~\ref{prop:recursion}.
+\end{proof}
+
+\begin{intuition}
+The evader can never do worse than ``already out'' (lower bound), and the pursuers
+can never do better than ``capture right now'' (upper bound). These bounds do not
+depend on the dynamics at all, which is why we can hard-code them into the network
+(Section~\ref{sec:structure}).
+\end{intuition}
+
+% =====================================================================
+\section{A one-dimensional warm-up}\label{sec:toy}
+% =====================================================================
+
+Before the 21-dimensional equation, here is the same machinery in one dimension,
+where everything can be checked by hand.
+
+\paragraph{Game.} Let $x\ge0$ be the distance between a pursuer and an evader on a
+line, with $\dot x=b-a$, pursuer speed $a\in[0,1]$, evader speed $b\in[0,\beta]$,
+$\beta<1$. Capture when $x\le R$: $\ell(x)=x-R$. No avoid set.
+
+\paragraph{Guess.} Both play flat out ($a=1$, $b=\beta$), so the gap closes at
+$1-\beta$, and the closest approach is at the end:
+\begin{equation}
+V(x,t)=\min\bigl\{\,x-R,\ \ x-R-(1-\beta)(T-t)\,\bigr\}=x-R-(1-\beta)(T-t).
+\end{equation}
+
+\paragraph{Check the HJI equation.} The costate is $p=\partial_xV=1$, so the
+Hamiltonian is
+\[
+H(x,p)=\min_{a\in[0,1]}\max_{b\in[0,\beta]}p\,(b-a)=\beta-1 .
+\]
+Then $\partial_tV+H=(1-\beta)+(\beta-1)=0$ \checkmark, and $V\le\ell$ \checkmark.
+Numerically, with $R=1$, $\beta=0.5$, $T-t=4$\,s, a start at $x=2.5$ gives
+$V=2.5-1-0.5\cdot4=-0.5$: capture with $0.5$\,m to spare.
+
+\begin{intuition}
+$p=\partial_xV$ says ``one extra metre of gap is worth one metre of margin''. The
+Hamiltonian is the rate at which $V$ changes when both sides push hardest, and
+$\partial_tV+H=0$ says that under optimal play nobody gains anything as time passes:
+the value is conserved along optimal trajectories. The 21D game is exactly this,
+with a 21-dimensional $p$ and the min/max taken over ellipses.
+\end{intuition}
+
+% =====================================================================
+\section{Dynamic programming and the HJI equation}\label{sec:hji}
+% =====================================================================
+
+\subsection{One step of thinking}
+
+Apply the recursion \eqref{eq:Jrec} under optimal play over a short step $\delta$.
+At $(\xs,t)$ the pursuer team chooses first in the inner min--max, the evader replies:
+\begin{equation}\label{eq:dpp}
+V(\xs,t)=\max\Bigl\{g(\xs),\ \min\Bigl\{\ell(\xs),\
+\min_{\tauv_P\in\U^3}\max_{\tauv_E\in\U}V\bigl(\xs+\delta\bm f,\ t+\delta\bigr)\Bigr\}\Bigr\}+o(\delta).
+\end{equation}
+\begin{itemize}
+\item $\max\{g,\cdot\}$: if the evader is already out, that floor holds.
+\item $\min\{\ell,\cdot\}$: if capture is available now, the pursuers take it.
+\item $\min\max V(\text{next})$: otherwise, best joint pursuer thrust against the
+      evader's best reply, then continue.
+\end{itemize}
+
+\subsection{Letting the step shrink}
+
+Where neither $\ell$ nor $g$ is active (``free play''), Taylor-expand:
+\[
+V(\xs+\delta\bm f,t+\delta)=V(\xs,t)+\delta\bigl(\partial_tV+\nabla_{\xs}V\cdot\bm f\bigr)+o(\delta).
+\]
+Substituting into \eqref{eq:dpp}, cancelling $V$, dividing by $\delta$ and letting
+$\delta\to0$:
+\begin{equation}
+\partial_tV+\ham(\xs,\nabla_{\xs}V)=0,
+\end{equation}
+with the \textbf{Hamiltonian}
+\begin{equation}\label{eq:ham}
+\boxed{\;\ham(\xs,\p)=\min_{\tauv_1,\tauv_2,\tauv_3\in\U}\ \max_{\tauv_E\in\U}\ \p\cdot\bm f(\xs,\tauv_1,\tauv_2,\tauv_3,\tauv_E)\;}
+\end{equation}
+where $\p=\nabla_{\xs}V$ is the \textbf{costate}.
+
+\begin{intuition}
+$\p\cdot\bm f$ is the instantaneous rate of change of $V$ along the motion. The
+pursuers steer to make $V$ fall fastest, the evader to make it rise fastest. $\ham$ is
+that rate under best play, and $\partial_tV+\ham=0$ says $V$ is constant along optimal
+trajectories, exactly as in the 1D warm-up.
+\end{intuition}
+
+\subsection{The three regions and the variational inequality}
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Region & What holds & Condition\\
+\midrule
+Free play & $g<V<\ell$ & $\partial_tV+\ham=0$\\
+Capture available & $V=\ell$ & $\partial_tV+\ham\ge0$ (continuing is no better than capturing)\\
+Evader already won & $V=g$ & $\min\{\partial_tV+\ham,\ \ell-V\}\le0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+All three are captured by one line.
+
+\begin{theorem}[Reach--avoid HJI with containment]\label{thm:hji}
+$V$ is the unique bounded, uniformly continuous viscosity solution of
+\begin{equation}\label{eq:hji}
+\boxed{\;\max\Bigl\{\min\bigl\{\partial_tV+\ham(\xs,\nabla_{\xs}V),\ \ell(\xs)-V\bigr\},\ g(\xs)-V\Bigr\}=0,
+\quad t<T,\qquad V(\xs,T)=g(\xs)\;}
+\end{equation}
+\end{theorem}
+
+\begin{proof}[Argument]
+For $t<T$ this is Theorem~3.7 of Fisac et al.\ (2015), obtained from the dynamic
+programming principle \eqref{eq:dpp} in the usual viscosity sense. Their hypotheses
+hold: $\bm f$ is Lipschitz on the bounded state box and continuous in the controls,
+$\U$ is compact, and $\ell,g$ are Lipschitz where the game is played (Section
+\ref{sec:targets}). The terminal condition $V(\cdot,T)=g$ comes from
+Proposition~\ref{prop:bounds}. Our game is Fisac's with a time-dependent target
+($\ell$ for $t<T$, $-\infty$ at $t=T$); the same dynamic programming argument applies.
+This last step is argued here, not separately proved.
+\end{proof}
+
+\paragraph{Checking each region in \eqref{eq:hji}.}
+\begin{itemize}
+\item Free play: $\min\{0,\ \text{positive}\}=0$ and $g-V<0$, so the maximum is $0$.
+\item Capture available: $V=\ell$, so $\min\{\ge0,\ 0\}=0$ and $g-V\le0$, so $0$.
+\item Evader already won: $V=g$, so $g-V=0$ and the inner part is $\le0$, so $0$.
+\end{itemize}
+
+\begin{remark}[Why the terminal condition is $g$]
+At $t=T$ there is no time left to play. If $g\le0$ the evader is still inside and the
+pursuers are clear, which is containment, a pursuer win; if $g>0$ the evader has won.
+In a pure capture game (no containment) the terminal condition would be
+$\max(\ell,g)$.
+\end{remark}
+
+% =====================================================================
+\section{Solving the Hamiltonian: optimal thrusts}\label{sec:hamiltonian}
+% =====================================================================
+
+\subsection{Separation into one term per boat}
+
+By \eqref{eq:full}, $\p\cdot\bm f=\p\cdot\bm f_0+\sum_k\p\cdot\B_k\tauv_k$. Since $\B_k$
+has $\G$ in the rows of $\vel_k$ and zeros elsewhere,
+$\p\cdot\B_k\tauv_k=\p_{\vel_k}^\top\G\,\tauv_k=\bm c_k\cdot\tauv_k$ with
+\begin{equation}\label{eq:ck}
+\boxed{\;\bm c_k=\G^\top\p_{\vel_k}
+=\begin{pmatrix}\dfrac{p_{u_k}}{M_{11}}\\[8pt]\dfrac{M_{22}\,p_{r_k}-M_{23}\,p_{v_k}}{\Delta}\end{pmatrix},
+\qquad p_{u_k}=\frac{\partial V}{\partial u_k},\ \text{etc.}\;}
+\end{equation}
+
+\begin{intuition}
+$c_{k,0}$ is the change in $V$ per newton of extra surge thrust on boat $k$;
+$c_{k,1}$ is the change in $V$ per newton-metre of extra yaw moment. So $\bm c_k$ is
+the direction in boat $k$'s thrust plane in which $V$ increases fastest.
+\end{intuition}
+
+Because the sum is separable, each min and max can be taken on its own:
+\begin{equation}\label{eq:hamsplit}
+\ham(\xs,\p)=\p\cdot\bm f_0(\xs)+\sum_{i=1}^3\min_{\tauv_i\in\U}\bm c_i\cdot\tauv_i
++\max_{\tauv_E\in\U}\bm c_E\cdot\tauv_E .
+\end{equation}
+
+The thrust-free part, written out, is
+\begin{equation}
+\p\cdot\bm f_0=\sum_{j\in\{E,2,3\}}\Bigl[\p_{\q_j}\cdot\Bigl(\Rot(\theta_j)\begin{psmallmatrix}u_j\\v_j\end{psmallmatrix}
+-\begin{psmallmatrix}u_1\\v_1\end{psmallmatrix}-r_1\J\q_j\Bigr)+p_{\theta_j}(r_j-r_1)\Bigr]
++\sum_{k}\p_{\vel_k}\cdot\bm f_0(\vel_k).
+\end{equation}
+
+\subsection{The support function of an ellipse}
+
+\begin{lemma}\label{lem:support}
+For $\U$ in \eqref{eq:U} and any $\bm c\in\R^2$, with $\rho(\bm c)=\|\A\bm c\|=\sqrt{\alpha_u^2c_0^2+\alpha_r^2c_1^2}$,
+\[
+\min_{\tauv\in\U}\bm c\cdot\tauv=\bm c\cdot\tbar-\rho(\bm c),\qquad
+\max_{\tauv\in\U}\bm c\cdot\tauv=\bm c\cdot\tbar+\rho(\bm c),
+\]
+attained (for $\bm c\neq\bm 0$) uniquely at $\tauv=\tbar\mp\A^2\bm c/\rho(\bm c)$.
+\end{lemma}
+\begin{proof}
+Write $\tauv=\tbar+\A\bm w$. Then $\bm c\cdot\tauv=\bm c\cdot\tbar+(\A\bm c)\cdot\bm w$
+($\A$ is symmetric). By Cauchy--Schwarz, over $\|\bm w\|\le1$ the second term lies in
+$[-\|\A\bm c\|,\|\A\bm c\|]$, with equality iff $\bm w=\mp\A\bm c/\|\A\bm c\|$. Then
+$\tauv=\tbar\mp\A^2\bm c/\rho$.
+\end{proof}
+
+\subsection{Optimal thrusts and the closed-form Hamiltonian}
+
+Applying Lemma~\ref{lem:support} to \eqref{eq:hamsplit}, the pursuers minimise and the
+evader maximises:
+\begin{align}
+\tauv_i^*&=\tbar-\frac{\A^2\bm c_i}{\rho(\bm c_i)}
+=\begin{pmatrix}\Fmax-\alpha_u^2c_{i,0}/\rho_i\\ -\alpha_r^2c_{i,1}/\rho_i\end{pmatrix},
+\quad i=1,2,3,\label{eq:taup}\\
+\tauv_E^*&=\tbar+\frac{\A^2\bm c_E}{\rho(\bm c_E)}
+=\begin{pmatrix}\Fmax+\alpha_u^2c_{E,0}/\rho_E\\ \alpha_r^2c_{E,1}/\rho_E\end{pmatrix},\label{eq:taue}
+\end{align}
+and
+\begin{equation}\label{eq:hamclosed}
+\boxed{\;\ham(\xs,\p)=\p\cdot\bm f_0(\xs)+\sum_{i=1}^3\bigl(\Fmax c_{i,0}-\rho(\bm c_i)\bigr)
++\bigl(\Fmax c_{E,0}+\rho(\bm c_E)\bigr)\;}
+\end{equation}
+
+\begin{intuition}
+Every pursuer pushes its thrust \emph{against} the direction that would raise $V$;
+the evader pushes \emph{along} it. Both always use full authority (the boundary of
+the ellipse); the only thing they choose is the direction. For example, if more
+port yaw moment on the evader would raise $V$ ($c_{E,1}>0$), the evader turns to port
+with the full available moment.
+\end{intuition}
+
+\begin{remark}[Smoothing in the code]
+$\rho$ is not differentiable at $\bm c=\bm 0$. The implementation uses
+$\rho_\varepsilon=\sqrt{\alpha_u^2c_0^2+\alpha_r^2c_1^2+\varepsilon}$ with
+$\varepsilon=10^{-6}$, which changes $\ham$ by at most $4\sqrt\varepsilon=4\times10^{-3}$
+(four boats).
+\end{remark}
+
+\subsection{The Isaacs condition}
+
+\begin{proposition}
+The upper and lower Hamiltonians coincide:
+$\min_{\tauv_P}\max_{\tauv_E}\p\cdot\bm f=\max_{\tauv_E}\min_{\tauv_P}\p\cdot\bm f$.
+Hence the upper and lower values of the game coincide, and $V$ is well defined
+regardless of which side is given the informational advantage.
+\end{proposition}
+\begin{proof}
+$\p\cdot\bm f=\alpha(\tauv_P)+\beta(\tauv_E)+\text{const}$, a sum of a term depending
+only on the pursuers' thrust and one depending only on the evader's. For such sums,
+$\min_a\max_b(\alpha(a)+\beta(b))=\min_a\alpha(a)+\max_b\beta(b)=\max_b\min_a(\alpha(a)+\beta(b))$.
+\end{proof}
+
+\begin{intuition}
+\emph{How the team coordinates.} Pursuer $i$'s thrust depends only on its own $\bm c_i$, which comes from
+$\partial V/\partial\vel_i$. But $V$ depends on all 21 states, so
+$\partial V/\partial\vel_2$ already ``knows'' where $P_1$, $P_3$ and $E$ are.
+Coordination is not a separate rule: it lives inside the shared function $V$.
+Three copies of a one-on-one value function could not produce it.
+\end{intuition}
+
+% =====================================================================
+\section{A network structure that cannot break the rules}\label{sec:structure}
+% =====================================================================
+
+Proposition~\ref{prop:bounds} gives facts valid for \emph{every} state and
+\emph{any} dynamics: $V\ge g$, $V\le\max(\ell,g)$ and $V(\cdot,T)=g$. We build them in.
+The network outputs $N_\theta(\xs,t)\ge0$ (through a softplus), and we set
+\begin{equation}\label{eq:struct}
+\boxed{\;V_\theta(\xs,t)=\max\Bigl\{g(\xs),\ \min\bigl\{\ell(\xs),\ g(\xs)+(T-t)\,N_\theta(\xs,t)\bigr\}\Bigr\},
+\qquad N_\theta=\softplus(\cdot)\ge0\;}
+\end{equation}
+In the code's time convention ($t\le0$, horizon at $0$) the factor $(T-t)$ reads $(-t)$.
+
+\begin{proposition}\label{prop:struct}
+For every $N_\theta\ge0$: (i) $V_\theta(\xs,T)=g(\xs)$; (ii) $g\le V_\theta\le\max(\ell,g)$.
+(iii) Conversely, every function $V^\star$ with $g\le V^\star\le\max(\ell,g)$ is
+produced by some $N\ge0$.
+\end{proposition}
+\begin{proof}
+(i) At $t=T$: $\max\{g,\min\{\ell,g\}\}=g$. (ii) The outer maximum gives $V_\theta\ge g$;
+the inner minimum is $\le\ell$, so $V_\theta\le\max(g,\ell)$. (iii) For $t<T$ take
+$N=(V^\star-g)/(T-t)\ge0$. If $V^\star\le\ell$ then $\min\{\ell,V^\star\}=V^\star\ge g$,
+so $V_\theta=V^\star$. If $V^\star>\ell$ then necessarily $V^\star=g$ (it lies in
+$[g,\max(\ell,g)]$ with $V^\star>\ell$), so $N=0$ and $V_\theta=\max\{g,\min\{\ell,g\}\}=g$.
+\end{proof}
+
+\begin{intuition}
+With no time left the outcome is just ``contained or not'' ($V=g$). With $T-t$
+seconds left, the evader can push the outcome up from $g$, by working towards a gap,
+at roughly $N$ metres per second of remaining time, but never above $\ell$, because a
+pursuer would capture it first. The network only has to learn \emph{how much time
+helps the evader}; the hard rules are built in.
+\end{intuition}
+
+% =====================================================================
+\section{Symmetries}\label{sec:symmetry}
+% =====================================================================
+
+All boats are identical, and the identified damping $\bm d$ has the port/starboard
+parity $X$ even, $Y,N$ odd in $(v,r)$. Two families of transformations leave the
+game unchanged.
+
+\paragraph{Mirror $S$ (port $\leftrightarrow$ starboard).}
+\[
+S:\ (X_j,Y_j)\mapsto(X_j,-Y_j),\quad \theta_j\mapsto-\theta_j,\quad
+(u_k,v_k,r_k)\mapsto(u_k,-v_k,-r_k),\quad (\tau_{u,k},\tau_{r,k})\mapsto(\tau_{u,k},-\tau_{r,k}).
+\]
+$S$ maps $\U$ to itself, commutes with the dynamics, and preserves all distances.
+
+\paragraph{Pursuer relabellings.}
+\begin{itemize}
+\item $\sigma$ (swap $P_2\leftrightarrow P_3$): swap $\q_2\leftrightarrow\q_3$,
+      $\theta_2\leftrightarrow\theta_3$, $\vel_2\leftrightarrow\vel_3$. No change of frame.
+\item $\Pi$ (swap $P_1\leftrightarrow P_2$): the reference boat changes, so positions are
+      re-expressed in $P_2$'s frame:
+\[
+\q_E'=\Rot(\theta_2)^\top(\q_E-\q_2),\quad
+\q_2'=-\Rot(\theta_2)^\top\q_2,\quad
+\q_3'=\Rot(\theta_2)^\top(\q_3-\q_2),
+\]
+\[
+\theta_E'=\theta_E-\theta_2,\quad \theta_2'=-\theta_2,\quad \theta_3'=\theta_3-\theta_2,\quad
+\vel_1\leftrightarrow\vel_2 .
+\]
+\end{itemize}
+$\sigma$ and $\Pi$ generate all $3!=6$ orderings of the pursuers. With the mirror,
+the symmetry group has $2\times6=12$ elements, and
+\begin{equation}
+V(\Phi\,\xs,t)=V(\xs,t)\qquad\text{for all 12 transformations }\Phi .
+\end{equation}
+
+\paragraph{Uses.}
+\begin{itemize}
+\item \textbf{Tests:} a trained network must give equal values on mirrored and relabelled states.
+\item \textbf{Data:} each training state yields eleven more for free.
+\item \textbf{Start scenarios:} the triangle start is invariant under rotation by
+      $120^\circ$ (a relabelling) and under reflection, so evader headings in
+      $[0^\circ,60^\circ]$ cover every case.
+\end{itemize}
+
+% =====================================================================
+\section{Intuition by hand: the escape threshold}\label{sec:threshold}
+% =====================================================================
+
+Before trusting a network, ask what a simple calculation predicts.
+
+\paragraph{Simplified model.} Treat the boats as points with the same top speed
+$v$, able to change velocity instantly. The triangle has side $s$.
+\begin{itemize}
+\item Distance from the centre to the midpoint of an edge (the inradius):
+      $r_{\mathrm{in}}=s/(2\sqrt3)\approx0.289\,s$.
+\item Distance from a vertex to the midpoint of an adjacent edge: $s/2$.
+\end{itemize}
+
+\paragraph{Strategies.} The evader runs straight to the midpoint of an edge, the
+point farthest from both pursuers guarding that gap. Those two pursuers run to the
+same point.
+
+\paragraph{Race.} The evader arrives after $t^*=r_{\mathrm{in}}/v$. In that time each
+pursuer also covers $r_{\mathrm{in}}$, so it is still
+\[
+\frac s2-r_{\mathrm{in}}=s\Bigl(\frac12-\frac1{2\sqrt3}\Bigr)\approx0.211\,s
+\]
+from the exit point. Capture requires this to be at most $\Rc$:
+\begin{equation}\label{eq:threshold}
+\boxed{\;s\le s^*=\frac{\Rc}{\tfrac12-\tfrac1{2\sqrt3}}=(3+\sqrt3)\,\Rc\approx4.73\text{ m}\;}
+\end{equation}
+
+\paragraph{Prediction.} $s<4.7$\,m: the pursuers close the gap in time, so $V<0$ at
+the start. $s>4.7$\,m: the evader slips out, so $V>0$.
+
+\paragraph{What real boats change.}
+\begin{itemize}
+\item Everyone starts at rest and must accelerate; drag caps the top speed.
+\item Turning takes time, which is why the evader's heading matters. At heading
+      $0^\circ$ the evader faces $P_1$ and the nearest gap is $60^\circ$ away, so it
+      must turn first; at $60^\circ$ it already faces a gap, its best case.
+\end{itemize}
+The true threshold will therefore move, likely upward at heading $0^\circ$ (bad for the
+evader) and downward at $60^\circ$. A trained $V$ should reproduce this pattern; if it
+predicts escape from a $3$\,m triangle, something is wrong. The start sweep
+$s\in\{3,\dots,8\}$\,m with headings $\{0,15,30,45,60\}^\circ$ brackets the estimate
+on both sides. At the start, $\ell=s/\sqrt3-\Rc$, $\gpp=\Rpp-s$ and
+$\gesc=-s/(2\sqrt3)$.
+
+% =====================================================================
+\section{How a network learns $V$}\label{sec:training}
+% =====================================================================
+
+A neural network enters through the structure \eqref{eq:struct}. Training minimises
+a weighted sum of two losses.
+
+\paragraph{1. HJI residual.} At sampled $(\xs,t)$, compute $\partial_tV_\theta$ and
+$\nabla_{\xs}V_\theta$ by automatic differentiation, evaluate $\ham$ in closed form
+\eqref{eq:hamclosed}, and penalise the left-hand side of \eqref{eq:hji}:
+\begin{equation}
+\mathcal L_{\mathrm{HJI}}=\mathbb E_{(\xs,t)}\Bigl[\max\bigl\{\min\{\partial_tV_\theta+\ham(\xs,\nabla V_\theta),\ \ell-V_\theta\},\ g-V_\theta\bigr\}^2\Bigr].
+\end{equation}
+The sampler concentrates points near $\ell\approx0$, $\gpp\approx0$, $\gesc\approx0$ and on
+the kink surfaces where two pursuers are equally close.
+
+\paragraph{2. Labels.} For selected states, compute an approximate value
+$\hat V(\xs,t)$ directly, by rolling out the pursuer team's best response against the
+evader's best response and evaluating $J$ in \eqref{eq:J}:
+\begin{equation}
+\mathcal L_{\mathrm{label}}=\mathbb E\bigl[(V_\theta-\hat V)^2\bigr],\qquad
+\mathcal L=\mathcal L_{\mathrm{HJI}}+\lambda\,\mathcal L_{\mathrm{label}} .
+\end{equation}
+
+\paragraph{Why labels are necessary.} The project's 9D experiments showed that the
+residual can be nearly zero while $V$ is wrong: many functions satisfy
+\eqref{eq:hji} approximately in a local sense, and nothing in the residual pins down
+the correct one. Labels anchor it. The horizon is therefore grown one second at a
+time (a horizon ladder), each rung needing labels before acceptance, and the final
+test is \textbf{exploitability} (can a best-responding opponent beat the learned
+policy?), not a small residual.
+
+% =====================================================================
+\section{Summary}
+% =====================================================================
+
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{@{}p{2.6cm}p{12.4cm}@{}}
+\toprule
+State & $\xs=(\q_E,\q_2,\q_3,\theta_E,\theta_2,\theta_3,\vel_1,\vel_2,\vel_3,\vel_E)\in\R^{21}$, in $P_1$'s frame\\
+Dynamics & $\dot\xs=\bm f_0(\xs)+\sum_k\B_k\tauv_k$, $\ \tauv_k\in\U=\{\tbar+\A\bm w:\|\bm w\|\le1\}$\\
+Capture & $\ell=\min_i\|\q_E-\q_i\|-\Rc$ \hfill ($\le0$: captured)\\
+Avoid & $g=\max\bigl(\Rpp-\min_{i<j}\|\q_i-\q_j\|,\ \gesc\bigr)$ \hfill ($\le0$: game still on)\\
+Outcome & $J=\min\bigl\{\min_s\max(\ell(s),\max_{r\le s}g(r)),\ \max_rg(r)\bigr\}$ \hfill ($\le0$: pursuers win)\\
+Value & $V(\xs,t)=\inf_{\gamma_P}\sup_{\tauv_E}J$\\
+HJI & $\max\{\min\{\partial_tV+\ham,\ \ell-V\},\ g-V\}=0$, $\ V(\xs,T)=g(\xs)$\\
+Hamiltonian & $\ham=\p\cdot\bm f_0+\sum_i(\Fmax c_{i,0}-\|\A\bm c_i\|)+(\Fmax c_{E,0}+\|\A\bm c_E\|)$, $\ \bm c_k=\G^\top\p_{\vel_k}$\\
+Controls & $\tauv_i^*=\tbar-\A^2\bm c_i/\|\A\bm c_i\|$, $\ \tauv_E^*=\tbar+\A^2\bm c_E/\|\A\bm c_E\|$\\
+Network & $V_\theta=\max\{g,\ \min\{\ell,\ g+(T-t)N_\theta\}\}$, $\ N_\theta\ge0$\\
+Threshold & point-mass estimate $s^*=(3+\sqrt3)\Rc\approx4.73$\,m\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% =====================================================================
+\begin{thebibliography}{9}
+\bibitem{fisac2015}
+J.~F.~Fisac, M.~Chen, C.~J.~Tomlin, S.~S.~Sastry,
+``Reach-avoid problems with time-varying dynamics, targets and constraints,''
+\emph{Proc.\ HSCC}, 2015.
+\bibitem{mitchell2005}
+I.~M.~Mitchell, A.~M.~Bayen, C.~J.~Tomlin,
+``A time-dependent Hamilton--Jacobi formulation of reachable sets for continuous
+dynamic games,'' \emph{IEEE Trans.\ Automatic Control}, 50(7), 2005.
+\bibitem{evans1984}
+L.~C.~Evans, P.~E.~Souganidis,
+``Differential games and representation formulas for solutions of
+Hamilton--Jacobi--Isaacs equations,'' \emph{Indiana Univ.\ Math.\ J.}, 33(5), 1984.
+\bibitem{bansal2021}
+S.~Bansal, C.~J.~Tomlin,
+``DeepReach: A deep learning approach to high-dimensional reachability,''
+\emph{Proc.\ IEEE ICRA}, 2021.
+\bibitem{fossen2011}
+T.~I.~Fossen, \emph{Handbook of Marine Craft Hydrodynamics and Motion Control},
+Wiley, 2011.
+\bibitem{isaacs1965}
+R.~Isaacs, \emph{Differential Games}, Wiley, 1965.
+\end{thebibliography}
+
+\end{document}

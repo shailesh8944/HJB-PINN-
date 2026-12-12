@@ -1,0 +1,24 @@
+{
+ "e": {
+  "n_big": 0,
+  "knots_better_in_big": 0,
+  "mean_knots": 2.1841152641175126,
+  "mean_step": 2.1651172135513757,
+  "mean_step_sigma_x_sqrt5": 2.161156889072584,
+  "med_abs_knots_vs_step": 8.053970450383474e-05,
+  "med_abs_knots_vs_step_sqrt5": 8.053970450383474e-05,
+  "p95_knots_vs_step_sqrt5": 0.09292739650196703,
+  "step_sqrt5_better_than_step": 0
+ },
+ "p": {
+  "n_big": 10,
+  "knots_better_in_big": 10,
+  "mean_knots": 1.969202188640974,
+  "mean_step": 2.0728799317710864,
+  "mean_step_sigma_x_sqrt5": 2.0909961051800146,
+  "med_abs_knots_vs_step": 0.11796356323726176,
+  "med_abs_knots_vs_step_sqrt5": 0.13684457587595222,
+  "p95_knots_vs_step_sqrt5": 0.24284500973272335,
+  "step_sqrt5_better_than_step": 1
+ }
+}

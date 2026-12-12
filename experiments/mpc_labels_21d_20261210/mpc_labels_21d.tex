@@ -1,0 +1,472 @@
+% =====================================================================
+%  MPC-generated value labels for the 21D encirclement game (task LG1)
+%  Framing document: how the 9D MPC dataset method carries over to
+%  three pursuers and one evader.  Design only - no training.
+%  Builds on: DR2 (21D model), DR3 (encirclement game), SD1 (sampler),
+%  and the 9D generator experiments/madr_3s_20261108/source/mpc_dataset.py
+%  Compile:  pdflatex mpc_labels_21d.tex   (run twice for refs)
+% =====================================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{bm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\setlist{itemsep=2pt,topsep=4pt}
+\setlength{\parskip}{4pt}
+
+\theoremstyle{plain}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[proposition]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[proposition]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\z}{\bm{z}}
+\newcommand{\w}{\bm{w}}
+\newcommand{\tauv}{\bm{\tau}}
+\newcommand{\vel}{\bm{\nu}}
+\newcommand{\q}{\bm{q}}
+\newcommand{\M}{\mathbf{M}}
+\newcommand{\G}{\mathbf{G}}
+\newcommand{\tbar}{\bar{\bm{\tau}}}
+\newcommand{\Fmax}{F_{\max}}
+\newcommand{\Rc}{R_{c}}
+\newcommand{\Rpp}{R_{PP}}
+\newcommand{\gesc}{g_{\mathrm{esc}}}
+\newcommand{\gpp}{g_{PP}}
+\newcommand{\proj}{\Pi}
+\newcommand{\Vth}{V_{\theta}}
+
+\title{\textbf{MPC-generated value labels for the 21D encirclement game}\\[4pt]
+\large Framing the three-pursuer, one-evader dataset the way the 9D dataset was framed}
+\author{HJB-PINN project --- task LG1 (design only)}
+\date{10 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In the 9D one-pursuer, one-evader game, the HJI residual alone did not recover the value function. What worked was
+training on value labels produced by model-predictive (MPC) best-response search, climbed one short horizon at a
+time. This document sets out the same method for the 21D encirclement game of task DR3 (three pursuers contain, one
+evader escapes). It defines the trajectory outcome used as the MPC score, the two best-response problems that
+bracket the value, the control parameterisation and team search, the suffix labels, how the opponents are
+bootstrapped from the 9D network, the horizon ladder, and checks for the generator whose pass criteria are fixed
+before anything is run. No data have been generated and nothing has been trained. Every label described here is an
+approximate best-response outcome, not a certified value.
+\end{abstract}
+
+\tableofcontents
+
+% =====================================================================
+\section{What carries over from 9D and what changes}\label{sec:overview}
+
+The 9D generator \texttt{mpc\_dataset.py} does four things: (i) roll the plant forward under a candidate control
+sequence for one player while the other plays the frozen network's feedback; (ii) score the rollout by its game
+outcome; (iii) improve the sequence by Gaussian random search; (iv) turn every state on the winning path into a
+labelled training row. All four carry over. Table~\ref{tab:diff} lists what changes.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}p{3.3cm}p{5.4cm}p{6.0cm}@{}}
+\toprule
+ & \textbf{9D (1P1E, done)} & \textbf{21D (3P1E, this design)} \\
+\midrule
+State & $x\in\R^9$: $(X,Y,\theta,\vel_P,\vel_E)$ & $\z\in\R^{21}$: DR2 \S1, in P1's body frame \\
+Who wins & capture: $\ell\le 0$ & capture before escape, or containment at time-out \\
+Terminal value & $V(\cdot,0)=\ell$ & $V(\cdot,0)=g=\max(\gpp,\gesc)$ \\
+Trajectory score & $\min_k \ell_k$ & reach--avoid recursion, Eq.~\eqref{eq:recursion} \\
+Controls searched & 2 per step (one boat) & evader 2 per step; pursuer team 6 per step \\
+Search & Gaussian shooting & evader: unchanged; team: block knots + cyclic and joint search \\
+Opponent at first rung & 9D network at 0.5\,s & 9D ensemble applied pairwise (exact nested reduction) \\
+Label validity check & $-1\le y\le \ell(x)$ & $g(\z)\le y\le \max(\ell(\z),g(\z))$ \\
+Network structure & $V=\ell-\tau\,\mathrm{softplus}(N)$ & $V=\max\{g,\min\{\ell,\,g+(-t)N\}\}$ (DR3 \S4) \\
+\bottomrule
+\end{tabular}
+\caption{The 9D method and its 21D counterpart.}\label{tab:diff}
+\end{table}
+
+% =====================================================================
+\section{The game being labelled}\label{sec:game}
+
+This section restates only what the labels need. Derivations are in DR2 and DR3.
+
+\paragraph{State and dynamics.} The four boats are identical, with the frozen plant. In P1's body frame, for
+$j\in\{E,2,3\}$, $\q_j=\mathbf{R}(\psi_1)^{\!\top}(\bm{p}_j-\bm{p}_1)$ and $\theta_j=\operatorname{wrap}(\psi_j-\psi_1)$:
+\begin{equation}
+\z=\bigl[\,\q_E,\ \q_2,\ \q_3,\ \theta_E,\theta_2,\theta_3,\ \vel_1,\vel_2,\vel_3,\vel_E\,\bigr]\in\R^{21},
+\qquad
+\dot{\z}=f_0(\z)+\sum_{k\in\{1,2,3,E\}}\mathbf{B}_k\,\tauv_k .
+\label{eq:dyn}
+\end{equation}
+Each thrust enters only its own boat's $\dot{\vel}_k$ through $\G=\M^{-1}\mathbf{B}$. Each thrust lies in the
+inscribed thrust ellipse
+\begin{equation}
+\tauv_k\in\mathcal{E}=\Bigl\{\tbar+\mathbf{A}\bm{w}:\ \|\bm{w}\|\le 1\Bigr\},\qquad
+\tbar=(\Fmax,0),\quad \mathbf{A}=\operatorname{diag}(\alpha_u,\alpha_r)=\operatorname{diag}(12.62,\,2.650).
+\label{eq:ellipse}
+\end{equation}
+
+\paragraph{Win and loss functions (metres).} Let $d_i=\|\q_E-\q_i\|$ ($\q_1=0$) and $d_{ij}=\|\q_i-\q_j\|$. Then
+\begin{align}
+\ell(\z)&=\min_{i}d_i-\Rc, & \Rc&=1.0\ \text{m}, \label{eq:ell}\\
+\gpp(\z)&=\Rpp-\min_{i<j}d_{ij}, & \Rpp&=1.5\ \text{m}, \label{eq:gpp}\\
+\gesc(\z)&=-\min\bigl(s\,h_{12},\,s\,h_{23},\,s\,h_{31}\bigr), & g&=\max(\gpp,\gesc). \label{eq:gesc}
+\end{align}
+Here $h_{PQ}$ is the signed distance of E from the edge line $PQ$, and $s=\pm1$ is the triangle's orientation.
+$g\le0$ means the pursuers are clear of each other \emph{and} E is still inside their current triangle.
+
+\paragraph{Outcome and value.} Along a trajectory on $[t,0]$ (time-to-go $-t$), the pursuer team minimises and the
+evader maximises
+\begin{equation}
+\mathcal{V}=\min\Bigl\{\ \min_{s\in[t,0]}\max\bigl(\ell(s),\max_{r\in[t,s]}g(r)\bigr),\ \ \max_{r\in[t,0]}g(r)\Bigr\}.
+\label{eq:outcome}
+\end{equation}
+The value $V(\z,t)$ solves
+\begin{equation}
+\max\Bigl\{\min\bigl\{\partial_tV+H(\z,\nabla V),\ \ell-V\bigr\},\ g-V\Bigr\}=0,\qquad V(\z,0)=g(\z),
+\label{eq:hji}
+\end{equation}
+with DR2's separable Hamiltonian, so the Isaacs condition holds. $V\le0$ means the team wins.
+
+% =====================================================================
+\section{The MPC score: the outcome of one simulated path}\label{sec:score}
+
+\subsection{Discrete outcome by a backward recursion}
+
+Simulate with fixed step $\delta=h/K$ (RK4, $\delta\approx0.02$\,s as in 9D) and record
+$\ell_k=\ell(\z_k)$ and $g_k=g(\z_k)$ for $k=0,\dots,K$. In 9D the score was simply $\min_k\ell_k$. Here the score
+is the discrete form of Eq.~\eqref{eq:outcome}, which is easiest to compute backwards:
+\begin{equation}
+W_K=g_K,\qquad W_k=\max\bigl\{\,g_k,\ \min\{\ell_k,\ W_{k+1}\}\bigr\},\quad k=K-1,\dots,0,\qquad J=W_0 .
+\label{eq:recursion}
+\end{equation}
+
+\begin{proposition}\label{prop:recursion}
+$W_0$ equals the discrete outcome
+$\min\{\min_{k}\max(\ell_k,\max_{j\le k}g_j),\ \max_{j\le K}g_j\}$. Moreover, $W_k$ is the outcome of the tail path
+$\z_k,\dots,\z_K$ on its own.
+\end{proposition}
+\begin{proof}[Sketch]
+This is DR3 \S3 read along one path: induct on $K-k$ and expand the max/min. The tail statement holds because
+$W_k$ only uses indices $\ge k$. DR3 check X4 verified the identity exactly on 10{,}000 random paths, including all
+seven event rules (escape before capture, capture and escape at the same instant, a pursuer collision, and so on).
+\end{proof}
+
+\noindent\emph{Reading.} Each backward step asks: ``has the evader already won here ($g_k>0$)? If not, has the team
+captured ($\ell_k\le0$)? If neither, the game continues to the next step.'' The 9D score is the special case
+$g\equiv-\infty$ with terminal $\ell_K$.
+
+\subsection{Short horizons: a learned continuation at the end of the path}
+
+As in 9D, the warm search may stop at a look-ahead $h_\mathrm{look}<h$ and append the frozen network's value for the
+remaining time. This network is the one already accepted at the previous rung. The only change is the terminal entry,
+clipped to the bounds every value must satisfy:
+\begin{equation}
+W_K=\operatorname{clip}\bigl(\Vth(\z_K,\,h-h_\mathrm{look}),\ g_K,\ \max(\ell_K,g_K)\bigr).
+\label{eq:continuation}
+\end{equation}
+As in 9D, final labels never use Eq.~\eqref{eq:continuation}. They come from full-horizon physical rollouts that end
+with $W_K=g_K$, so the network is not copied into itself.
+
+% =====================================================================
+\section{Two best-response problems that bracket the value}\label{sec:bracket}
+
+\subsection{The two problems}
+
+Fix the frozen network $\Vth$. Its feedback gives each player the closed-form optimal thrust of DR2 \S5, evaluated
+at $\nabla\Vth$; call these $\hat\beta_E$ (evader) and $\hat\beta_i$ (pursuer $i$). Write
+$\bm{u}_\mathcal{P}=(\bm{u}_1,\bm{u}_2,\bm{u}_3)$ for the team's open-loop thrust sequences. The two label problems
+are
+\begin{align}
+y^{P}(\z,h)&=\min_{\bm{u}_\mathcal{P}}\ J\bigl(\z,h;\ \bm{u}_\mathcal{P},\ \hat\beta_E\bigr)
+&&\text{(team best response to the frozen evader)}, \label{eq:yP}\\
+y^{E}(\z,h)&=\max_{\bm{u}_E}\ J\bigl(\z,h;\ \hat\beta_1,\hat\beta_2,\hat\beta_3,\ \bm{u}_E\bigr)
+&&\text{(evader best response to the frozen team)}. \label{eq:yE}
+\end{align}
+Each is an ordinary deterministic optimal-control problem: the opponent's feedback is fixed, so an open-loop
+sequence loses nothing.
+
+\begin{proposition}[Bracket]\label{prop:bracket}
+If both problems are solved exactly, then $y^P(\z,h)\le V(\z,h)\le y^E(\z,h)$.
+\end{proposition}
+\begin{proof}
+Fixing the evader to $\hat\beta_E$ can only help the team, so its best response does at least as well as against the
+optimal evader: $y^P\le V$. The same argument for the evader gives $V\le y^E$. Because the Isaacs condition holds
+(DR2 \S5), the upper and lower values coincide, so no information-pattern gap enters.
+\end{proof}
+
+\begin{remark}[What the search actually returns]
+Random search finds a feasible sequence, not the optimum. It therefore returns $\tilde y^P\ge y^P$ and
+$\tilde y^E\le y^E$, so the found values can cross ($\tilde y^P>\tilde y^E$) even though the exact ones cannot. The
+gap
+\begin{equation}
+\Delta(\z)=\tilde y^E(\z)-\tilde y^P(\z)
+\label{eq:gap}
+\end{equation}
+is the dataset's own exploitability estimate. A large positive $\Delta$ means the frozen policies are weak. A
+negative $\Delta$ means a search failed, and it does not say which side. The project gate is unchanged: no new long
+training until independent exploitability is $\le0.05$\,m.
+\end{remark}
+
+% =====================================================================
+\section{Control parameterisation}\label{sec:param}
+
+\subsection{From the ellipse to the unit disc}
+
+As in 9D, a candidate is a sequence of points in the unit disc, mapped to thrust through Eq.~\eqref{eq:ellipse}, and
+any random perturbation is projected back:
+\begin{equation}
+\tauv=\tbar+\mathbf{A}\,\proj(\bm{w}),\qquad \proj(\bm{w})=\frac{\bm{w}}{\max(1,\|\bm{w}\|)} .
+\label{eq:proj}
+\end{equation}
+
+\subsection{Block knots for the team}
+
+In 9D the search variable had $2K$ entries ($K=150$ at 3\,s). Searching the team per step would triple that to $6K=900$
+dimensions. Random shooting degrades badly with dimension, so the team's controls are held over blocks of $b$ steps
+(zero-order hold on knots):
+\begin{equation}
+\bm{w}_{i,k}=\bm{\omega}_{i,\lfloor k/b\rfloor},\qquad
+\dim=\underbrace{3}_{\text{boats}}\times\underbrace{2}_{\text{thrusts}}\times\Bigl\lceil\tfrac{K}{b}\Bigr\rceil .
+\label{eq:knots}
+\end{equation}
+With $b=5$ ($0.1$\,s knots) at 3\,s this gives $180$ dimensions for the team and $60$ for the evader. The 9D search
+used $300$ per player. The thrust rate is not limited by the plant model, so the knot spacing restricts the search
+only and not the dynamics.
+
+\begin{remark}[One change at a time]
+Block knots are a change to the 9D method, so they are first tested \emph{on 9D}: check G5 in \S\ref{sec:checks}
+requires the knot labels to reproduce the per-step 9D labels before any 21D labels are trusted.
+\end{remark}
+
+% =====================================================================
+\section{The search}\label{sec:search}
+
+\subsection{Evader side: the 9D search unchanged}
+
+The evader problem \eqref{eq:yE} has the same size as in 9D, so the 9D Gaussian search is reused. Start from the
+incumbent $\bm{\omega}^\star$ (the frozen feedback's own sequence). At each iteration draw $n$ candidates
+\begin{equation}
+\bm{\omega}^{(m)}=\proj\bigl(\bm{\omega}^\star+\sigma\bm{\xi}^{(m)}\bigr),\quad \bm{\xi}^{(m)}\sim\mathcal{N}(0,I),
+\qquad m=1,\dots,n,
+\label{eq:gauss}
+\end{equation}
+keep candidate $1$ equal to the incumbent, seed eight constant-heading candidates and one coast candidate in the first
+iteration, replay the best candidate in a batch of one, and accept it only if its replayed score improves on the
+incumbent. Defaults are the 9D values: $n=100$, $\sigma=0.7$, a warm search with continuation, then 7 full-horizon
+iterations.
+
+\subsection{Team side: cyclic best response plus joint moves}
+
+For \eqref{eq:yP} each iteration has two half-steps.
+\begin{enumerate}
+\item \textbf{Cyclic (one pursuer at a time).} For $i=1,2,3$ in turn, run one Gaussian step \eqref{eq:gauss} on
+$\bm{\omega}_i$ only, with the other two pursuers held at their incumbents. Each accepted move lowers $J$, so a sweep
+can never make the team worse.
+\item \textbf{Joint.} Perturb all three pursuers together with the same $\sigma$, so the search can find moves
+that only help when two or three pursuers change together (a pincer). Coordinate search alone cannot find these.
+\end{enumerate}
+The candidate budget per iteration is split evenly, $n/4$ to each cyclic step and $n/4$ to the joint step, so the
+cost per iteration matches 9D's $n$ rollouts. Seeded candidates for the team in the first iteration: each pursuer
+heading straight for E; each pursuer heading for the midpoint of its two opposite edges (closing the gap); and all
+coasting.
+
+\paragraph{Invalid rollouts.} As in 9D, a rollout that leaves the training box is scored $+\infty$ for the team and
+$-\infty$ for the evader. Pursuer collisions need no special treatment: $\gpp>0$ makes $g_k>0$, so
+Eq.~\eqref{eq:recursion} already scores a collision as a team loss.
+
+% =====================================================================
+\section{Suffix labels: one path gives many rows}\label{sec:suffix}
+
+By Proposition~\ref{prop:recursion}, every intermediate state $\z_k$ on the winning path comes with the exact outcome
+of its own tail, $W_k$. A row is
+\begin{equation}
+\bigl(\z_k,\ t_k=-(h-k\delta),\ y_k=W_k\bigr).
+\label{eq:row}
+\end{equation}
+Rows are kept only before the deciding event, as 9D kept rows only before the first minimum. Define the deciding
+index $k^\star$ as the first index whose $\ell_{k^\star}$ or $g_{k^\star}$ equals $W_0$. That index is the capture,
+the escape, the collision, or (for containment) the step where $g$ peaks. Keep $k<k^\star$, and always keep $k=0$.
+After $k^\star$ the search was no longer optimising anything, so those states would carry labels from unoptimised
+play. Each kept row gets weight $1/(\text{number of rows kept from its path})$, so every start counts once, as in 9D.
+
+\paragraph{Validity of a row.} Every value lies between ``contained now'' and ``capture now''. The 21D counterpart
+of the 9D check $-1\le y\le\ell$ is
+\begin{equation}
+g(\z_k)-\varepsilon\ \le\ y_k\ \le\ \max\bigl(\ell(\z_k),g(\z_k)\bigr)+\varepsilon,\qquad \varepsilon=2\times10^{-5}\ \text{m},
+\label{eq:valid}
+\end{equation}
+which holds by construction of Eq.~\eqref{eq:recursion}. A violation means a bug.
+
+% =====================================================================
+\section{Opponents and bootstrapping}\label{sec:bootstrap}
+
+In 9D every rung's opponent was the network accepted at the previous rung. In 21D there is no network at the first
+rung. The 9D ensemble supplies one through the exact nested reduction.
+
+\subsection{Pairwise 9D feedback}
+
+For pursuer $i$, the pair state $x_i=(\text{E in }P_i\text{'s frame},\ \theta_E-\psi_i,\ \vel_i,\ \vel_E)\in\R^9$
+evolves exactly as the 9D model (DR2 check W3a, error $<10^{-12}$). Define the decentralised capture value
+\begin{equation}
+\tilde V(\z,t)=\min_{i=1,2,3}V^{9D}\bigl(x_i,\ \min(-t,\,0.5\,\text{s})\bigr),
+\label{eq:pairwise}
+\end{equation}
+where the time input is capped at $0.5$\,s, the only horizon at which every 9D seed passed its validation.
+\begin{itemize}
+\item \textbf{Rung-0 pursuers:} each pursuer uses its own 9D pursuer thrust from $\nabla_{x_i}V^{9D}(x_i)$.
+\item \textbf{Rung-0 evader:} the 9D evader thrust against the \emph{active} pursuer, i.e.\ the one attaining the
+minimum in \eqref{eq:pairwise}.
+\end{itemize}
+These opponents know nothing about containment or pursuer collisions. That is acceptable for an \emph{opponent},
+whose only job is to be beaten by the best response; their weakness shows up as a larger gap $\Delta$, not as wrong
+labels.
+
+\subsection{Later rungs}
+
+From rung 1 on, both opponents come from the frozen 21D network accepted at the previous rung, as in 9D. The frozen
+network's time input is capped at its accepted horizon, again as in 9D.
+
+% =====================================================================
+\section{Start states, the horizon ladder and the held-out test set}\label{sec:ladder}
+
+\paragraph{Starts.} Starts come from the SD1 sampler. DR3 check X8 found that it already places 19.3\% of samples with
+E inside the triangle and 22.9\% within 0.5\,m of an edge, so no sampler revision is needed for the escape band.
+
+\paragraph{Ladder.} Horizons are climbed as in 9D:
+\begin{equation}
+h\in\{0.5,\ 1.0,\ 1.5,\ 2.0,\ 2.5,\ 3.0,\ \dots\}\ \text{s},
+\label{eq:ladder}
+\end{equation}
+and a rung is entered only after the previous rung's network passes its checks. The top rung must be long enough
+for the evader to reach an edge from the centre (the inradius is $s/(2\sqrt3)=0.87$--$2.31$\,m for $s=3$--$8$\,m).
+It is set from the plant's measured acceleration and top speed (open item O3). It is not guessed here.
+
+\paragraph{Held-out test set.} The 30 triangle start scenarios of DR3 \S7 and their 11 symmetric images are
+\emph{never} used as training starts. They are kept to test the network at the end.
+
+% =====================================================================
+\section{Network and loss (unchanged method, new structure)}\label{sec:net}
+
+The network uses DR3's structure, which enforces the terminal condition and the bounds exactly:
+\begin{equation}
+\Vth(\z,t)=\max\Bigl\{g(\z),\ \min\bigl\{\ell(\z),\ g(\z)+(-t)\,\mathrm{softplus}\,N_\theta(\z,t)\bigr\}\Bigr\}.
+\label{eq:struct}
+\end{equation}
+The loss is the 9D loss with the 21D residual:
+\begin{align}
+\mathcal{L}_\mathrm{data}&=\sum_{\text{rows}}w_k\,\bigl|\Vth(\z_k,t_k)-y_k\bigr|,\label{eq:ldata}\\
+\mathcal{L}_\mathrm{HJI}&=\frac1{N}\sum_{n}\Bigl|\max\bigl\{\min\{\partial_t\Vth+H,\ \ell-\Vth\},\ g-\Vth\bigr\}\Bigr|,\label{eq:lhji}\\
+\mathcal{L}&=\mathcal{L}_\mathrm{HJI}+\lambda\,\mathcal{L}_\mathrm{data},\label{eq:ltot}
+\end{align}
+where $\lambda$ is the 9D running ratio of mean absolute gradients (EMA $0.9/0.1$, capped at $10^5$). Both $y^P$ and
+$y^E$ rows enter $\mathcal{L}_\mathrm{data}$, exactly as in 9D. A bracket (hinge) loss is a possible later change.
+It is not part of this design, to keep to one change at a time. Training is not started by this document.
+
+% =====================================================================
+\section{Is 21D with MPC labels easier than 9D?}\label{sec:honest}
+
+Partly. It is much easier than the alternative, but harder than 9D.
+
+\textbf{What makes it tractable.}
+\begin{itemize}
+\item The cost of a label grows with the number of boats simulated, not exponentially with dimension, as a grid
+would. The residual-only route already failed in 9D and has no chance in 21D.
+\item The evader's search is exactly the size of 9D's.
+\item Proposition~\ref{prop:recursion} gives an exact tail label for every state on a path, so one search yields
+tens of rows.
+\item At a small triangle the team should capture, and at a large one the evader should escape. The labels that
+matter sit in a narrow band of side length (near the 4.73\,m point-mass estimate), which the scenario sweep
+brackets.
+\end{itemize}
+
+\textbf{What makes it harder.}
+\begin{itemize}
+\item The team search has three times the variables and needs coordination. Under-optimised team sequences push
+$\tilde y^P$ up and widen the gap.
+\item There is no 21D teacher at the start. The rung-0 opponents come from a 9D network that passed only at 0.5\,s.
+\item There is still no ground truth. The bracket \eqref{eq:gap} and the symmetry checks are the only internal
+measures, so an independent best-response audit stays mandatory.
+\item Each rollout simulates four boats and evaluates a 21D network, against two boats in 9D. The real cost per label
+will be measured in the first generator run; it is not estimated here.
+\end{itemize}
+
+% =====================================================================
+\section{Checks for the generator (criteria fixed before running)}\label{sec:checks}
+
+These are run on the label generator alone, before any network is trained on its output.
+
+\begin{center}\small
+\begin{tabular}{@{}p{0.6cm}p{7.6cm}p{6.4cm}@{}}
+\toprule
+ID & Check & Pass if \\
+\midrule
+G1 & Score \eqref{eq:recursion} vs the DR3 outcome on 10{,}000 random paths and the 7 event cases & exact \\
+G2 & Rollout parity: replay saved 9D winning sequences in the 21D simulator with P2, P3 far away and coasting, in
+capture mode ($W_K=\max(\ell_K,g_K)$) & score equal to 9D within $10^{-6}$\,m \\
+G3 & Replay of every final winning sequence in a batch of one & $|\Delta J|\le2\times10^{-5}$\,m \\
+G4 & Row validity \eqref{eq:valid} on every row; times in $(0,h]$; all states inside the box & all rows \\
+G5 & Block knots ($b=5$) vs per-step search, \emph{on 9D}, same starts and seeds & median $|\Delta y|\le0.05$\,m and
+95th pct.\ $\le0.15$\,m \\
+G6 & Search convergence: double $n$ and the iteration count & median change in $\tilde y^P$ and in $\tilde y^E$
+$\le0.05$\,m \\
+G7 & Bracket: share of starts with $\tilde y^P>\tilde y^E+0.05$\,m; median gap $\Delta$ reported & share $\le5\%$ \\
+G8 & Symmetry: labels of a start vs its 11 images under $S,\sigma,\Pi$ & median $|\Delta y|\le0.05$\,m \\
+G9 & Seeds: three generator seeds on the same starts; per-start standard deviation reported & median sd
+$\le0.05$\,m \\
+G10 & Triangle sweep (information only): $\tilde y^P,\tilde y^E$ against side $s$ for each heading; side at which
+they cross 0, compared with the 4.73\,m estimate & reported, no threshold (the estimate is not truth) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+G1--G4 are correctness checks and must all pass. G5 must pass before block knots are used in 21D. G6--G9 decide
+whether the labels are good enough to train on. A failure there means more search, not a training run.
+
+% =====================================================================
+\section{Open decisions for the owner}\label{sec:open}
+
+\begin{enumerate}[label=O\arabic*.]
+\item \textbf{Knot spacing.} $b=5$ ($0.1$\,s) is proposed. G5 tests it.
+\item \textbf{Team search.} Cyclic plus joint, with the budget split evenly (\S\ref{sec:search}). The alternative is
+joint-only search with more candidates.
+\item \textbf{Top horizon.} To be set from the plant's measured acceleration and top speed, so that an edge is
+reachable from the centre.
+\item \textbf{Compute budget.} 768 starts per rung per side as in 9D, or more, given the larger team search.
+\item \textbf{Scope of the next step.} Implement the generator and run G1--G10 only. Training stays out of scope
+until the generator passes and the exploitability gate is met.
+\end{enumerate}
+
+% =====================================================================
+\begin{thebibliography}{9}
+\bibitem{deepreach} S.~Bansal and C.~J.~Tomlin, ``DeepReach: A deep learning approach to high-dimensional
+reachability,'' \emph{IEEE ICRA}, 2021.
+\bibitem{fisac} J.~F.~Fisac, M.~Chen, C.~J.~Tomlin and S.~S.~Sastry, ``Reach-avoid problems with time-varying
+dynamics, targets and constraints,'' \emph{HSCC}, 2015.
+\bibitem{nz} T.~Nakamura-Zimmerer, Q.~Gong and W.~Kang, ``Adaptive deep learning for high-dimensional
+Hamilton--Jacobi--Bellman equations,'' \emph{SIAM J. Sci. Comput.}, 43(2), 2021.
+\bibitem{dmpc} Z.~Feng, L.~Qiu and S.~Bansal, ``Bridging model predictive control and deep learning for scalable
+reachability analysis,'' arXiv:2505.03830, 2025.
+\bibitem{madr} R.~Teoh, S.~Tonkens, W.~Sharpless, A.~Yang, Z.~Feng, S.~Bansal and S.~Herbert, ``MADR: MPC-guided
+adversarial DeepReach,'' arXiv:2510.18845, 2025.
+\bibitem{hsu} K.-C.~Hsu, V.~Rubies-Royo, C.~J.~Tomlin and J.~F.~Fisac, ``Safety and liveness guarantees through
+reach-avoid reinforcement learning,'' \emph{RSS}, 2021.
+\bibitem{chen} M.~Chen, Z.~Zhou and C.~J.~Tomlin, ``Multiplayer reach-avoid games via pairwise outcomes,''
+\emph{IEEE Trans. Autom. Control}, 62(3), 2017.
+\bibitem{zhang} L.~Zhang, M.~Ghimire, W.~Zhang, Z.~Xu and Y.~Ren, ``Value approximation for two-player general-sum
+differential games with state constraints,'' \emph{IEEE Trans. Robotics}, 2024.
+\bibitem{proj} Project documents: DR2 \texttt{experiments/four\_vessel\_derivation\_20261208/}, DR3
+\texttt{experiments/encirclement\_game\_20261208/}, SD1 \texttt{experiments/multi\_pursuer\_sampling\_20261208/},
+9D generator \texttt{experiments/madr\_3s\_20261108/source/mpc\_dataset.py}.
+\end{thebibliography}
+
+\end{document}
